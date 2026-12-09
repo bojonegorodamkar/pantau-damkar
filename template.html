@@ -1,0 +1,1174 @@
+<title>Pantau Damkar Bojonegoro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
+  --ink:#14202B; --mute:#56636F; --faint:#8794A0;
+  --brand:#C8321F; --brand-d:#9C2415; --brand-l:#FBE9E5; --head:#14202B;
+  --good-bg:#DDF3E6; --good:#12633A; --bad-bg:#FBE0DC; --bad:#9C2415;
+  --c1:#C8321F; --c2:#1F6F8B; --c3:#E0A100; --c4:#3E8E5A; --c5:#7A5BA6; --c6:#D9762B; --c7:#4B6A88; --c8:#B33D7A; --c9:#8A939B;
+  --h0:#EEF1F4; --h1:#F6CFC7; --h2:#EC9C8E; --h3:#DC6552; --h4:#C8321F;
+  --grid:rgba(20,32,43,.09);
+  --shadow:0 1px 2px rgba(20,32,43,.06),0 4px 14px rgba(20,32,43,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E151B; --panel:#162029; --soft:#1B2732; --line:#273543; --line2:#1F2C38;
+  --ink:#E8EDF1; --mute:#9DABB7; --faint:#6C7B88;
+  --brand:#EF6A55; --brand-d:#F58C7B; --brand-l:#32191A; --head:#0A1015;
+  --good-bg:#12301F; --good:#7FDDA6; --bad-bg:#3A1A18; --bad:#FFA89B;
+  --c1:#EF6A55; --c2:#52B1D1; --c3:#F0C040; --c4:#6CC088; --c5:#A98AD6; --c6:#F29A5A; --c7:#7FA0C0; --c8:#E07BAE; --c9:#7B8791;
+  --h0:#1B2732; --h1:#3A2323; --h2:#6A302B; --h3:#A8442F; --h4:#EF6A55;
+  --grid:rgba(232,237,241,.09);--shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E151B; --panel:#162029; --soft:#1B2732; --line:#273543; --line2:#1F2C38;
+  --ink:#E8EDF1; --mute:#9DABB7; --faint:#6C7B88;
+  --brand:#EF6A55; --brand-d:#F58C7B; --brand-l:#32191A; --head:#0A1015;
+  --good-bg:#12301F; --good:#7FDDA6; --bad-bg:#3A1A18; --bad:#FFA89B;
+  --c1:#EF6A55; --c2:#52B1D1; --c3:#F0C040; --c4:#6CC088; --c5:#A98AD6; --c6:#F29A5A; --c7:#7FA0C0; --c8:#E07BAE; --c9:#7B8791;
+  --h0:#1B2732; --h1:#3A2323; --h2:#6A302B; --h3:#A8442F; --h4:#EF6A55;
+  --grid:rgba(232,237,241,.09);--shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 Figtree,system-ui,sans-serif;padding-block:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--head)}
+.top{background:var(--head);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:18px max(16px,env(safe-area-inset-left,0px)) 0;color:#fff}
+.top .in{max-width:1280px;margin:0 auto}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#F58C7B}
+h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4px;text-wrap:balance}
+.lead{color:#B6C2CC;font-size:13px;margin-top:4px;max-width:70ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:0;font-family:Figtree,sans-serif;padding:9px 18px 8px;border:0;border-radius:9px 9px 0 0;background:rgba(255,255,255,.07);color:#B6C2CC;cursor:pointer;text-align:left;line-height:1.25}
+.tab b{font-size:14px;font-weight:700}
+.tab small{font-size:11px;font-weight:500;opacity:.75}
+.tab:hover{background:rgba(255,255,255,.14);color:#fff}
+.tab[aria-selected=true]{background:var(--panel);color:var(--ink);cursor:default}
+.tab[aria-selected=true] small{color:var(--brand);opacity:1}
+.tab:focus-visible{outline:2px solid #F58C7B;outline-offset:-2px}
+.top .in>h1{margin-top:10px}
+
+/* pemadaman */
+#mod.m-pemadaman .wrap{max-width:1280px;margin:0 auto}
+#mod.m-pemadaman .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+#mod.m-pemadaman .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+#mod.m-pemadaman .fg{display:flex;align-items:center;gap:8px;min-width:0}
+#mod.m-pemadaman .fl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+#mod.m-pemadaman select{font:600 12px Figtree,sans-serif;padding:6px 28px 6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%;
+  appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238794A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#mod.m-pemadaman button:focus-visible,#mod.m-pemadaman select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#mod.m-pemadaman .clear{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
+#mod.m-pemadaman .clear[hidden]{display:none}
+#mod.m-pemadaman .yn{display:flex;align-items:center;gap:6px}
+#mod.m-pemadaman .nb{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+#mod.m-pemadaman .nb:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+#mod.m-pemadaman .nb:disabled{opacity:.35;cursor:default}
+#mod.m-pemadaman .yl{font:600 14px 'IBM Plex Mono',monospace;min-width:56px;text-align:center}
+#mod.m-pemadaman .all{font:600 12px Figtree,sans-serif;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-pemadaman .all[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#mod.m-pemadaman .main{padding:16px 0 36px;display:flex;flex-direction:column;gap:14px}
+#mod.m-pemadaman .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#mod.m-pemadaman .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+#mod.m-pemadaman .kpi.hero{background:var(--head);border-color:var(--head);color:#fff}
+#mod.m-pemadaman .kl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+#mod.m-pemadaman .hero .kl{color:#9DABB7}
+#mod.m-pemadaman .kv{font:500 32px/1.1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+#mod.m-pemadaman .kv.t{font:800 22px/1.2 Figtree,sans-serif;margin:8px 0 4px;overflow-wrap:anywhere}
+#mod.m-pemadaman .kv.good{color:var(--good)}
+#mod.m-pemadaman .kv.bad{color:var(--bad)}
+#mod.m-pemadaman .kv.na{color:var(--faint)}
+#mod.m-pemadaman .ks{font-size:12px;color:var(--mute)}
+#mod.m-pemadaman .hero .ks{color:#B6C2CC}
+#mod.m-pemadaman .dl{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:6px}
+#mod.m-pemadaman .dl.up{background:var(--good-bg);color:var(--good)}
+#mod.m-pemadaman .dl.dn{background:var(--bad-bg);color:var(--bad)}
+#mod.m-pemadaman .hero .dl.up{background:rgba(127,221,166,.18);color:#7FDDA6}
+#mod.m-pemadaman .hero .dl.dn{background:rgba(255,168,155,.18);color:#FFA89B}
+#mod.m-pemadaman .g{display:grid;gap:14px}
+#mod.m-pemadaman .g21{grid-template-columns:2fr 1fr}
+#mod.m-pemadaman .g11{grid-template-columns:1fr 1fr}
+@media(max-width:900px){#mod.m-pemadaman .g21,#mod.m-pemadaman .g11{grid-template-columns:1fr}}
+#mod.m-pemadaman .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#mod.m-pemadaman .pt{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+#mod.m-pemadaman .pt h2{font-size:15px;font-weight:700}
+#mod.m-pemadaman .pt span{font-size:12px;color:var(--mute)}
+#mod.m-pemadaman .cw{position:relative;height:290px;width:100%;min-width:0}
+#mod.m-pemadaman .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+#mod.m-pemadaman .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#mod.m-pemadaman .bl{display:flex;flex-direction:column;gap:3px}
+#mod.m-pemadaman .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 6px;margin-inline:-6px;border-radius:6px;background:none;border:0;text-align:left;font:inherit;color:inherit;width:calc(100% + 12px)}
+#mod.m-pemadaman button.br{cursor:pointer}
+#mod.m-pemadaman button.br:hover{background:var(--soft)}
+#mod.m-pemadaman .br.on{background:var(--brand-l)}
+#mod.m-pemadaman .bn{font-size:13px;overflow-wrap:anywhere}
+#mod.m-pemadaman .bv{font:500 12px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+#mod.m-pemadaman .bv em{font-style:normal;color:var(--faint);margin-left:6px}
+#mod.m-pemadaman .bt{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+#mod.m-pemadaman .bf{height:100%;border-radius:3px;transition:width .3s}
+#mod.m-pemadaman .scroll{max-height:430px;overflow-y:auto;padding-right:4px}
+#mod.m-pemadaman .tw{overflow-x:auto}
+#mod.m-pemadaman table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+#mod.m-pemadaman th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:7px 8px;background:var(--soft);border-bottom:2px solid var(--line);white-space:nowrap}
+#mod.m-pemadaman td{padding:7px 8px;text-align:left;font-size:12.5px;border-bottom:1px solid var(--line2);color:var(--ink)}
+#mod.m-pemadaman td.d{font:500 12px 'IBM Plex Mono',monospace;white-space:nowrap;color:var(--mute)}
+#mod.m-pemadaman td.nk{font-weight:500;min-width:220px}
+#mod.m-pemadaman .chip{display:inline-block;font:600 11px Figtree,sans-serif;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+#mod.m-pemadaman .chip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+#mod.m-pemadaman .pg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+#mod.m-pemadaman .pg .nb{width:auto;padding:0 12px;font-size:12px;font-weight:600}
+#mod.m-pemadaman .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#mod.m-pemadaman .dc b{font:500 26px 'IBM Plex Mono',monospace}
+#mod.m-pemadaman .dc span{font-size:11px;color:var(--mute)}
+#mod.m-pemadaman .note{font-size:12px;color:var(--faint)}
+#mod.m-pemadaman footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
+#mod.m-pemadaman .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#mod.m-pemadaman .seg button{font:600 12px Figtree,sans-serif;padding:4px 10px;border:0;background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-pemadaman .seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+#mod.m-pemadaman .sub2{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:2px 0 2px}
+#mod.m-pemadaman td.r,#mod.m-pemadaman th.r{text-align:right}
+#mod.m-pemadaman td.r{font:500 12px 'IBM Plex Mono',monospace}
+/* penyelamatan */
+#mod.m-penyelamatan .wrap{max-width:1280px;margin:0 auto}
+#mod.m-penyelamatan .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+#mod.m-penyelamatan .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+#mod.m-penyelamatan .fg{display:flex;align-items:center;gap:8px;min-width:0}
+#mod.m-penyelamatan .fl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+#mod.m-penyelamatan .yrs{display:flex;gap:4px;flex-wrap:wrap}
+#mod.m-penyelamatan .yb{font:600 12px 'IBM Plex Mono',monospace;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-penyelamatan .yb:hover{border-color:var(--brand);color:var(--brand)}
+#mod.m-penyelamatan .yb[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#mod.m-penyelamatan select{font:600 12px Figtree,sans-serif;padding:6px 28px 6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%;
+  appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238794A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#mod.m-penyelamatan button:focus-visible,#mod.m-penyelamatan select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#mod.m-penyelamatan .clear{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
+#mod.m-penyelamatan .clear[hidden]{display:none}
+#mod.m-penyelamatan .main{padding:16px 0 36px;display:flex;flex-direction:column;gap:14px}
+#mod.m-penyelamatan .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){#mod.m-penyelamatan .kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){#mod.m-penyelamatan .kpis{grid-template-columns:1fr}}
+#mod.m-penyelamatan .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+#mod.m-penyelamatan .kpi.hero{background:var(--head);border-color:var(--head);color:#fff}
+#mod.m-penyelamatan .kl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+#mod.m-penyelamatan .hero .kl{color:#9DABB7}
+#mod.m-penyelamatan .kv{font:500 32px/1.1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+#mod.m-penyelamatan .kv.t{font:800 22px/1.2 Figtree,sans-serif;margin:8px 0 4px;overflow-wrap:anywhere}
+#mod.m-penyelamatan .ks{font-size:12px;color:var(--mute)}
+#mod.m-penyelamatan .hero .ks{color:#B6C2CC}
+#mod.m-penyelamatan .dl{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:6px}
+#mod.m-penyelamatan .dl.up{background:var(--good-bg);color:var(--good)}
+#mod.m-penyelamatan .dl.dn{background:var(--bad-bg);color:var(--bad)}
+#mod.m-penyelamatan .hero .dl.up{background:rgba(127,221,166,.18);color:#7FDDA6}
+#mod.m-penyelamatan .hero .dl.dn{background:rgba(255,168,155,.18);color:#FFA89B}
+#mod.m-penyelamatan .g{display:grid;gap:14px}
+#mod.m-penyelamatan .g21{grid-template-columns:2fr 1fr}
+#mod.m-penyelamatan .g11{grid-template-columns:1fr 1fr}
+@media(max-width:900px){#mod.m-penyelamatan .g21,#mod.m-penyelamatan .g11{grid-template-columns:1fr}}
+#mod.m-penyelamatan .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#mod.m-penyelamatan .pt{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+#mod.m-penyelamatan .pt h2{font-size:15px;font-weight:700}
+#mod.m-penyelamatan .pt span{font-size:12px;color:var(--mute)}
+#mod.m-penyelamatan .cw{position:relative;height:290px;width:100%;min-width:0}
+#mod.m-penyelamatan .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+#mod.m-penyelamatan .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#mod.m-penyelamatan .bl{display:flex;flex-direction:column;gap:3px}
+#mod.m-penyelamatan .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 6px;margin-inline:-6px;border-radius:6px;background:none;border:0;text-align:left;font:inherit;color:inherit;width:calc(100% + 12px)}
+#mod.m-penyelamatan button.br{cursor:pointer}
+#mod.m-penyelamatan button.br:hover{background:var(--soft)}
+#mod.m-penyelamatan .br.on{background:var(--brand-l)}
+#mod.m-penyelamatan .bn{font-size:13px;overflow-wrap:anywhere}
+#mod.m-penyelamatan .bv{font:500 12px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+#mod.m-penyelamatan .bv em{font-style:normal;color:var(--faint);margin-left:6px}
+#mod.m-penyelamatan .bt{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+#mod.m-penyelamatan .bf{height:100%;border-radius:3px;transition:width .3s}
+#mod.m-penyelamatan .scroll{max-height:430px;overflow-y:auto;padding-right:4px}
+#mod.m-penyelamatan .heat{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr));gap:2px;font-size:10px;color:var(--faint)}
+#mod.m-penyelamatan .heat div{aspect-ratio:1;border-radius:3px;min-height:14px}
+#mod.m-penyelamatan .heat .hl{aspect-ratio:auto;display:flex;align-items:center;font-size:11px;color:var(--mute);border-radius:0}
+#mod.m-penyelamatan .heat .hx{aspect-ratio:auto;text-align:center;min-height:0}
+#mod.m-penyelamatan .heatw{overflow-x:auto}
+#mod.m-penyelamatan .heatw>.heat{min-width:560px}
+#mod.m-penyelamatan .scale{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute)}
+#mod.m-penyelamatan .scale i{width:22px;height:10px;border-radius:2px}
+#mod.m-penyelamatan .tw{overflow-x:auto}
+#mod.m-penyelamatan table{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}
+#mod.m-penyelamatan th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:right;padding:7px 8px;background:var(--soft);border-bottom:2px solid var(--line);white-space:nowrap}
+#mod.m-penyelamatan th:first-child,#mod.m-penyelamatan td:first-child{text-align:left}
+#mod.m-penyelamatan td{padding:6px 8px;text-align:right;font:500 12px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line2);color:var(--ink)}
+#mod.m-penyelamatan td:first-child{font-family:Figtree,sans-serif;font-weight:500;white-space:nowrap}
+#mod.m-penyelamatan td.z{color:var(--faint);opacity:.55}
+#mod.m-penyelamatan tr.tot td{font-weight:500;background:var(--soft);border-top:2px solid var(--line)}
+#mod.m-penyelamatan .note{font-size:12px;color:var(--mute);line-height:1.55}
+#mod.m-penyelamatan .note b{color:var(--ink)}
+#mod.m-penyelamatan footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
+#mod.m-penyelamatan .yn{display:flex;align-items:center;gap:6px}
+#mod.m-penyelamatan .nb{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+#mod.m-penyelamatan .nb:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+#mod.m-penyelamatan .nb:disabled{opacity:.35;cursor:default}
+#mod.m-penyelamatan .yl{font:600 14px 'IBM Plex Mono',monospace;min-width:56px;text-align:center}
+#mod.m-penyelamatan .all{font:600 12px Figtree,sans-serif;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-penyelamatan .all[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#mod.m-penyelamatan input[type=date]{font:500 12px 'IBM Plex Mono',monospace;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);min-width:0}
+#mod.m-penyelamatan .pg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+#mod.m-penyelamatan .pg .nb{width:auto;padding:0 12px;font-size:12px;font-weight:600}
+#mod.m-penyelamatan td.l{text-align:left;font-family:Figtree,sans-serif}
+#mod.m-penyelamatan th.l{text-align:left}
+#mod.m-penyelamatan .chip{display:inline-block;font:600 11px Figtree,sans-serif;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+#mod.m-penyelamatan .chip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+#mod.m-penyelamatan .ev{display:flex;flex-direction:column;min-height:0;flex:1}
+#mod.m-penyelamatan .evi{padding:8px 0;border-bottom:1px solid var(--line2);display:flex;flex-direction:column;gap:2px}
+#mod.m-penyelamatan .evi:last-child{border:0}
+#mod.m-penyelamatan .evd{font:500 11px 'IBM Plex Mono',monospace;color:var(--mute)}
+#mod.m-penyelamatan .evw{font-size:13px;overflow-wrap:anywhere}
+#mod.m-penyelamatan .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#mod.m-penyelamatan .dc b{font:500 26px 'IBM Plex Mono',monospace}
+#mod.m-penyelamatan .dc span{font-size:11px;color:var(--mute)}
+#mod.m-penyelamatan td.nk{text-align:left;font-family:Figtree,sans-serif;white-space:normal;min-width:220px}
+/* inspeksi */
+#mod.m-inspeksi .wrap{max-width:1280px;margin:0 auto}
+#mod.m-inspeksi .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+#mod.m-inspeksi .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+#mod.m-inspeksi .fg{display:flex;align-items:center;gap:8px;min-width:0}
+#mod.m-inspeksi .fl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+#mod.m-inspeksi select{font:600 12px Figtree,sans-serif;padding:6px 28px 6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%;
+  appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238794A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#mod.m-inspeksi button:focus-visible,#mod.m-inspeksi select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#mod.m-inspeksi .clear{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
+#mod.m-inspeksi .clear[hidden]{display:none}
+#mod.m-inspeksi .yn{display:flex;align-items:center;gap:6px}
+#mod.m-inspeksi .nb{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+#mod.m-inspeksi .nb:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+#mod.m-inspeksi .nb:disabled{opacity:.35;cursor:default}
+#mod.m-inspeksi .yl{font:600 14px 'IBM Plex Mono',monospace;min-width:56px;text-align:center}
+#mod.m-inspeksi .all{font:600 12px Figtree,sans-serif;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-inspeksi .all[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#mod.m-inspeksi .main{padding:16px 0 36px;display:flex;flex-direction:column;gap:14px}
+#mod.m-inspeksi .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#mod.m-inspeksi .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+#mod.m-inspeksi .kpi.hero{background:var(--head);border-color:var(--head);color:#fff}
+#mod.m-inspeksi .kl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+#mod.m-inspeksi .hero .kl{color:#9DABB7}
+#mod.m-inspeksi .kv{font:500 32px/1.1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+#mod.m-inspeksi .kv.t{font:800 22px/1.2 Figtree,sans-serif;margin:8px 0 4px;overflow-wrap:anywhere}
+#mod.m-inspeksi .kv.good{color:var(--good)}
+#mod.m-inspeksi .kv.bad{color:var(--bad)}
+#mod.m-inspeksi .kv.na{color:var(--faint)}
+#mod.m-inspeksi .ks{font-size:12px;color:var(--mute)}
+#mod.m-inspeksi .hero .ks{color:#B6C2CC}
+#mod.m-inspeksi .kd{font-size:11.5px;line-height:1.4;color:var(--faint);margin-top:8px;padding-top:8px;border-top:1px solid var(--line2)}
+#mod.m-inspeksi .dl{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:6px}
+#mod.m-inspeksi .dl.up{background:var(--good-bg);color:var(--good)}
+#mod.m-inspeksi .dl.dn{background:var(--bad-bg);color:var(--bad)}
+#mod.m-inspeksi .hero .dl.up{background:rgba(127,221,166,.18);color:#7FDDA6}
+#mod.m-inspeksi .hero .dl.dn{background:rgba(255,168,155,.18);color:#FFA89B}
+#mod.m-inspeksi .g{display:grid;gap:14px}
+#mod.m-inspeksi .g21{grid-template-columns:2fr 1fr}
+#mod.m-inspeksi .g11{grid-template-columns:1fr 1fr}
+@media(max-width:900px){#mod.m-inspeksi .g21,#mod.m-inspeksi .g11{grid-template-columns:1fr}}
+#mod.m-inspeksi .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#mod.m-inspeksi .pt{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+#mod.m-inspeksi .pt h2{font-size:15px;font-weight:700}
+#mod.m-inspeksi .pt span{font-size:12px;color:var(--mute)}
+#mod.m-inspeksi .cw{position:relative;height:290px;width:100%;min-width:0}
+#mod.m-inspeksi .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+#mod.m-inspeksi .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#mod.m-inspeksi .bl{display:flex;flex-direction:column;gap:3px}
+#mod.m-inspeksi .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 6px;margin-inline:-6px;border-radius:6px;background:none;border:0;text-align:left;font:inherit;color:inherit;width:calc(100% + 12px)}
+#mod.m-inspeksi button.br{cursor:pointer}
+#mod.m-inspeksi button.br:hover{background:var(--soft)}
+#mod.m-inspeksi .br.on{background:var(--brand-l)}
+#mod.m-inspeksi .bn{font-size:13px;overflow-wrap:anywhere}
+#mod.m-inspeksi .bv{font:500 12px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+#mod.m-inspeksi .bv em{font-style:normal;color:var(--faint);margin-left:6px}
+#mod.m-inspeksi .bt{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+#mod.m-inspeksi .bf{height:100%;border-radius:3px;transition:width .3s}
+#mod.m-inspeksi .scroll{max-height:430px;overflow-y:auto;padding-right:4px}
+#mod.m-inspeksi .tw{overflow-x:auto}
+#mod.m-inspeksi table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+#mod.m-inspeksi th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:7px 8px;background:var(--soft);border-bottom:2px solid var(--line);white-space:nowrap}
+#mod.m-inspeksi td{padding:7px 8px;text-align:left;font-size:12.5px;border-bottom:1px solid var(--line2);color:var(--ink)}
+#mod.m-inspeksi td.d{font:500 12px 'IBM Plex Mono',monospace;white-space:nowrap;color:var(--mute)}
+#mod.m-inspeksi td.nk{font-weight:500;min-width:220px}
+#mod.m-inspeksi .chip{display:inline-block;font:600 11px Figtree,sans-serif;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+#mod.m-inspeksi .chip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+#mod.m-inspeksi .pg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+#mod.m-inspeksi .pg .nb{width:auto;padding:0 12px;font-size:12px;font-weight:600}
+#mod.m-inspeksi .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#mod.m-inspeksi .dc b{font:500 26px 'IBM Plex Mono',monospace}
+#mod.m-inspeksi .dc span{font-size:11px;color:var(--mute)}
+#mod.m-inspeksi .note{font-size:12px;color:var(--faint)}
+#mod.m-inspeksi footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
+/* pemberdayaan */
+#mod.m-pemberdayaan .wrap{max-width:1280px;margin:0 auto}
+#mod.m-pemberdayaan .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+#mod.m-pemberdayaan .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+#mod.m-pemberdayaan .fg{display:flex;align-items:center;gap:8px;min-width:0}
+#mod.m-pemberdayaan .fl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+#mod.m-pemberdayaan select{font:600 12px Figtree,sans-serif;padding:6px 28px 6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%;
+  appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238794A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#mod.m-pemberdayaan button:focus-visible,#mod.m-pemberdayaan select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#mod.m-pemberdayaan .clear{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
+#mod.m-pemberdayaan .clear[hidden]{display:none}
+#mod.m-pemberdayaan .yn{display:flex;align-items:center;gap:6px}
+#mod.m-pemberdayaan .nb{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+#mod.m-pemberdayaan .nb:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+#mod.m-pemberdayaan .nb:disabled{opacity:.35;cursor:default}
+#mod.m-pemberdayaan .yl{font:600 14px 'IBM Plex Mono',monospace;min-width:56px;text-align:center}
+#mod.m-pemberdayaan .all{font:600 12px Figtree,sans-serif;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-pemberdayaan .all[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#mod.m-pemberdayaan .main{padding:16px 0 36px;display:flex;flex-direction:column;gap:14px}
+#mod.m-pemberdayaan .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#mod.m-pemberdayaan .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+#mod.m-pemberdayaan .kpi.hero{background:var(--head);border-color:var(--head);color:#fff}
+#mod.m-pemberdayaan .kl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+#mod.m-pemberdayaan .hero .kl{color:#9DABB7}
+#mod.m-pemberdayaan .kv{font:500 32px/1.1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+#mod.m-pemberdayaan .kv.t{font:800 22px/1.2 Figtree,sans-serif;margin:8px 0 4px;overflow-wrap:anywhere}
+#mod.m-pemberdayaan .kv.good{color:var(--good)}
+#mod.m-pemberdayaan .kv.bad{color:var(--bad)}
+#mod.m-pemberdayaan .kv.na{color:var(--faint)}
+#mod.m-pemberdayaan .ks{font-size:12px;color:var(--mute)}
+#mod.m-pemberdayaan .hero .ks{color:#B6C2CC}
+#mod.m-pemberdayaan .dl{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:6px}
+#mod.m-pemberdayaan .dl.up{background:var(--good-bg);color:var(--good)}
+#mod.m-pemberdayaan .dl.dn{background:var(--bad-bg);color:var(--bad)}
+#mod.m-pemberdayaan .hero .dl.up{background:rgba(127,221,166,.18);color:#7FDDA6}
+#mod.m-pemberdayaan .hero .dl.dn{background:rgba(255,168,155,.18);color:#FFA89B}
+#mod.m-pemberdayaan .g{display:grid;gap:14px}
+#mod.m-pemberdayaan .g21{grid-template-columns:2fr 1fr}
+#mod.m-pemberdayaan .g11{grid-template-columns:1fr 1fr}
+@media(max-width:900px){#mod.m-pemberdayaan .g21,#mod.m-pemberdayaan .g11{grid-template-columns:1fr}}
+#mod.m-pemberdayaan .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#mod.m-pemberdayaan .pt{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+#mod.m-pemberdayaan .pt h2{font-size:15px;font-weight:700}
+#mod.m-pemberdayaan .pt span{font-size:12px;color:var(--mute)}
+#mod.m-pemberdayaan .cw{position:relative;height:290px;width:100%;min-width:0}
+#mod.m-pemberdayaan .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+#mod.m-pemberdayaan .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#mod.m-pemberdayaan .bl{display:flex;flex-direction:column;gap:3px}
+#mod.m-pemberdayaan .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 6px;margin-inline:-6px;border-radius:6px;background:none;border:0;text-align:left;font:inherit;color:inherit;width:calc(100% + 12px)}
+#mod.m-pemberdayaan button.br{cursor:pointer}
+#mod.m-pemberdayaan button.br:hover{background:var(--soft)}
+#mod.m-pemberdayaan .br.on{background:var(--brand-l)}
+#mod.m-pemberdayaan .bn{font-size:13px;overflow-wrap:anywhere}
+#mod.m-pemberdayaan .bv{font:500 12px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+#mod.m-pemberdayaan .bv em{font-style:normal;color:var(--faint);margin-left:6px}
+#mod.m-pemberdayaan .bt{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+#mod.m-pemberdayaan .bf{height:100%;border-radius:3px;transition:width .3s}
+#mod.m-pemberdayaan .scroll{max-height:430px;overflow-y:auto;padding-right:4px}
+#mod.m-pemberdayaan .tw{overflow-x:auto}
+#mod.m-pemberdayaan table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+#mod.m-pemberdayaan th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:7px 8px;background:var(--soft);border-bottom:2px solid var(--line);white-space:nowrap}
+#mod.m-pemberdayaan td{padding:7px 8px;text-align:left;font-size:12.5px;border-bottom:1px solid var(--line2);color:var(--ink)}
+#mod.m-pemberdayaan td.d{font:500 12px 'IBM Plex Mono',monospace;white-space:nowrap;color:var(--mute)}
+#mod.m-pemberdayaan td.nk{font-weight:500;min-width:220px}
+#mod.m-pemberdayaan .chip{display:inline-block;font:600 11px Figtree,sans-serif;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+#mod.m-pemberdayaan .chip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+#mod.m-pemberdayaan .pg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+#mod.m-pemberdayaan .pg .nb{width:auto;padding:0 12px;font-size:12px;font-weight:600}
+#mod.m-pemberdayaan .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#mod.m-pemberdayaan .dc b{font:500 26px 'IBM Plex Mono',monospace}
+#mod.m-pemberdayaan .dc span{font-size:11px;color:var(--mute)}
+#mod.m-pemberdayaan .note{font-size:12px;color:var(--faint)}
+#mod.m-pemberdayaan footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
+#mod.m-pemberdayaan .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#mod.m-pemberdayaan .seg button{font:600 12px Figtree,sans-serif;padding:4px 10px;border:0;background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-pemberdayaan .seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+#mod.m-pemberdayaan .sub2{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:2px 0 2px}
+#mod.m-pemberdayaan td.r,#mod.m-pemberdayaan th.r{text-align:right}
+#mod.m-pemberdayaan td.r{font:500 12px 'IBM Plex Mono',monospace}
+</style>
+
+<header class="top"><div class="in">
+  <div class="eyebrow">PANTAU DAMKAR &middot; Kabupaten Bojonegoro</div>
+  <h1 id="h1"></h1>
+  <p class="lead" id="lead"></p>
+  <nav class="tabs" role="tablist" aria-label="Pilih modul"><button class="tab" role="tab" id="tab-pemadaman" data-m="pemadaman" aria-selected="false"><b>Pemadaman</b><small>Kebakaran</small></button><button class="tab" role="tab" id="tab-penyelamatan" data-m="penyelamatan" aria-selected="false"><b>Penyelamatan</b><small>Non kebakaran</small></button><button class="tab" role="tab" id="tab-inspeksi" data-m="inspeksi" aria-selected="false"><b>Inspeksi</b><small>Proteksi bangunan</small></button><button class="tab" role="tab" id="tab-pemberdayaan" data-m="pemberdayaan" aria-selected="false"><b>Pemberdayaan</b><small>Edukasi dan sosialisasi</small></button></nav>
+</div></header>
+
+<div id="mod" role="tabpanel"></div>
+
+<template id="t-pemadaman">
+<div class="filters"><div class="in">
+  <div class="fg"><span class="fl">Tahun</span>
+    <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
+    <button class="all" id="all" aria-pressed="false">Semua</button></div>
+  <div class="fg"><label class="fl" for="obj">Objek</label><select id="obj"></select></div>
+  <div class="fg"><label class="fl" for="peny">Penyebab</label><select id="peny"></select></div>
+  <div class="fg"><label class="fl" for="kec">Kecamatan</label><select id="kec"></select></div>
+  <button class="clear" id="clr" hidden>Reset filter</button>
+</div></div>
+
+<div class="wrap"><main class="main">
+  <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+
+  <div class="g g21">
+    <section class="panel">
+      <div class="pt"><h2 id="ttlM">Kejadian per bulan</h2><span id="subM"></span></div>
+      <div class="cw"><canvas id="cM" role="img" aria-label="Grafik batang kejadian per periode"></canvas></div>
+      <div class="legend" id="legM"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Sebaran penyebab kebakaran</h2><span id="subD"></span></div>
+      <div class="cw" style="height:230px"><canvas id="cD" role="img" aria-label="Diagram donat sebaran penyebab kebakaran"></canvas><div class="dc" id="dc"></div></div>
+      <div class="legend" id="legD"></div>
+    </section>
+  </div>
+
+  <div class="g g11">
+    <section class="panel">
+      <div class="pt"><h2>Penyebab dan objek kebakaran</h2><span>Klik baris untuk memfilter</span></div>
+      <div class="sub2">Penyebab</div><div class="bl" id="penyList"></div>
+      <div class="sub2" style="margin-top:8px">Objek kebakaran</div><div class="bl" id="objList"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="bl scroll" id="kecList"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="pt"><h2>Daftar kejadian</h2><span id="subL"></span></div>
+    <div class="tw"><table id="tbl"></table></div>
+    <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
+  </section>
+</main>
+<footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Hanya kejadian di dalam kabupaten.</footer>
+</div>
+</template>
+<template id="t-penyelamatan">
+<div class="filters"><div class="in">
+  <div class="fg"><span class="fl">Tahun</span>
+    <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
+    <button class="all" id="all" aria-pressed="false">Semua</button></div>
+  <div class="fg"><label class="fl" for="d1">Dari</label><input type="date" id="d1"><label class="fl" for="d2">Sampai</label><input type="date" id="d2"></div>
+  <div class="fg"><label class="fl" for="kat">Jenis</label><select id="kat"></select></div>
+  <button class="clear" id="clr" hidden>Reset filter</button>
+</div></div>
+
+<div class="wrap"><main class="main">
+  <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+
+  <div class="g g21">
+    <section class="panel">
+      <div class="pt"><h2 id="ttlM">Kejadian per bulan</h2><span id="subM"></span></div>
+      <div class="cw"><canvas id="cM" role="img" aria-label="Grafik batang kejadian per periode"></canvas></div>
+      <div class="legend" id="legM"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Sebaran jenis kejadian</h2><span id="subD"></span></div>
+      <div class="cw" style="height:230px"><canvas id="cD" role="img" aria-label="Diagram donat sebaran jenis kejadian"></canvas><div class="dc" id="dc"></div></div>
+      <div class="legend" id="legD"></div>
+    </section>
+  </div>
+
+  <div class="g g11">
+    <section class="panel">
+      <div class="pt"><h2>Jenis penyelamatan</h2><span>Klik baris untuk memfilter</span></div>
+      <div class="bl" id="katList"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="bl scroll" id="kecList"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="pt"><h2>Giat kejadian</h2><span id="subL"></span></div>
+    <div class="tw"><table id="tbl"></table></div>
+    <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
+  </section>
+
+</main>
+<footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi</footer>
+</div>
+</template>
+<template id="t-inspeksi">
+<div class="filters"><div class="in">
+  <div class="fg"><span class="fl">Tahun</span>
+    <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
+    <button class="all" id="all" aria-pressed="false">Semua</button></div>
+  <div class="fg"><label class="fl" for="kat">Jenis</label><select id="kat"></select></div>
+  <div class="fg"><label class="fl" for="kec">Kecamatan</label><select id="kec"></select></div>
+  <button class="clear" id="clr" hidden>Reset filter</button>
+</div></div>
+
+<div class="wrap"><main class="main">
+  <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+
+  <div class="g g21">
+    <section class="panel">
+      <div class="pt"><h2 id="ttlM">Inspeksi per bulan</h2><span id="subM"></span></div>
+      <div class="cw"><canvas id="cM" role="img" aria-label="Grafik batang inspeksi per periode"></canvas></div>
+      <div class="legend" id="legM"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Sebaran jenis bangunan</h2><span id="subD"></span></div>
+      <div class="cw" style="height:230px"><canvas id="cD" role="img" aria-label="Diagram donat sebaran jenis bangunan"></canvas><div class="dc" id="dc"></div></div>
+      <div class="legend" id="legD"></div>
+    </section>
+  </div>
+
+  <div class="g g11">
+    <section class="panel">
+      <div class="pt"><h2>Jenis bangunan</h2><span>Klik baris untuk memfilter</span></div>
+      <div class="bl" id="katList"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="bl scroll" id="kecList"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="pt"><h2>Daftar inspeksi</h2><span id="subL"></span></div>
+    <div class="tw"><table id="tbl"></table></div>
+    <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
+  </section>
+</main>
+<footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi</footer>
+</div>
+</template>
+<template id="t-pemberdayaan">
+<div class="filters"><div class="in">
+  <div class="fg"><span class="fl">Tahun</span>
+    <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
+    <button class="all" id="all" aria-pressed="false">Semua</button></div>
+  <div class="fg"><label class="fl" for="jen">Kegiatan</label><select id="jen"></select></div>
+  <div class="fg"><label class="fl" for="kel">Kelompok</label><select id="kel"></select></div>
+  <div class="fg"><label class="fl" for="kec">Kecamatan</label><select id="kec"></select></div>
+  <button class="clear" id="clr" hidden>Reset filter</button>
+</div></div>
+
+<div class="wrap"><main class="main">
+  <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+
+  <div class="g g21">
+    <section class="panel">
+      <div class="pt"><h2 id="ttlM">Kegiatan per bulan</h2><span><span class="seg" role="group" aria-label="Ukuran"><button id="mk" aria-pressed="true">Kegiatan</button><button id="mp" aria-pressed="false">Peserta</button></span></span></div>
+      <div class="pt" style="margin-top:-6px"><span id="subM"></span></div>
+      <div class="cw"><canvas id="cM" role="img" aria-label="Grafik batang per periode"></canvas></div>
+      <div class="legend" id="legM"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Sebaran kelompok sasaran</h2><span id="subD"></span></div>
+      <div class="cw" style="height:230px"><canvas id="cD" role="img" aria-label="Diagram donat sebaran kelompok sasaran"></canvas><div class="dc" id="dc"></div></div>
+      <div class="legend" id="legD"></div>
+    </section>
+  </div>
+
+  <div class="g g11">
+    <section class="panel">
+      <div class="pt"><h2>Jenis kegiatan dan kelompok</h2><span>Klik baris untuk memfilter</span></div>
+      <div class="sub2">Jenis kegiatan</div><div class="bl" id="jenList"></div>
+      <div class="sub2" style="margin-top:8px">Kelompok sasaran</div><div class="bl" id="kelList"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="bl scroll" id="kecList"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="pt"><h2>Daftar kegiatan</h2><span id="subL"></span></div>
+    <div class="tw"><table id="tbl"></table></div>
+    <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
+  </section>
+</main>
+<footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Hanya kegiatan di dalam kabupaten. Data gender tercatat mulai 2025.</footer>
+</div>
+</template>
+
+<script>
+const META={"pemadaman": {"h1": "Pemadaman Kebakaran", "label": "Pemadaman", "sub": "Kebakaran"}, "penyelamatan": {"h1": "Kejadian Non Kebakaran: Penyelamatan", "label": "Penyelamatan", "sub": "Non kebakaran"}, "inspeksi": {"h1": "Inspeksi Sistem Proteksi Kebakaran Bangunan", "label": "Inspeksi", "sub": "Proteksi bangunan"}, "pemberdayaan": {"h1": "Pemberdayaan Masyarakat: Edukasi dan Sosialisasi", "label": "Pemberdayaan", "sub": "Edukasi dan sosialisasi"}};
+const MODS={
+pemadaman:function(){
+
+/*@@DATA:pemadaman@@*/
+const KEC=D.kec,DESA=D.desa,OBJ=D.obj,PENY=D.peny,GIAT=D.giat,R=D.rows; // r=[tahun,yyyymmdd(0=tidak tercatat),kec,desa,objek,penyebab,giat,kerugian,korban,respontime(0 kosong,1 Ya,2 Tidak)]
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
+const MAXN=Math.max(...R.map(r=>r[1]));
+const tally={};R.forEach(r=>tally[r[5]]=(tally[r[5]]||0)+1);
+const RANK={};Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).forEach((k,i)=>RANK[k]=i);
+const NCOL=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'];
+const catCol=k=>RANK[k]<8?NCOL[RANK[k]]:'--c9';
+const st={y:MAXY,o:-1,p:-1,c:-1,page:0};
+const fmt=n=>n.toLocaleString('id-ID');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tc=s=>String(s).toLowerCase().replace(/(^|[\s\/(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const fmtD=n=>{const s=String(n);return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4)};
+const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
+const sum=(a,f)=>a.reduce((x,r)=>x+f(r),0);
+const rp=n=>n>=1e9?'Rp '+(n/1e9).toFixed(2).replace('.',',')+' miliar':n>=1e6?'Rp '+(n/1e6).toFixed(1).replace('.',',')+' juta':'Rp '+fmt(n);
+function sel(y,o,p,c){return R.filter(r=>(y===0||r[0]===y)&&(o<0||r[4]===o)&&(p<0||r[5]===p)&&(c<0||r[2]===c))}
+function delta(c,p){if(!p)return '';const v=(c-p)/p*100,up=v>=0;return `<span class="dl ${up?'dn':'up'}">${up?'+':'-'}${Math.abs(v).toFixed(1).replace('.',',')}%</span>`}
+let cM,cD;
+function setYear(y){st.y=y;st.page=0;render()}
+function fillSel(id,items,all){$(id).innerHTML=`<option value="-1">${all}</option>`+items.map(([n,i])=>`<option value="${i}">${esc(n)}</option>`).join('')}
+function build(){
+  fillSel('obj',OBJ.map((n,i)=>[n,i]).sort((a,b)=>a[0].localeCompare(b[0])),'Semua objek');
+  fillSel('peny',Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).map(i=>[PENY[i],i]),'Semua penyebab');
+  fillSel('kec',KEC.map((n,i)=>[tc(n),i]).sort((a,b)=>a[0].localeCompare(b[0])),'Semua kecamatan');
+  $('obj').onchange=e=>{st.o=+e.target.value;st.page=0;render()};
+  $('peny').onchange=e=>{st.p=+e.target.value;st.page=0;render()};
+  $('kec').onchange=e=>{st.c=+e.target.value;st.page=0;render()};
+  $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
+  $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
+  $('all').onclick=()=>setYear(0);
+  $('clr').onclick=()=>{st.y=MAXY;st.o=-1;st.p=-1;st.c=-1;st.page=0;render()};
+  $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
+  $('pn').onclick=()=>{st.page++;drawList()};
+}
+function render(){
+  const {y,o,p,c}=st;
+  $('yl').textContent=y===0?'Semua':y;
+  $('py').disabled=y!==0&&y<=MINY;$('ny').disabled=y!==0&&y>=MAXY;
+  $('all').setAttribute('aria-pressed',String(y===0));
+  $('obj').value=o;$('peny').value=p;$('kec').value=c;
+  $('clr').hidden=(y===MAXY&&o<0&&p<0&&c<0);
+  const cur=sel(y,o,p,c);
+  const rng=y===0?`${MINY} sampai ${MAXY}`:(y===MAXY?`1 Jan ${y} sampai ${fmtD(MAXN)}`:`Tahun ${y}`);
+  $('lead').textContent=`${o<0?'Semua objek':OBJ[o]}${p>=0?', '+PENY[p]:''}${c>=0?', Kec. '+tc(KEC[c]):''}, ${rng}.`;
+  const total=cur.length;
+  let dl='Pada rentang terpilih';
+  if(y!==0&&y>MINY){
+    const pa=sel(y-1,o,p,c),lim=y===MAXY?MAXN%10000:99999;
+    const full=pa.every(r=>r[1]);
+    const pv=(y===MAXY&&full)?pa.filter(r=>r[1]%10000<=lim):pa;
+    if(pv.length)dl=delta(total,pv.length)+((y===MAXY&&full)?'dibanding periode sama tahun lalu':'dibanding tahun lalu');
+  }
+  const ya=cur.filter(r=>r[9]===1).length,ti=cur.filter(r=>r[9]===2).length,n=ya+ti;
+  const rugi=sum(cur,r=>r[7]),kor=sum(cur,r=>r[8]);
+  $('kpis').innerHTML=`
+   <div class="kpi hero"><div class="kl">Total kejadian</div><div class="kv">${fmt(total)}</div><div class="ks">${dl}</div></div>
+   <div class="kpi"><div class="kl">Respontime: Ya</div><div class="kv ${n?'good':'na'}">${n?fmt(ya):'-'}</div><div class="ks">${n?pct(ya,n)+' dari '+fmt(n)+' kejadian yang tercatat':'Belum tercatat'}</div></div>
+   <div class="kpi"><div class="kl">Respontime: Tidak</div><div class="kv ${n?'bad':'na'}">${n?fmt(ti):'-'}</div><div class="ks">${n?pct(ti,n)+' dari '+fmt(n)+' kejadian yang tercatat':'Belum tercatat'}</div></div>
+   <div class="kpi"><div class="kl">Total kerugian</div><div class="kv t">${rp(rugi)}</div><div class="ks">Rp ${fmt(rugi)}</div></div>
+   <div class="kpi"><div class="kl">Jumlah korban</div><div class="kv">${fmt(kor)}</div><div class="ks">orang</div></div>`;
+  drawMonthly(cur);drawDonut(sel(y,o,-1,c));drawLists();drawList();
+}
+function chartDefaults(){Chart.defaults.font.family='Figtree,system-ui,sans-serif';Chart.defaults.font.size=11;Chart.defaults.color=css('--mute')}
+function drawMonthly(cur){
+  chartDefaults();const {y,p}=st;
+  let labels,keyOf,src,und=0;
+  if(y!==0){und=cur.filter(r=>!r[1]).length;const dated=cur.filter(r=>r[1]);const last=Math.max(1,...dated.map(r=>Math.floor(r[1]/100)%100));labels=MON.slice(0,last);keyOf=r=>r[1]?Math.floor(r[1]/100)%100-1:-1;src=cur}
+  else{labels=YEARS.map(String);keyOf=r=>YEARS.indexOf(r[0]);src=sel(0,st.o,st.p,st.c)}
+  const order=Object.keys(tally).map(Number).sort((a,b)=>RANK[a]-RANK[b]);
+  const groups=p<0?order:[p];
+  const sets=groups.map(k=>({label:PENY[k],backgroundColor:css(catCol(k)),borderWidth:0,data:labels.map(()=>0)}));
+  src.forEach(r=>{const i=keyOf(r);if(i<0||i>=labels.length)return;const gi=groups.indexOf(r[5]);if(gi>=0)sets[gi].data[i]++});
+  const tot=labels.map((_,i)=>sets.reduce((a,s)=>a+s.data[i],0));
+  $('ttlM').textContent=`Kejadian per ${y!==0?'bulan':'tahun'}`;
+  const mx=tot.indexOf(Math.max(...tot));
+  $('subM').textContent=(tot.length&&tot[mx]?`Puncak: ${labels[mx]} (${fmt(tot[mx])})`:'')+(und?` \u00b7 ${fmt(und)} tanpa tanggal`:'');
+  $('legM').innerHTML=sets.map(s=>`<span><i style="background:${s.backgroundColor}"></i>${esc(s.label)}</span>`).join('');
+  const plug={id:'tot',afterDatasetsDraw(ch){const {ctx,scales:{x,y:yy}}=ch;ctx.save();ctx.fillStyle=css('--ink');ctx.font='500 10px "IBM Plex Mono",monospace';ctx.textAlign='center';
+    tot.forEach((t,i)=>{if(t>0)ctx.fillText(fmt(t),x.getPixelForValue(i),yy.getPixelForValue(t)-5)});ctx.restore()}};
+  if(cM)cM.destroy();
+  cM=new Chart($('cM'),{type:'bar',data:{labels,datasets:sets},plugins:[plug],options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},layout:{padding:{top:16}},
+    plugins:{legend:{display:false},tooltip:{mode:'index',callbacks:{footer:i=>'Total: '+fmt(i.reduce((a,b)=>a+b.parsed.y,0))}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{autoSkip:true,maxRotation:0}},y:{stacked:true,beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{callback:v=>fmt(v)}}}}});
+}
+function bars(el,items,total,colorFn,onClick,activeFn){
+  const max=Math.max(1,...items.map(i=>i.v));el.innerHTML='';
+  items.forEach(it=>{const b=document.createElement('button');b.className='br'+(activeFn(it)?' on':'');
+    b.innerHTML=`<span class="bn">${esc(it.n)}</span><span class="bv">${fmt(it.v)}<em>${pct(it.v,total)}</em></span><span class="bt"><span class="bf" style="display:block;width:${it.v/max*100}%;background:${css(colorFn(it))}"></span></span>`;
+    b.onclick=()=>onClick(it);el.appendChild(b)});
+}
+const cnt=(rows,i)=>{const c={};rows.forEach(r=>c[r[i]]=(c[r[i]]||0)+1);return c};
+function drawLists(){
+  const {y,o,p,c}=st;
+  const bp=sel(y,o,-1,c),cp=cnt(bp,5);
+  bars($('penyList'),PENY.map((n,i)=>({n,i,v:cp[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),bp.length,it=>catCol(it.i),it=>{st.p=st.p===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.p);
+  const bo=sel(y,-1,p,c),co=cnt(bo,4);
+  bars($('objList'),OBJ.map((n,i)=>({n,i,v:co[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),bo.length,()=>'--c2',it=>{st.o=st.o===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.o);
+  const bc=sel(y,o,p,-1),cc=cnt(bc,2);
+  const items=KEC.map((n,i)=>({n:tc(n),i,v:cc[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  $('subK').textContent=items.length+' wilayah';
+  bars($('kecList'),items,bc.length,()=>'--c2',it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);
+}
+function drawDonut(base){
+  chartDefaults();const c=cnt(base,5);
+  const items=PENY.map((n,i)=>({n,i,v:c[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  const tot=base.length;
+  $('subD').textContent=st.y===0?'Semua tahun':'Tahun '+st.y;
+  $('dc').innerHTML=`<b>${fmt(tot)}</b><span>kejadian</span>`;
+  $('legD').innerHTML=items.map(p=>`<span><i style="background:${css(catCol(p.i))}"></i>${esc(p.n)} ${pct(p.v,tot)}</span>`).join('');
+  if(cD)cD.destroy();
+  cD=new Chart($('cD'),{type:'doughnut',data:{labels:items.map(p=>p.n),datasets:[{data:items.map(p=>p.v),backgroundColor:items.map(p=>css(catCol(p.i))),borderColor:css('--panel'),borderWidth:2}]},
+   options:{responsive:true,maintainAspectRatio:false,cutout:'62%',animation:{duration:250},plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>` ${i.label}: ${fmt(i.parsed)} (${pct(i.parsed,tot)})`}}}}});
+}
+const PER=20;
+function drawList(){
+  const cur=sel(st.y,st.o,st.p,st.c).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  const pages=Math.max(1,Math.ceil(cur.length/PER));
+  st.page=Math.min(st.page,pages-1);const sl=cur.slice(st.page*PER,st.page*PER+PER);
+  $('subL').textContent=fmt(cur.length)+' kejadian, terbaru di atas';
+  $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Giat kejadian</th><th>Kecamatan</th><th>Desa / Kelurahan</th><th>Objek</th><th>Penyebab</th></tr></thead><tbody>'+
+   sl.map(r=>`<tr><td class="d">${r[1]?fmtD(r[1]):'Tahun '+r[0]}</td><td class="nk">${esc(GIAT[r[6]])}</td><td>${esc(tc(KEC[r[2]]))}</td><td>${esc(tc(DESA[r[3]]))}</td><td>${esc(OBJ[r[4]])}</td><td><span class="chip"><i style="background:${css(catCol(r[5]))}"></i>${esc(PENY[r[5]])}</span></td></tr>`).join('')+'</tbody>';
+  $('pgi').textContent=cur.length?`Halaman ${st.page+1} dari ${fmt(pages)}`:'Tidak ada data pada filter ini';
+  $('pp').disabled=st.page===0;$('pn').disabled=st.page>=pages-1;
+}
+build();render();
+
+
+
+return{render:()=>render(),destroy:()=>{try{cM&&cM.destroy()}catch(e){}try{cD&&cD.destroy()}catch(e){}}};
+
+},penyelamatan:function(){
+
+/*@@DATA:penyelamatan@@*/
+const NAMES=D.names,KATS=D.kats,KECS=D.kecs,DES=D.desas,R=D.rows; // r=[yyyymmdd,kat,kec,desa,nama]
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const SENS=new Set([]); // kategori sensitif sudah digabung menjadi 'Evakuasi Korban'; nama kegiatan dibersihkan di Excel sumber
+const NCOL=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'];
+const catCol=i=>i<8?NCOL[i]:'--c9';
+const toN=s=>+s.replace(/-/g,''); const toS=n=>{const s=String(n);return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6)};
+const MINN=R[0][0],MAXN=R[R.length-1][0];
+const MINY=Math.floor(MINN/1e4),MAXY=Math.floor(MAXN/1e4);
+const st={from:20260101,to:MAXN,kat:-1,page:0};
+const fmt=n=>n.toLocaleString('id-ID');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $=id=>document.getElementById(id);
+const fmtD=n=>{const s=String(n);return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4)};
+const daysBetween=(a,b)=>Math.round((Date.UTC(b/1e4|0,(b/100%100|0)-1,b%100)-Date.UTC(a/1e4|0,(a/100%100|0)-1,a%100))/864e5)+1;
+function curYear(){ // tahun penuh yang sedang dipilih, atau null
+  const y=st.from/1e4|0; if(st.from===y*1e4+101&&(st.to===y*1e4+1231||(y===MAXY&&st.to===MAXN)))return y; return null}
+function inRange(r,f,t,k){return r[0]>=f&&r[0]<=t&&(k<0||r[1]===k)}
+function sel(f,t,k){return R.filter(r=>inRange(r,f,t,k))}
+const shiftY=n=>n-1e4;
+function setYear(y){st.from=y*1e4+101;st.to=Math.min(y*1e4+1231,MAXN);st.page=0;render()}
+function delta(c,p){if(!p)return '';const v=(c-p)/p*100,up=v>=0;return `<span class="dl ${up?'up':'dn'}">${up?'+':'-'}${Math.abs(v).toFixed(1).replace('.',',')}%</span>`}
+let cM,cD;
+function build(){
+  $('kat').innerHTML='<option value="-1">Semua jenis</option>'+KATS.map((k,i)=>`<option value="${i}">${k}</option>`).join('');
+  $('kat').onchange=e=>{st.kat=+e.target.value;st.page=0;render()};
+  $('d1').min=$('d2').min=toS(MINN);$('d1').max=$('d2').max=toS(MAXN);
+  $('d1').onchange=e=>{if(e.target.value){st.from=toN(e.target.value);if(st.from>st.to)st.to=st.from;st.page=0;render()}};
+  $('d2').onchange=e=>{if(e.target.value){st.to=toN(e.target.value);if(st.to<st.from)st.from=st.to;st.page=0;render()}};
+  $('py').onclick=()=>{const y=curYear();setYear(y==null?(st.from/1e4|0):Math.max(MINY,y-1))};
+  $('ny').onclick=()=>{const y=curYear();setYear(y==null?(st.to/1e4|0):Math.min(MAXY,y+1))};
+  $('all').onclick=()=>{st.from=MINN;st.to=MAXN;st.page=0;render()};
+  $('clr').onclick=()=>{st.from=20260101;st.to=MAXN;st.kat=-1;st.page=0;render()};
+  $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
+  $('pn').onclick=()=>{st.page++;drawList()};
+}
+function render(){
+  const {from,to,kat}=st,y=curYear();
+  const isAll=from===MINN&&to===MAXN;
+  $('d1').value=toS(from);$('d2').value=toS(to);$('kat').value=kat;
+  $('yl').textContent=y??(isAll?'Semua':'Kustom');
+  $('py').disabled=y!=null&&y<=MINY;$('ny').disabled=y!=null&&y>=MAXY;
+  $('all').setAttribute('aria-pressed',String(isAll));
+  $('clr').hidden=(from===20260101&&to===MAXN&&kat<0);
+  $('lead').textContent=`${kat<0?'Semua jenis':KATS[kat]}, ${fmtD(from)} sampai ${fmtD(to)}.`;
+  const cur=sel(from,to,kat),total=cur.length;
+  const days=daysBetween(from,to);
+  const pf=shiftY(from),pt=shiftY(to);
+  const hasPrev=pf>=MINN;
+  const prev=hasPrev?sel(pf,pt,kat).length:0;
+  const cats={};sel(from,to,-1).forEach(r=>cats[r[1]]=(cats[r[1]]||0)+1);
+  const tc=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+  const ks={};cur.forEach(r=>{if(r[2]>=0&&KECS[r[2]]!=='Luar kabupaten')ks[r[2]]=(ks[r[2]]||0)+1});
+  const tk=Object.entries(ks).sort((a,b)=>b[1]-a[1])[0];
+  $('kpis').innerHTML=`
+   <div class="kpi hero"><div class="kl">Total kejadian</div><div class="kv">${fmt(total)}</div><div class="ks">${hasPrev&&prev?delta(total,prev)+'dibanding periode sama tahun lalu':'Pada rentang terpilih'}</div></div>
+   <div class="kpi"><div class="kl">Rata-rata per hari</div><div class="kv">${(total/days).toFixed(1).replace('.',',')}</div><div class="ks">dari ${fmt(days)} hari</div></div>
+   <div class="kpi"><div class="kl">Jenis terbanyak</div><div class="kv t">${tc?KATS[tc[0]]:'-'}</div><div class="ks">${tc?fmt(tc[1])+' kejadian, '+Math.round(tc[1]/Math.max(1,sel(from,to,-1).length)*100)+'% dari semua jenis':''}</div></div>
+   <div class="kpi"><div class="kl">Kecamatan terbanyak</div><div class="kv t">${tk?KECS[tk[0]]:'-'}</div><div class="ks">${tk?fmt(tk[1])+' kejadian':''}</div></div>`;
+  drawMonthly(cur);drawDonut();drawKat();drawKec(cur);drawList();
+}
+function chartDefaults(){Chart.defaults.font.family='Figtree,system-ui,sans-serif';Chart.defaults.font.size=11;Chart.defaults.color=css('--mute')}
+function buckets(){ // [{label,from,to}]
+  const a=st.from,b=st.to;let y=a/1e4|0,m=(a/100%100|0);const ey=b/1e4|0,em=(b/100%100|0);
+  const nm=(ey-y)*12+em-m+1;const out=[];
+  if(nm<=36){for(let i=0;i<nm;i++){const yy=y+Math.floor((m-1+i)/12),mm=(m-1+i)%12+1;out.push({label:MON[mm-1]+(nm>12?' '+String(yy).slice(2):''),k:yy*100+mm,y:0})}return out.map(o=>({...o,by:'m'}))}
+  for(let yy=y;yy<=ey;yy++)out.push({label:String(yy),k:yy,by:'y'});return out}
+function drawMonthly(cur){
+  chartDefaults();const {kat}=st;const bk=buckets();
+  const groups=kat<0?[...[0,1,2,3,4,5,6,7].map(i=>[i]),[8,9,10,11,12]]:[[kat]];
+  const names=kat<0?[...KATS.slice(0,8),'Lainnya']:[KATS[kat]];
+  const cols=kat<0?[...NCOL,'--c9']:[catCol(kat)];
+  const keyOf=r=>bk[0].by==='m'?Math.floor(r[0]/100):Math.floor(r[0]/1e4);
+  const idx=new Map(bk.map((b,i)=>[b.k,i]));
+  const sets=groups.map((g,gi)=>({label:names[gi],backgroundColor:css(cols[gi]),borderWidth:0,data:bk.map(()=>0)}));
+  cur.forEach(r=>{const i=idx.get(keyOf(r));if(i==null)return;const gi=groups.findIndex(g=>g.includes(r[1]));if(gi>=0)sets[gi].data[i]++});
+  const tot=bk.map((_,i)=>sets.reduce((a,s)=>a+s.data[i],0));
+  $('ttlM').textContent=bk[0].by==='m'?'Kejadian per bulan':'Kejadian per tahun';
+  const mx=tot.indexOf(Math.max(...tot));$('subM').textContent=`Puncak: ${bk[mx].label} (${fmt(tot[mx])})`;
+  $('legM').innerHTML=sets.map(s=>`<span><i style="background:${s.backgroundColor}"></i>${s.label}</span>`).join('');
+  const plug={id:'tot',afterDatasetsDraw(c){const {ctx,scales:{x,y}}=c;ctx.save();ctx.fillStyle=css('--ink');ctx.font='500 10px "IBM Plex Mono",monospace';ctx.textAlign='center';
+    if(bk.length<=24)tot.forEach((t,i)=>{if(t>0)ctx.fillText(fmt(t),x.getPixelForValue(i),y.getPixelForValue(t)-5)});ctx.restore()}};
+  if(cM)cM.destroy();
+  cM=new Chart($('cM'),{type:'bar',data:{labels:bk.map(b=>b.label),datasets:sets},plugins:[plug],options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},layout:{padding:{top:16}},
+    plugins:{legend:{display:false},tooltip:{mode:'index',callbacks:{footer:i=>'Total: '+fmt(i.reduce((a,b)=>a+b.parsed.y,0))}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{autoSkip:true,maxRotation:0}},y:{stacked:true,beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{callback:v=>fmt(v)}}}}});
+}
+function bars(el,items,total,colorFn,onClick,activeFn){
+  const max=Math.max(1,...items.map(i=>i.v));el.innerHTML='';
+  items.forEach(it=>{const b=document.createElement(onClick?'button':'div');b.className='br'+(activeFn&&activeFn(it)?' on':'');
+    b.innerHTML=`<span class="bn">${it.n}</span><span class="bv">${fmt(it.v)}<em>${total?(it.v/total*100).toFixed(1).replace('.',',')+'%':''}</em></span><span class="bt"><span class="bf" style="display:block;width:${it.v/max*100}%;background:${css(colorFn(it))}"></span></span>`;
+    if(onClick)b.onclick=()=>onClick(it);el.appendChild(b)});
+}
+function drawKat(){
+  const base=sel(st.from,st.to,-1),c={};base.forEach(r=>c[r[1]]=(c[r[1]]||0)+1);
+  const items=KATS.map((n,i)=>({n,i,v:c[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  bars($('katList'),items,base.length,it=>catCol(it.i),it=>{st.kat=st.kat===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.kat);
+}
+function drawKec(cur){
+  const c={};cur.forEach(r=>{const k=r[2]<0?'Tidak tercatat':KECS[r[2]];c[k]=(c[k]||0)+1});
+  const items=Object.entries(c).map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v);
+  $('subK').textContent=items.length+' wilayah';bars($('kecList'),items,cur.length,()=>'--c2',null,null);
+}
+const PER=20;
+function drawDonut(){
+  chartDefaults();const base=sel(st.from,st.to,-1),c={};base.forEach(r=>c[r[1]]=(c[r[1]]||0)+1);
+  let items=KATS.map((n,i)=>({n,i,v:c[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  const top=items.slice(0,7),rest=items.slice(7),rv=rest.reduce((a,b)=>a+b.v,0);
+  const parts=top.map(x=>({n:x.n,v:x.v,col:catCol(x.i)}));if(rv)parts.push({n:'Lainnya',v:rv,col:'--c9'});
+  const tot=base.length;
+  $('subD').textContent=fmtD(st.from).replace(/^\d+ /,'')+' – '+fmtD(st.to).replace(/^\d+ /,'');
+  $('dc').innerHTML=`<b>${fmt(tot)}</b><span>kejadian</span>`;
+  $('legD').innerHTML=parts.map(p=>`<span><i style="background:${css(p.col)}"></i>${p.n} ${(p.v/Math.max(1,tot)*100).toFixed(1).replace('.',',')}%</span>`).join('');
+  if(cD)cD.destroy();
+  cD=new Chart($('cD'),{type:'doughnut',data:{labels:parts.map(p=>p.n),datasets:[{data:parts.map(p=>p.v),backgroundColor:parts.map(p=>css(p.col)),borderColor:css('--panel'),borderWidth:2}]},
+   options:{responsive:true,maintainAspectRatio:false,cutout:'62%',animation:{duration:250},plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>` ${i.label}: ${fmt(i.parsed)} (${(i.parsed/Math.max(1,tot)*100).toFixed(1).replace('.',',')}%)`}}}}});
+}
+function drawList(){
+  const cur=sel(st.from,st.to,st.kat).reverse();const pages=Math.max(1,Math.ceil(cur.length/PER));
+  st.page=Math.min(st.page,pages-1);const sl=cur.slice(st.page*PER,st.page*PER+PER);
+  $('subL').textContent=fmt(cur.length)+' kejadian, terbaru di atas';
+  $('tbl').innerHTML='<thead><tr><th class="l">Tanggal</th><th class="l">Jenis</th><th class="l">Nama kegiatan</th><th class="l">Desa / Kelurahan</th><th class="l">Kecamatan</th></tr></thead><tbody>'+
+   sl.map(r=>{const s=SENS.has(r[1]);return `<tr><td class="l">${fmtD(r[0])}</td><td class="l"><span class="chip"><i style="background:${css(catCol(r[1]))}"></i>${KATS[r[1]]}</span></td><td class="nk">${s||!NAMES[r[4]]?'-':NAMES[r[4]]}</td><td class="l">${s||r[3]<0?'-':DES[r[3]]}</td><td class="l">${r[2]>=0?KECS[r[2]]:'-'}</td></tr>`}).join('')+'</tbody>';
+  $('pgi').textContent=cur.length?`Halaman ${st.page+1} dari ${fmt(pages)}`:'Tidak ada kejadian pada rentang ini';
+  $('pp').disabled=st.page===0;$('pn').disabled=st.page>=pages-1;
+}
+build();render();
+
+
+
+return{render:()=>render(),destroy:()=>{try{cM&&cM.destroy()}catch(e){}try{cD&&cD.destroy()}catch(e){}}};
+
+},inspeksi:function(){
+
+/*@@DATA:inspeksi@@*/
+const KATS=D.kats,KECS=D.kecs,R=D.rows; // r=[tahun,yyyymmdd(0=tidak tercatat),kat,kec,nama(dikosongkan),ket(0 belum,1 sesuai,2 tidak sesuai)]
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
+const MAXN=Math.max(...R.map(r=>r[1]));
+// urutan jenis berdasarkan jumlah keseluruhan, dipakai untuk warna yang konsisten
+const tally={};R.forEach(r=>tally[r[2]]=(tally[r[2]]||0)+1);
+const RANK={};Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).forEach((k,i)=>RANK[k]=i);
+const NCOL=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'];
+const catCol=k=>RANK[k]<8?NCOL[RANK[k]]:'--c9';
+const st={y:MAXY,kat:-1,kec:-1,page:0};
+const fmt=n=>n.toLocaleString('id-ID');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtD=n=>{const s=String(n);return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4)};
+const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
+function sel(y,k,c){return R.filter(r=>(y===0||r[0]===y)&&(k<0||r[2]===k)&&(c<0||r[3]===c))}
+function delta(c,p){if(!p)return '';const v=(c-p)/p*100,up=v>=0;return `<span class="dl ${up?'up':'dn'}">${up?'+':'-'}${Math.abs(v).toFixed(1).replace('.',',')}%</span>`}
+let cM,cD;
+function setYear(y){st.y=y;st.page=0;render()}
+function build(){
+  $('kat').innerHTML='<option value="-1">Semua jenis</option>'+Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).map(k=>`<option value="${k}">${esc(KATS[k])}</option>`).join('');
+  $('kec').innerHTML='<option value="-1">Semua kecamatan</option>'+KECS.map((k,i)=>[k,i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,i])=>`<option value="${i}">${esc(k)}</option>`).join('');
+  $('kat').onchange=e=>{st.kat=+e.target.value;st.page=0;render()};
+  $('kec').onchange=e=>{st.kec=+e.target.value;st.page=0;render()};
+  $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
+  $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
+  $('all').onclick=()=>setYear(0);
+  $('clr').onclick=()=>{st.y=MAXY;st.kat=-1;st.kec=-1;st.page=0;render()};
+  $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
+  $('pn').onclick=()=>{st.page++;drawList()};
+}
+function render(){
+  const {y,kat,kec}=st;
+  $('yl').textContent=y===0?'Semua':y;
+  $('py').disabled=y!==0&&y<=MINY;$('ny').disabled=y!==0&&y>=MAXY;
+  $('all').setAttribute('aria-pressed',String(y===0));
+  $('kat').value=kat;$('kec').value=kec;
+  $('clr').hidden=(y===MAXY&&kat<0&&kec<0);
+  const cur=sel(y,kat,kec),total=cur.length,base=sel(y,-1,kec);
+  // keterangan lead
+  const dated=cur.filter(r=>r[1]);
+  let rng=y===0?`${MINY} sampai ${MAXY}`:(y===MAXY&&dated.length?`1 Jan ${y} sampai ${fmtD(MAXN)}`:`Tahun ${y}`);
+  $('lead').textContent=`${kat<0?'Semua jenis':KATS[kat]}${kec>=0?', Kec. '+KECS[kec]:''}, ${rng}.`;
+  // pembanding tahun lalu
+  let dl='Pada rentang terpilih';
+  if(y!==0&&y>MINY){
+    const mdLimit=y===MAXY&&MAXN?(MAXN%10000):99999;
+    const prevAll=sel(y-1,kat,kec);
+    const prev=y===MAXY&&prevAll.every(r=>r[1])?prevAll.filter(r=>r[1]%10000<=mdLimit):prevAll;
+    if(prev.length)dl=delta(total,prev.length)+(y===MAXY&&prevAll.every(r=>r[1])?'dibanding periode sama tahun lalu':'dibanding tahun lalu');
+  }
+  const s=cur.filter(r=>r[5]===1).length,t=cur.filter(r=>r[5]===2).length,n=s+t;
+  const bc={};base.forEach(r=>bc[r[2]]=(bc[r[2]]||0)+1);const tc=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];
+  const kc={};cur.forEach(r=>kc[r[3]]=(kc[r[3]]||0)+1);const tk=Object.entries(kc).sort((a,b)=>b[1]-a[1])[0];
+  const nd=y===0||y>=2025?'':'';
+  $('kpis').innerHTML=`
+   <div class="kpi hero"><div class="kl">Total inspeksi</div><div class="kv">${fmt(total)}</div><div class="ks">${dl}</div></div>
+   <div class="kpi"><div class="kl">Sesuai</div><div class="kv ${n?'good':'na'}">${n?fmt(s):'-'}</div><div class="ks">${n?pct(s,n)+' dari '+fmt(n)+' bangunan yang dinilai':'Penilaian belum tercatat'}</div><div class="kd">Sarana proteksi kebakaran sudah memenuhi ketentuan</div></div>
+   <div class="kpi"><div class="kl">Tidak sesuai</div><div class="kv ${n?'bad':'na'}">${n?fmt(t):'-'}</div><div class="ks">${n?pct(t,n)+' dari '+fmt(n)+' bangunan yang dinilai':'Penilaian belum tercatat'}</div><div class="kd">Ada sarana proteksi yang belum memenuhi ketentuan dan perlu perbaikan sebelum dinyatakan sesuai</div></div>
+   <div class="kpi"><div class="kl">Jenis terbanyak</div><div class="kv t">${tc?esc(KATS[tc[0]]):'-'}</div><div class="ks">${tc?fmt(tc[1])+' bangunan, '+pct(tc[1],base.length)+' dari semua jenis':''}</div></div>
+   `;
+  drawMonthly(cur);drawDonut(base);drawKat(base);drawKec(sel(y,kat,-1));drawList();
+}
+function chartDefaults(){Chart.defaults.font.family='Figtree,system-ui,sans-serif';Chart.defaults.font.size=11;Chart.defaults.color=css('--mute')}
+function drawMonthly(cur){
+  chartDefaults();const {y,kat,kec}=st;
+  const monthly=y!==0&&cur.some(r=>r[1]);
+  let labels,keyOf,src;
+  if(monthly){
+    const last=Math.max(...cur.filter(r=>r[1]).map(r=>Math.floor(r[1]/100)%100));
+    labels=MON.slice(0,last);keyOf=r=>r[1]?Math.floor(r[1]/100)%100-1:-1;src=cur;
+  }else{labels=YEARS.map(String);keyOf=r=>YEARS.indexOf(r[0]);src=sel(0,kat,kec)}
+  const order=Object.keys(tally).map(Number).sort((a,b)=>RANK[a]-RANK[b]);
+  const top=order.slice(0,8),rest=order.slice(8);
+  const groups=kat<0?[...top.map(k=>[k]),...(rest.length?[rest]:[])]:[[kat]];
+  const names=groups.map((g,i)=>g.length>1||(kat<0&&i===8)?'Lainnya':KATS[g[0]]);
+  const cols=groups.map(g=>g.length>1?'--c9':catCol(g[0]));
+  const sets=groups.map((g,i)=>({label:names[i],backgroundColor:css(cols[i]),borderWidth:0,data:labels.map(()=>0)}));
+  src.forEach(r=>{const i=keyOf(r);if(i<0||i>=labels.length)return;const gi=groups.findIndex(g=>g.includes(r[2]));if(gi>=0)sets[gi].data[i]++});
+  const tot=labels.map((_,i)=>sets.reduce((a,s)=>a+s.data[i],0));
+  $('ttlM').textContent=monthly?'Inspeksi per bulan':'Inspeksi per tahun';
+  const mx=tot.indexOf(Math.max(...tot));
+  $('subM').textContent=(y!==0&&!monthly?'Tanggal inspeksi tahun ini tidak tercatat. ':'')+(tot.length&&tot[mx]?`Puncak: ${labels[mx]} (${fmt(tot[mx])})`:'')+(monthly&&cur.some(r=>!r[1])?` · ${cur.filter(r=>!r[1]).length} tanpa tanggal`:'');
+  $('legM').innerHTML=sets.map(s=>`<span><i style="background:${s.backgroundColor}"></i>${esc(s.label)}</span>`).join('');
+  const plug={id:'tot',afterDatasetsDraw(c){const {ctx,scales:{x,y:yy}}=c;ctx.save();ctx.fillStyle=css('--ink');ctx.font='500 10px "IBM Plex Mono",monospace';ctx.textAlign='center';
+    tot.forEach((t,i)=>{if(t>0)ctx.fillText(fmt(t),x.getPixelForValue(i),yy.getPixelForValue(t)-5)});ctx.restore()}};
+  if(cM)cM.destroy();
+  cM=new Chart($('cM'),{type:'bar',data:{labels,datasets:sets},plugins:[plug],options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},layout:{padding:{top:16}},
+    plugins:{legend:{display:false},tooltip:{mode:'index',callbacks:{footer:i=>'Total: '+fmt(i.reduce((a,b)=>a+b.parsed.y,0))}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{autoSkip:true,maxRotation:0}},y:{stacked:true,beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{callback:v=>fmt(v)}}}}});
+}
+function bars(el,items,total,colorFn,onClick,activeFn){
+  const max=Math.max(1,...items.map(i=>i.v));el.innerHTML='';
+  items.forEach(it=>{const b=document.createElement(onClick?'button':'div');b.className='br'+(activeFn&&activeFn(it)?' on':'');
+    b.innerHTML=`<span class="bn">${esc(it.n)}</span><span class="bv">${fmt(it.v)}<em>${total?pct(it.v,total):''}</em></span><span class="bt"><span class="bf" style="display:block;width:${it.v/max*100}%;background:${css(colorFn(it))}"></span></span>`;
+    if(onClick)b.onclick=()=>onClick(it);el.appendChild(b)});
+}
+function drawKat(base){
+  const c={};base.forEach(r=>c[r[2]]=(c[r[2]]||0)+1);
+  const items=KATS.map((n,i)=>({n,i,v:c[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  bars($('katList'),items,base.length,it=>catCol(it.i),it=>{st.kat=st.kat===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.kat);
+}
+function drawKec(rows){
+  const c={};rows.forEach(r=>c[r[3]]=(c[r[3]]||0)+1);
+  const items=Object.entries(c).map(([i,v])=>({n:KECS[i],i:+i,v})).sort((a,b)=>b.v-a.v);
+  $('subK').textContent=items.length+' wilayah';
+  bars($('kecList'),items,rows.length,()=>'--c2',it=>{st.kec=st.kec===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.kec);
+}
+function drawDonut(base){
+  chartDefaults();const c={};base.forEach(r=>c[r[2]]=(c[r[2]]||0)+1);
+  const items=KATS.map((n,i)=>({n,i,v:c[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  const top=items.slice(0,7),rest=items.slice(7),rv=rest.reduce((a,b)=>a+b.v,0);
+  const parts=top.map(x=>({n:x.n,v:x.v,col:catCol(x.i)}));if(rv)parts.push({n:'Lainnya',v:rv,col:'--c9'});
+  const tot=base.length;
+  $('subD').textContent=st.y===0?'Semua tahun':'Tahun '+st.y;
+  $('dc').innerHTML=`<b>${fmt(tot)}</b><span>bangunan</span>`;
+  $('legD').innerHTML=parts.map(p=>`<span><i style="background:${css(p.col)}"></i>${esc(p.n)} ${pct(p.v,tot)}</span>`).join('');
+  if(cD)cD.destroy();
+  cD=new Chart($('cD'),{type:'doughnut',data:{labels:parts.map(p=>p.n),datasets:[{data:parts.map(p=>p.v),backgroundColor:parts.map(p=>css(p.col)),borderColor:css('--panel'),borderWidth:2}]},
+   options:{responsive:true,maintainAspectRatio:false,cutout:'62%',animation:{duration:250},plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>` ${i.label}: ${fmt(i.parsed)} (${pct(i.parsed,tot)})`}}}}});
+}
+const PER=20;
+function drawList(){
+  const cur=sel(st.y,st.kat,st.kec).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  const pages=Math.max(1,Math.ceil(cur.length/PER));
+  st.page=Math.min(st.page,pages-1);const sl=cur.slice(st.page*PER,st.page*PER+PER);
+  $('subL').textContent=fmt(cur.length)+' inspeksi, terbaru di atas';
+  $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Jenis</th><th>Kecamatan</th></tr></thead><tbody>'+
+   sl.map(r=>`<tr><td class="d">${r[1]?fmtD(r[1]):'Tahun '+r[0]}</td><td><span class="chip"><i style="background:${css(catCol(r[2]))}"></i>${esc(KATS[r[2]])}</span></td><td>${esc(KECS[r[3]])}</td></tr>`).join('')+'</tbody>';
+  $('pgi').textContent=cur.length?`Halaman ${st.page+1} dari ${fmt(pages)}`:'Tidak ada data pada filter ini';
+  $('pp').disabled=st.page===0;$('pn').disabled=st.page>=pages-1;
+}
+build();render();
+
+
+
+return{render:()=>render(),destroy:()=>{try{cM&&cM.destroy()}catch(e){}try{cD&&cD.destroy()}catch(e){}}};
+
+},pemberdayaan:function(){
+
+/*@@DATA:pemberdayaan@@*/
+const JEN=D.jenis,KEL=D.kel,KEC=D.kec,R=D.rows; // r=[tahun,yyyymmdd,jenis,kelompok,kecamatan,nama,peserta,laki(-1=tidak tercatat),perempuan]
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
+const MAXN=Math.max(...R.map(r=>r[1]));
+const tally={};R.forEach(r=>tally[r[3]]=(tally[r[3]]||0)+1);
+const RANK={};Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).forEach((k,i)=>RANK[k]=i);
+const NCOL=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'];
+const catCol=k=>RANK[k]<8?NCOL[RANK[k]]:'--c9';
+const st={y:MAXY,j:-1,k:-1,c:-1,m:'k',page:0};
+const fmt=n=>n.toLocaleString('id-ID');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtD=n=>{const s=String(n);return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4)};
+const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
+const val=r=>st.m==='k'?1:r[6];
+const sum=(a,f)=>a.reduce((x,r)=>x+f(r),0);
+function sel(y,j,k,c){return R.filter(r=>(y===0||r[0]===y)&&(j<0||r[2]===j)&&(k<0||r[3]===k)&&(c<0||r[4]===c))}
+function delta(c,p){if(!p)return '';const v=(c-p)/p*100,up=v>=0;return `<span class="dl ${up?'up':'dn'}">${up?'+':'-'}${Math.abs(v).toFixed(1).replace('.',',')}%</span>`}
+let cM,cD;
+function setYear(y){st.y=y;st.page=0;render()}
+function fillSel(id,items,all){$(id).innerHTML=`<option value="-1">${all}</option>`+items.map(([n,i])=>`<option value="${i}">${esc(n)}</option>`).join('')}
+function build(){
+  fillSel('jen',JEN.map((n,i)=>[n,i]),'Semua kegiatan');
+  fillSel('kel',Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).map(i=>[KEL[i],i]),'Semua kelompok');
+  fillSel('kec',KEC.map((n,i)=>[n,i]).sort((a,b)=>a[0].localeCompare(b[0])),'Semua kecamatan');
+  $('jen').onchange=e=>{st.j=+e.target.value;st.page=0;render()};
+  $('kel').onchange=e=>{st.k=+e.target.value;st.page=0;render()};
+  $('kec').onchange=e=>{st.c=+e.target.value;st.page=0;render()};
+  $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
+  $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
+  $('all').onclick=()=>setYear(0);
+  $('clr').onclick=()=>{st.y=MAXY;st.j=-1;st.k=-1;st.c=-1;st.page=0;render()};
+  $('mk').onclick=()=>{st.m='k';render()};$('mp').onclick=()=>{st.m='p';render()};
+  $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
+  $('pn').onclick=()=>{st.page++;drawList()};
+}
+function render(){
+  const {y,j,k,c}=st;
+  $('yl').textContent=y===0?'Semua':y;
+  $('py').disabled=y!==0&&y<=MINY;$('ny').disabled=y!==0&&y>=MAXY;
+  $('all').setAttribute('aria-pressed',String(y===0));
+  $('jen').value=j;$('kel').value=k;$('kec').value=c;
+  $('mk').setAttribute('aria-pressed',String(st.m==='k'));$('mp').setAttribute('aria-pressed',String(st.m==='p'));
+  $('clr').hidden=(y===MAXY&&j<0&&k<0&&c<0);
+  const cur=sel(y,j,k,c);
+  const rng=y===0?`${MINY} sampai ${MAXY}`:(y===MAXY?`1 Jan ${y} sampai ${fmtD(MAXN)}`:`Tahun ${y}`);
+  $('lead').textContent=`${j<0?'Semua kegiatan':JEN[j]}${k>=0?', '+KEL[k]:''}${c>=0?', Kec. '+KEC[c]:''}, ${rng}.`;
+  const total=cur.length,pes=sum(cur,r=>r[6]);
+  let dK='Pada rentang terpilih',dP='Pada rentang terpilih';
+  if(y!==0&&y>MINY){
+    const pa=sel(y-1,j,k,c),lim=y===MAXY?MAXN%10000:99999;
+    const pv=y===MAXY?pa.filter(r=>r[1]%10000<=lim):pa;
+    const lab=y===MAXY?'dibanding periode sama tahun lalu':'dibanding tahun lalu';
+    if(pv.length){dK=delta(total,pv.length)+lab;dP=delta(pes,sum(pv,r=>r[6]))+lab}
+  }
+  const g=cur.filter(r=>r[7]>=0),L=sum(g,r=>r[7]),P=sum(g,r=>r[8]),G=L+P;
+  const gn=g.length?(g.length<cur.length?` &middot; ${fmt(g.length)} dari ${fmt(cur.length)} kegiatan punya data gender`:''):'';
+  const gs=(x)=>G?`${pct(x,G)} dari ${fmt(G)} peserta yang tercatat gendernya${gn}`:'Data gender belum tercatat';
+  $('kpis').innerHTML=`
+   <div class="kpi hero"><div class="kl">Total kegiatan</div><div class="kv">${fmt(total)}</div><div class="ks">${dK}</div></div>
+   <div class="kpi"><div class="kl">Total peserta</div><div class="kv">${fmt(pes)}</div><div class="ks">${dP}</div></div>
+   <div class="kpi"><div class="kl">Laki-laki</div><div class="kv ${G?'':'na'}">${G?fmt(L):'-'}</div><div class="ks">${gs(L)}</div></div>
+   <div class="kpi"><div class="kl">Perempuan</div><div class="kv ${G?'':'na'}">${G?fmt(P):'-'}</div><div class="ks">${gs(P)}</div></div>`;
+  drawMonthly(cur);drawDonut(sel(y,j,-1,c));drawLists();drawList();
+}
+function chartDefaults(){Chart.defaults.font.family='Figtree,system-ui,sans-serif';Chart.defaults.font.size=11;Chart.defaults.color=css('--mute')}
+function drawMonthly(cur){
+  chartDefaults();const {y}=st,unit=st.m==='k'?'Kegiatan':'Peserta';
+  let labels,keyOf,src;
+  if(y!==0){const last=Math.max(1,...cur.map(r=>Math.floor(r[1]/100)%100));labels=MON.slice(0,last);keyOf=r=>Math.floor(r[1]/100)%100-1;src=cur}
+  else{labels=YEARS.map(String);keyOf=r=>YEARS.indexOf(r[0]);src=sel(0,st.j,st.k,st.c)}
+  const order=Object.keys(tally).map(Number).sort((a,b)=>RANK[a]-RANK[b]);
+  const groups=st.k<0?order.map(k=>[k]):[[st.k]];
+  const sets=groups.map(gr=>({label:KEL[gr[0]],backgroundColor:css(catCol(gr[0])),borderWidth:0,data:labels.map(()=>0)}));
+  src.forEach(r=>{const i=keyOf(r);if(i<0||i>=labels.length)return;const gi=groups.findIndex(gr=>gr.includes(r[3]));if(gi>=0)sets[gi].data[i]+=val(r)});
+  const tot=labels.map((_,i)=>sets.reduce((a,s)=>a+s.data[i],0));
+  $('ttlM').textContent=`${unit} per ${y!==0?'bulan':'tahun'}`;
+  const mx=tot.indexOf(Math.max(...tot));
+  $('subM').textContent=tot.length&&tot[mx]?`Puncak: ${labels[mx]} (${fmt(tot[mx])})`:'';
+  $('legM').innerHTML=sets.map(s=>`<span><i style="background:${s.backgroundColor}"></i>${esc(s.label)}</span>`).join('');
+  const plug={id:'tot',afterDatasetsDraw(ch){const {ctx,scales:{x,y:yy}}=ch;ctx.save();ctx.fillStyle=css('--ink');ctx.font='500 10px "IBM Plex Mono",monospace';ctx.textAlign='center';
+    tot.forEach((t,i)=>{if(t>0)ctx.fillText(fmt(t),x.getPixelForValue(i),yy.getPixelForValue(t)-5)});ctx.restore()}};
+  if(cM)cM.destroy();
+  cM=new Chart($('cM'),{type:'bar',data:{labels,datasets:sets},plugins:[plug],options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},layout:{padding:{top:16}},
+    plugins:{legend:{display:false},tooltip:{mode:'index',callbacks:{footer:i=>'Total: '+fmt(i.reduce((a,b)=>a+b.parsed.y,0))}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{autoSkip:true,maxRotation:0}},y:{stacked:true,beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{callback:v=>fmt(v)}}}}});
+}
+function bars(el,items,total,colorFn,onClick,activeFn){
+  const max=Math.max(1,...items.map(i=>i.v));el.innerHTML='';
+  items.forEach(it=>{const b=document.createElement('button');b.className='br'+(activeFn(it)?' on':'');
+    b.innerHTML=`<span class="bn">${esc(it.n)}</span><span class="bv">${fmt(it.v)}<em>${pct(it.v,total)}</em></span><span class="bt"><span class="bf" style="display:block;width:${it.v/max*100}%;background:${css(colorFn(it))}"></span></span>`;
+    b.onclick=()=>onClick(it);el.appendChild(b)});
+}
+function tallyBy(rows,idx){const c={};rows.forEach(r=>c[r[idx]]=(c[r[idx]]||0)+val(r));return c}
+function drawLists(){
+  const {y,j,k,c}=st;
+  const bj=sel(y,-1,k,c),cj=tallyBy(bj,2),tj=sum(bj,val);
+  bars($('jenList'),JEN.map((n,i)=>({n,i,v:cj[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),tj,it=>'--c2',it=>{st.j=st.j===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.j);
+  const bk=sel(y,j,-1,c),ck=tallyBy(bk,3),tk=sum(bk,val);
+  bars($('kelList'),KEL.map((n,i)=>({n,i,v:ck[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),tk,it=>catCol(it.i),it=>{st.k=st.k===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.k);
+  const bc=sel(y,j,k,-1),cc=tallyBy(bc,4),tc=sum(bc,val);
+  const items=KEC.map((n,i)=>({n,i,v:cc[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  $('subK').textContent=items.length+' wilayah';
+  bars($('kecList'),items,tc,()=>'--c2',it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);
+}
+function drawDonut(base){
+  chartDefaults();const c=tallyBy(base,3),unit=st.m==='k'?'kegiatan':'peserta';
+  const items=KEL.map((n,i)=>({n,i,v:c[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  const tot=sum(items,x=>x.v);
+  $('subD').textContent=st.y===0?'Semua tahun':'Tahun '+st.y;
+  $('dc').innerHTML=`<b>${fmt(tot)}</b><span>${unit}</span>`;
+  $('legD').innerHTML=items.map(p=>`<span><i style="background:${css(catCol(p.i))}"></i>${esc(p.n)} ${pct(p.v,tot)}</span>`).join('');
+  if(cD)cD.destroy();
+  cD=new Chart($('cD'),{type:'doughnut',data:{labels:items.map(p=>p.n),datasets:[{data:items.map(p=>p.v),backgroundColor:items.map(p=>css(catCol(p.i))),borderColor:css('--panel'),borderWidth:2}]},
+   options:{responsive:true,maintainAspectRatio:false,cutout:'62%',animation:{duration:250},plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>` ${i.label}: ${fmt(i.parsed)} (${pct(i.parsed,tot)})`}}}}});
+}
+const PER=20;
+function drawList(){
+  const cur=sel(st.y,st.j,st.k,st.c).sort((a,b)=>b[0]-a[0]||b[1]-a[1]||a[5].localeCompare(b[5]));
+  const pages=Math.max(1,Math.ceil(cur.length/PER));
+  st.page=Math.min(st.page,pages-1);const sl=cur.slice(st.page*PER,st.page*PER+PER);
+  $('subL').textContent=fmt(cur.length)+' kegiatan, terbaru di atas';
+  $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Nama lembaga</th><th>Kegiatan</th><th>Kelompok</th><th>Kecamatan</th><th class="r">Peserta</th></tr></thead><tbody>'+
+   sl.map(r=>`<tr><td class="d">${fmtD(r[1])}</td><td class="nk">${esc(r[5]||'(tanpa nama)')}</td><td>${esc(JEN[r[2]])}</td><td><span class="chip"><i style="background:${css(catCol(r[3]))}"></i>${esc(KEL[r[3]])}</span></td><td>${esc(KEC[r[4]])}</td><td class="r">${fmt(r[6])}</td></tr>`).join('')+'</tbody>';
+  $('pgi').textContent=cur.length?`Halaman ${st.page+1} dari ${fmt(pages)}`:'Tidak ada data pada filter ini';
+  $('pp').disabled=st.page===0;$('pn').disabled=st.page>=pages-1;
+}
+build();render();
+
+
+
+return{render:()=>render(),destroy:()=>{try{cM&&cM.destroy()}catch(e){}try{cD&&cD.destroy()}catch(e){}}};
+
+}
+};
+(function(){
+  const host=document.getElementById('mod');let cur=null,name=null;
+  function mount(k){
+    if(cur){try{cur.destroy()}catch(e){}cur=null}
+    name=k;host.className='m-'+k;host.innerHTML='';
+    host.appendChild(document.getElementById('t-'+k).content.cloneNode(true));
+    document.getElementById('h1').textContent=META[k].h1;
+    document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.m===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+    host.setAttribute('aria-labelledby','tab-'+k);
+    {const t=document.getElementById('tab-'+k),bar=t.parentNode;bar.scrollLeft=t.offsetLeft-(bar.clientWidth-t.offsetWidth)/2}
+    cur=MODS[k]();
+    document.title='SADAM \u00b7 '+META[k].label;
+  }
+  function go(k,push){
+    if(!MODS[k]||k===name)return;
+    mount(k);
+    if(push){try{history.replaceState(null,'','#'+k)}catch(e){}}
+    const top=document.querySelector('.top');if(top&&top.getBoundingClientRect().bottom<0)top.scrollIntoView();
+  }
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.m,true)));
+  document.querySelector('.tabs').addEventListener('keydown',e=>{
+    const ks=Object.keys(MODS),i=ks.indexOf(name);let n=-1;
+    if(e.key==='ArrowRight')n=(i+1)%ks.length;else if(e.key==='ArrowLeft')n=(i+ks.length-1)%ks.length;else return;
+    e.preventDefault();go(ks[n],true);document.getElementById('tab-'+ks[n]).focus();
+  });
+  addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+  new MutationObserver(()=>cur&&cur.render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>cur&&cur.render());
+  let k0=(location.hash||'').slice(1);if(!MODS[k0])k0='pemadaman';
+  mount(k0);
+})();
+</script>

@@ -1,0 +1,6 @@
+data/
+tools/orig_rows.json
+tools/original.html
+*.xlsx
+~$*
+__pycache__/

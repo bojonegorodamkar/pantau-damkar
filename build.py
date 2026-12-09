@@ -1,0 +1,227 @@
+"""Bangun index.html dashboard SADAM dari file Excel di folder data/.
+
+Pakai:  python build.py
+Hasil:  index.html (siap diunggah ke GitHub Pages)
+
+Hanya kolom yang dipakai grafik yang dimasukkan ke dashboard. Kolom pribadi
+(pelapor, alamat detail, anggota, dll) TIDAK pernah dibaca ke hasil.
+"""
+import json
+import os
+import re
+import sys
+from datetime import datetime
+
+import pandas as pd
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(BASE, "data")
+
+F_KEBAKARAN = "DATA-KEBAKARAN_FINAL_2018-2026.xlsx"
+F_PENYELAMATAN = "data-penyelamatan 2019-2026.xlsx"
+F_INSPEKSI = "data-Inspeksi_Lengkap_2019-2026_v3.xlsx"
+F_PEMBERDAYAAN = "data-Pemberdayaan_Lengkap_2022-2026-b.xlsx"
+
+# Penyelamatan: jenis kegiatan di Excel -> kategori di dashboard
+PENYELAMATAN_KAT = {
+    "Penanganan Ular": "Ular",
+    "Penanganan Tawon": "Tawon",
+    "Penanganan Pohon Tumbang": "Pohon Tumbang",
+    "Penanganan Hewan Lain2": "Hewan Lain",
+    "Penanganan Lain2": "Lain-lain",
+    "Penyemprotan BBM/ Material Tumpah": "BBM / Material Tumpah",
+    "Pelepasan Cincin": "Pelepasan Cincin",
+    "Evakuasi Kecelakaan Lalu Lintas": "Laka Lantas",
+    "Penanganan Kucing": "Kucing",
+    "Evakuasi korban Tenggelam/ Laka Air": "Evakuasi Korban",
+    "Evakuasi Kecelakaan Kerja/Vertical Rescue": "Evakuasi Korban",
+    "Penanganan Korban Tersengat Listrik": "Evakuasi Korban",
+    "Evakuasi Korban Bunuh Diri": "Evakuasi Korban",
+}
+
+
+def blank(v):
+    return v is None or (isinstance(v, float) and pd.isna(v)) or v is pd.NaT or str(v).strip() in ("", "nan", "NaT")
+
+
+PLAT = re.compile(r"(?:(?i:no\s?pol|no)\.?\s*:?\s*)?(?<![A-Za-z0-9])[A-Z]{1,2}\s?\d{1,4}\s?[A-Z]{1,3}(?![A-Za-z0-9])")
+PLAT_KATA = re.compile(r"(?i:no\s?pol|no)\.?\s*:?\s*(?=\[nopol\])")
+NIK = re.compile(r"(?<!\d)\d{16}(?!\d)")
+HP = re.compile(r"(?<!\d)(?:\+62|62|0)8\d{8,11}(?!\d)")
+
+
+def clean(v):
+    return "" if blank(v) else " ".join(str(v).split())
+
+
+def kec_luar(k):
+    """Kecamatan di luar Kabupaten Bojonegoro digabung jadi satu: 'Luar kabupaten'."""
+    return "Luar kabupaten" if k.lower().startswith("luar kab") else k
+
+
+def sanitize(text):
+    """Buang data pribadi dari teks bebas: plat nomor, NIK, nomor HP."""
+    t = PLAT.sub("[nopol]", text)
+    t = PLAT_KATA.sub("", t)
+    t = NIK.sub("[nik]", t)
+    t = HP.sub("[hp]", t)
+    return t
+
+
+def ymd(v):
+    if blank(v):
+        return 0
+    if isinstance(v, (datetime, pd.Timestamp)):
+        return v.year * 10000 + v.month * 100 + v.day
+    d = pd.to_datetime(str(v), errors="coerce")
+    return 0 if pd.isna(d) else d.year * 10000 + d.month * 100 + d.day
+
+
+def num(v, default=0):
+    if blank(v):
+        return default
+    try:
+        f = float(v)
+        return int(f) if f == int(f) else f
+    except (TypeError, ValueError):
+        return default
+
+
+class Dict:
+    """Daftar nilai unik; urutan lama dipertahankan, nilai baru ditambah di belakang."""
+
+    def __init__(self, items):
+        self.items = list(items)
+        self.idx = {v: i for i, v in enumerate(self.items)}
+
+    def get(self, v, empty=None):
+        if v == "" and empty is not None:
+            return empty
+        if v not in self.idx:
+            self.idx[v] = len(self.items)
+            self.items.append(v)
+        return self.idx[v]
+
+
+def col(df, prefix):
+    for c in df.columns:  # cocok persis huruf besar/kecil dulu
+        if str(c).strip().startswith(prefix):
+            return c
+    for c in df.columns:
+        if str(c).strip().lower().startswith(prefix.lower()):
+            return c
+    raise KeyError("Kolom '%s' tidak ada. Kolom tersedia: %s" % (prefix, list(df.columns)))
+
+
+def read(name, sheet=0):
+    path = os.path.join(DATA, name)
+    if not os.path.exists(path):
+        sys.exit("File tidak ditemukan: " + path)
+    return pd.read_excel(path, sheet_name=sheet)
+
+
+def build_pemadaman(seed):
+    df = read(F_KEBAKARAN, "DATA FINAL")
+    kec, desa, obj, peny, giat = (Dict(seed[k]) for k in ("kec", "desa", "obj", "peny", "giat"))
+    c = dict(
+        th=col(df, "Tahun"), tgl=col(df, "Tanggal"), kec=col(df, "Kecamatan"), desa=col(df, "Desa_Kelurahan"),
+        obj=col(df, "kategori"), peny=col(df, "penyebab kebakaran"), giat=col(df, "Giat Kejadian"),
+        rugi=col(df, "Jumlah Kerugian"), korban=col(df, "Jumlah Korban"), rt=col(df, "respontime (ya"),
+    )
+    rows = []
+    for _, r in df.iterrows():
+        if blank(r[c["th"]]):
+            continue
+        rt = clean(r[c["rt"]]).lower()
+        rows.append([
+            int(r[c["th"]]), ymd(r[c["tgl"]]),
+            kec.get(clean(r[c["kec"]]).upper()), desa.get(clean(r[c["desa"]])),
+            obj.get(clean(r[c["obj"]])), peny.get(clean(r[c["peny"]])), giat.get(clean(r[c["giat"]])),
+            num(r[c["rugi"]]), num(r[c["korban"]]), 1 if rt == "ya" else 2 if rt == "tidak" else 0,
+        ])
+    return dict(kec=kec.items, desa=desa.items, obj=obj.items, peny=peny.items, giat=giat.items, rows=rows)
+
+
+def build_penyelamatan(seed):
+    kats, kecs, desas, names = (Dict(seed[k]) for k in ("kats", "kecs", "desas", "names"))
+    xl = pd.ExcelFile(os.path.join(DATA, F_PENYELAMATAN))
+    rows = []
+    for sh in xl.sheet_names:
+        if not sh.strip().isdigit():
+            continue  # lewati sheet Rekap
+        df = xl.parse(sh)
+        c = dict(desa=col(df, "DESA"), kec=col(df, "kecamatan"), tgl=col(df, "tanggal"),
+                 nama=col(df, "nama kegiatan"), jenis=col(df, "jenis kegiatan"))
+        for _, r in df.iterrows():
+            if blank(r[c["tgl"]]):
+                continue
+            jenis = clean(r[c["jenis"]])
+            if jenis not in PENYELAMATAN_KAT:
+                sys.exit("Jenis kegiatan baru di sheet %s: '%s'. Tambahkan ke PENYELAMATAN_KAT di build.py." % (sh, jenis))
+            rows.append([
+                ymd(r[c["tgl"]]), kats.get(PENYELAMATAN_KAT[jenis]),
+                kecs.get(kec_luar(clean(r[c["kec"]])), -1), desas.get(clean(r[c["desa"]]), -1),
+                names.get(sanitize(clean(r[c["nama"]]))),
+            ])
+    rows.sort(key=lambda x: x[0])
+    return dict(kats=kats.items, kecs=kecs.items, desas=desas.items, names=names.items, rows=rows)
+
+
+def build_inspeksi(seed):
+    df = read(F_INSPEKSI)
+    kats, kecs = Dict(seed["kats"]), Dict(seed["kecs"])
+    c = dict(th=col(df, "Tahun"), tgl=col(df, "Tanggal"), kat=col(df, "Kategori"),
+             kec=col(df, "Kecamatan"), ket=col(df, "Keterangan"))
+    rows = []
+    for _, r in df.iterrows():
+        if blank(r[c["th"]]):
+            continue
+        k = clean(r[c["ket"]]).lower()
+        rows.append([int(r[c["th"]]), ymd(r[c["tgl"]]), kats.get(clean(r[c["kat"]])),
+                     kecs.get(clean(r[c["kec"]]).title()), "",
+                     1 if k == "sesuai" else 2 if k == "tidak sesuai" else 0])
+    return dict(kats=kats.items, kecs=kecs.items, rows=rows)
+
+
+def build_pemberdayaan(seed):
+    df = read(F_PEMBERDAYAAN, "Pemberdayaan")
+    jenis, kel, kec = Dict(seed["jenis"]), Dict(seed["kel"]), Dict(seed["kec"])
+    c = dict(th=col(df, "Tahun"), tgl=col(df, "Tanggal"), jenis=col(df, "Jenis Kegiatan"),
+             kel=col(df, "Klasifikasi"), kec=col(df, "Kecamatan"), nama=col(df, "Nama Lembaga"),
+             p=col(df, "Jumlah Peserta"), l=col(df, "Laki"), w=col(df, "Perempuan"))
+    rows = []
+    for _, r in df.iterrows():
+        if blank(r[c["th"]]):
+            continue
+        rows.append([int(r[c["th"]]), ymd(r[c["tgl"]]), jenis.get(clean(r[c["jenis"]])),
+                     kel.get(clean(r[c["kel"]])), kec.get(clean(r[c["kec"]]).title()),
+                     str(r[c["nama"]]).strip() if not blank(r[c["nama"]]) else "", num(r[c["p"]]), num(r[c["l"]], -1), num(r[c["w"]], -1)])
+    return dict(jenis=jenis.items, kel=kel.items, kec=kec.items, rows=rows)
+
+
+BUILDERS = dict(pemadaman=build_pemadaman, penyelamatan=build_penyelamatan,
+                inspeksi=build_inspeksi, pemberdayaan=build_pemberdayaan)
+
+
+def build_all():
+    seed = json.load(open(os.path.join(BASE, "tools", "seed.json"), encoding="utf-8"))
+    return {k: fn(seed[k]) for k, fn in BUILDERS.items()}
+
+
+def main():
+    out = build_all()
+    html = open(os.path.join(BASE, "template.html"), encoding="utf-8").read()
+    for k, d in out.items():
+        line = "const D=" + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";"
+        marker = "/*@@DATA:%s@@*/" % k
+        if marker not in html:
+            sys.exit("Penanda %s tidak ada di template.html" % marker)
+        html = html.replace(marker, line)
+        print("%-13s %6d baris" % (k, len(d["rows"])))
+    with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    print("Selesai -> index.html")
+
+
+if __name__ == "__main__":
+    main()
