@@ -214,7 +214,7 @@ def main():
     out = build_all()
     html = open(os.path.join(BASE, "template.html"), encoding="utf-8").read()
     for k, d in out.items():
-        line = "const D=" + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";"
+        line = "const D=(window.__LIVE&&window.__LIVE['%s'])||" % k + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";"
         marker = "/*@@DATA:%s@@*/" % k
         if marker not in html:
             sys.exit("Penanda %s tidak ada di template.html" % marker)

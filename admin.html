@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Pantau Damkar Bojonegoro</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="config.js"></script>
+<style>
+:root{--bg:#f4f5f7;--panel:#fff;--ink:#14202b;--mute:#5d6b78;--line:#dde2e8;--brand:#c8321f;--ok:#14803c;--warn:#b45309;--bad:#b91c1c;--navy:#14202b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;flex:1}
+header .eyebrow{font-size:11px;letter-spacing:.08em;color:#f3a99f;text-transform:uppercase}
+header span.who{font-size:13px;color:#c9d3dc}
+main{max-width:1000px;margin:0 auto;padding:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card .meta{color:var(--mute);font-size:13px;margin-bottom:12px}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.danger{border-color:#e8b4b4;color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=email],input[type=password],input[type=text]{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;margin:4px 0 12px}
+label{font-size:13px;color:var(--mute)}
+.login{max-width:380px;margin:60px auto}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--mute);cursor:pointer;transition:.15s}
+.drop.over{border-color:var(--brand);background:#fff6f4}
+.drop input{display:none}
+.msg{padding:10px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+.msg.ok{background:#e8f6ee;color:var(--ok)}.msg.warn{background:#fff4e0;color:var(--warn)}.msg.bad{background:#fdeaea;color:var(--bad)}.msg.info{background:#eaf1f8;color:#1e4a73}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row input[type=text]{flex:1;min-width:200px;margin:0}
+details{margin:8px 0;font-size:13.5px}summary{cursor:pointer;color:var(--mute)}
+.hide{display:none!important}
+.chip{display:inline-block;background:#eef1f4;border-radius:999px;padding:1px 9px;font-size:12px;margin:2px 3px 2px 0}
+.small{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="eyebrow">Pantau Damkar · Bojonegoro</div><h1>Halaman Admin</h1></div>
+  <span class="who" id="who"></span>
+  <button id="btnOut" class="hide">Keluar</button>
+</header>
+<main>
+
+<!-- LOGIN -->
+<section id="vLogin" class="card login hide">
+  <h2>Masuk admin</h2>
+  <div class="meta">Hanya untuk pengelola data. Pengunjung biasa tidak perlu masuk.</div>
+  <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+  <button class="primary" id="btnIn" style="width:100%">Masuk</button>
+  <div id="loginMsg"></div>
+</section>
+
+<!-- APLIKASI -->
+<section id="vApp" class="hide">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabUp" aria-selected="true">Unggah data</button>
+    <button role="tab" id="tabHist" aria-selected="false">Riwayat &amp; kembalikan</button>
+  </div>
+
+  <div id="pUp">
+    <div class="msg info">Excel dibaca dan disamarkan <b>di browser ini</b>. File Excel-nya tidak pernah dikirim ke server; yang tayang hanya data bersih untuk grafik (plat nomor, NIK, dan nomor HP otomatis dibuang).</div>
+    <div id="cards"></div>
+  </div>
+
+  <div id="pHist" class="hide">
+    <div class="card"><h2>Riwayat penerbitan</h2><div class="meta">Tiap penerbitan tersimpan sebagai versi. Mengembalikan versi lama dicatat sebagai versi baru, jadi riwayat tidak hilang.</div>
+      <div id="hist">Memuat…</div></div>
+  </div>
+</section>
+</main>
+
+<script>
+const sb = supabase.createClient(PANTAU_CFG.url, PANTAU_CFG.key);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => Number(n).toLocaleString('id-ID');
+const tgl = s => new Date(s).toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'});
+
+/* ============ Pengolahan data (setara build.py) ============ */
+const PENYELAMATAN_KAT = {
+  "Penanganan Ular":"Ular","Penanganan Tawon":"Tawon","Penanganan Pohon Tumbang":"Pohon Tumbang",
+  "Penanganan Hewan Lain2":"Hewan Lain","Penanganan Lain2":"Lain-lain",
+  "Penyemprotan BBM/ Material Tumpah":"BBM / Material Tumpah","Pelepasan Cincin":"Pelepasan Cincin",
+  "Evakuasi Kecelakaan Lalu Lintas":"Laka Lantas","Penanganan Kucing":"Kucing",
+  "Evakuasi korban Tenggelam/ Laka Air":"Evakuasi Korban","Evakuasi Kecelakaan Kerja/Vertical Rescue":"Evakuasi Korban",
+  "Penanganan Korban Tersengat Listrik":"Evakuasi Korban","Evakuasi Korban Bunuh Diri":"Evakuasi Korban"
+};
+const PLAT = /(?:(?:[Nn][Oo]\s?[Pp][Oo][Ll]|[Nn][Oo])\.?\s*:?\s*)?(?<![A-Za-z0-9])[A-Z]{1,2}\s?\d{1,4}\s?[A-Z]{1,3}(?![A-Za-z0-9])/g;
+const PLAT_KATA = /(?:[Nn][Oo]\s?[Pp][Oo][Ll]|[Nn][Oo])\.?\s*:?\s*(?=\[nopol\])/g;
+const NIK = /(?<!\d)\d{16}(?!\d)/g;
+const HP = /(?<!\d)(?:\+62|62|0)8\d{8,11}(?!\d)/g;
+
+function blank(v){ if(v==null) return true; if(typeof v==='number') return isNaN(v); const s=String(v).trim(); return s===''||s==='nan'||s==='NaT'; }
+function clean(v){ return blank(v) ? '' : String(v).trim().split(/\s+/).join(' '); }
+function toTitle(s){ return s.toLowerCase().replace(/(^|[^A-Za-z])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); }
+function num(v, d=0){ if(blank(v)) return d; const f=Number(v); if(isNaN(f)) return d; return Number.isInteger(f)?f:f; }
+function intYear(v){ return Math.trunc(Number(v)); }
+function ymd(v){
+  if(blank(v)) return 0;
+  if(typeof v==='number'){ const c=XLSX.SSF.parse_date_code(v); return c? c.y*10000+c.m*100+c.d : 0; }
+  if(v instanceof Date) return v.getFullYear()*10000+(v.getMonth()+1)*100+v.getDate();
+  const s=String(v).trim(); let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return +m[1]*10000+ +m[2]*100+ +m[3];
+  m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/); if(m) return +m[3]*10000+ +m[2]*100+ +m[1];
+  return 0;
+}
+class Dict{
+  constructor(items){ this.items=[...(items||[])]; this.idx=new Map(this.items.map((v,i)=>[v,i])); this.added=[]; }
+  get(v, empty){ if(v==='' && empty!==undefined) return empty;
+    if(!this.idx.has(v)){ this.idx.set(v,this.items.length); this.items.push(v); this.added.push(v); }
+    return this.idx.get(v); }
+}
+function colFinder(headers){
+  return (prefix)=>{
+    let c=headers.find(h=>String(h).trim().startsWith(prefix));
+    if(c===undefined) c=headers.find(h=>String(h).trim().toLowerCase().startsWith(prefix.toLowerCase()));
+    if(c===undefined) throw new Error(`Kolom "${prefix}" tidak ditemukan. Kolom yang ada: ${headers.slice(0,25).join(', ')}`);
+    return c;
+  };
+}
+function sanitizer(stats){
+  return (text)=>{
+    let t=text;
+    t=t.replace(PLAT,()=>{stats.nopol++;return '[nopol]'});
+    t=t.replace(PLAT_KATA,'');
+    t=t.replace(NIK,()=>{stats.nik++;return '[nik]'});
+    t=t.replace(HP,()=>{stats.hp++;return '[hp]'});
+    return t;
+  };
+}
+const kecLuar = k => k.toLowerCase().startsWith('luar kab') ? 'Luar kabupaten' : k;
+
+// Setiap builder menerima {rows (array of objects), seed, stats, warn} dan mengembalikan data dashboard.
+const BUILDERS = {
+  pemadaman({rows,headers,seed}){
+    const C=colFinder(headers);
+    const c={th:C('Tahun'),tgl:C('Tanggal'),kec:C('Kecamatan'),desa:C('Desa_Kelurahan'),obj:C('kategori'),peny:C('penyebab kebakaran'),
+             giat:C('Giat Kejadian'),rugi:C('Jumlah Kerugian'),korban:C('Jumlah Korban'),rt:C('respontime (ya')};
+    const kec=new Dict(seed.kec),desa=new Dict(seed.desa),obj=new Dict(seed.obj),peny=new Dict(seed.peny),giat=new Dict(seed.giat);
+    const out=[]; let skip=0;
+    for(const r of rows){
+      if(blank(r[c.th])){skip++;continue}
+      const rt=clean(r[c.rt]).toLowerCase();
+      out.push([intYear(r[c.th]),ymd(r[c.tgl]),kec.get(clean(r[c.kec]).toUpperCase()),desa.get(clean(r[c.desa])),
+        obj.get(clean(r[c.obj])),peny.get(clean(r[c.peny])),giat.get(clean(r[c.giat])),num(r[c.rugi]),num(r[c.korban]),
+        rt==='ya'?1:rt==='tidak'?2:0]);
+    }
+    return {data:{kec:kec.items,desa:desa.items,obj:obj.items,peny:peny.items,giat:giat.items,rows:out},skip,added:{Kecamatan:kec.added,Desa:desa.added,Objek:obj.added,Penyebab:peny.added}};
+  },
+  penyelamatan({rows,headers,seed,stats,warn}){
+    const C=colFinder(headers);
+    const c={desa:C('DESA'),kec:C('kecamatan'),tgl:C('tanggal'),nama:C('nama kegiatan'),jenis:C('jenis kegiatan')};
+    const kats=new Dict(seed.kats),kecs=new Dict(seed.kecs),desas=new Dict(seed.desas),names=new Dict(seed.names);
+    const san=sanitizer(stats); const out=[]; let skip=0; const unk={};
+    for(const r of rows){
+      if(blank(r[c.tgl])){skip++;continue}
+      const j=clean(r[c.jenis]); let kat=PENYELAMATAN_KAT[j];
+      if(kat===undefined){ unk[j]=(unk[j]||0)+1; kat='Lain-lain'; }
+      out.push([ymd(r[c.tgl]),kats.get(kat),kecs.get(kecLuar(clean(r[c.kec])),-1),desas.get(clean(r[c.desa]),-1),names.get(san(clean(r[c.nama])))]);
+    }
+    for(const [j,n] of Object.entries(unk)) warn.push(`Jenis kegiatan tidak dikenal "${j||'(kosong)'}" (${fmt(n)} baris) dimasukkan ke kategori "Lain-lain". Cek ejaannya di Excel.`);
+    out.sort((a,b)=>a[0]-b[0]);
+    return {data:{kats:kats.items,kecs:kecs.items,desas:desas.items,names:names.items,rows:out},skip,added:{Kategori:kats.added,Kecamatan:kecs.added,Desa:desas.added}};
+  },
+  inspeksi({rows,headers,seed}){
+    const C=colFinder(headers);
+    const c={th:C('Tahun'),tgl:C('Tanggal'),kat:C('Kategori'),kec:C('Kecamatan'),ket:C('Keterangan')};
+    const kats=new Dict(seed.kats),kecs=new Dict(seed.kecs); const out=[]; let skip=0;
+    for(const r of rows){
+      if(blank(r[c.th])){skip++;continue}
+      const k=clean(r[c.ket]).toLowerCase();
+      out.push([intYear(r[c.th]),ymd(r[c.tgl]),kats.get(clean(r[c.kat])),kecs.get(toTitle(clean(r[c.kec]))),'',k==='sesuai'?1:k==='tidak sesuai'?2:0]);
+    }
+    return {data:{kats:kats.items,kecs:kecs.items,rows:out},skip,added:{Kategori:kats.added,Kecamatan:kecs.added}};
+  },
+  pemberdayaan({rows,headers,seed}){
+    const C=colFinder(headers);
+    const c={th:C('Tahun'),tgl:C('Tanggal'),jenis:C('Jenis Kegiatan'),kel:C('Klasifikasi'),kec:C('Kecamatan'),nama:C('Nama Lembaga'),p:C('Jumlah Peserta'),l:C('Laki'),w:C('Perempuan')};
+    const jenis=new Dict(seed.jenis),kel=new Dict(seed.kel),kec=new Dict(seed.kec); const out=[]; let skip=0;
+    for(const r of rows){
+      if(blank(r[c.th])){skip++;continue}
+      out.push([intYear(r[c.th]),ymd(r[c.tgl]),jenis.get(clean(r[c.jenis])),kel.get(clean(r[c.kel])),kec.get(toTitle(clean(r[c.kec]))),
+        blank(r[c.nama])?'':String(r[c.nama]).trim(),num(r[c.p]),num(r[c.l],-1),num(r[c.w],-1)]);
+    }
+    return {data:{jenis:jenis.items,kel:kel.items,kec:kec.items,rows:out},skip,added:{Jenis:jenis.added,Klasifikasi:kel.added,Kecamatan:kec.added}};
+  }
+};
+
+const DATASETS = {
+  pemadaman:    {label:'Pemadaman kebakaran',  sheet:'DATA FINAL',   hint:'DATA-KEBAKARAN_FINAL…xlsx (sheet “DATA FINAL”)', year:r=>r[0]},
+  penyelamatan: {label:'Penyelamatan',         sheet:'Kejadian',     hint:'Penyelamatan_2019-2026_v2.xlsx (sheet “Kejadian”)', year:r=>Math.floor(r[0]/10000)},
+  inspeksi:     {label:'Inspeksi bangunan',    sheet:'Inspeksi',     hint:'data-Inspeksi_Lengkap…xlsx (sheet “Inspeksi”)', year:r=>r[0]},
+  pemberdayaan: {label:'Pemberdayaan masyarakat', sheet:'Pemberdayaan', hint:'data-Pemberdayaan_Lengkap…xlsx (sheet “Pemberdayaan”)', year:r=>r[0]}
+};
+
+let live = {};      // data yang sedang tayang
+let seedFile = null;
+const pending = {}; // hasil olahan yang menunggu diterbitkan
+
+async function loadLive(){
+  const {data,error}=await sb.from('datasets').select('key,version,note,updated_at,data');
+  if(error) throw error;
+  live={}; (data||[]).forEach(r=>live[r.key]=r);
+}
+async function getSeed(key){
+  if(live[key]){ const {rows,...dicts}=live[key].data; return dicts; }
+  if(!seedFile){ try{ seedFile=await (await fetch('seed.json')).json(); }catch(e){ seedFile={}; } }
+  return seedFile[key]||{};
+}
+
+/* ============ Tampilan ============ */
+function renderCards(){
+  $('cards').innerHTML = Object.entries(DATASETS).map(([k,d])=>{
+    const l=live[k];
+    const info = l ? `Tayang: versi ${l.version} · ${tgl(l.updated_at)} · ${fmt(l.data.rows.length)} baris${l.note?` · “${esc(l.note)}”`:''}`
+                   : 'Belum ada data di server. Dashboard sementara memakai data bawaan.';
+    return `<div class="card" id="c-${k}"><h2>${d.label}</h2><div class="meta">${info}</div>
+      <label class="drop" id="drop-${k}"><input type="file" accept=".xlsx,.xlsm,.xls" id="f-${k}">
+        Tarik file Excel ke sini atau klik untuk memilih<br><span class="small">${esc(d.hint)}</span></label>
+      <div id="res-${k}"></div></div>`;
+  }).join('');
+  for(const k of Object.keys(DATASETS)){
+    const inp=$('f-'+k), drop=$('drop-'+k);
+    inp.addEventListener('change',()=>inp.files[0]&&handleFile(k,inp.files[0]));
+    ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+    ['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+    drop.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0]; if(f) handleFile(k,f)});
+  }
+}
+
+async function handleFile(key, file){
+  const res=$('res-'+key), d=DATASETS[key];
+  res.innerHTML='<div class="msg info">Membaca dan memeriksa “'+esc(file.name)+'”… (file besar bisa 5–10 detik)</div>';
+  delete pending[key];
+  try{
+    await new Promise(r=>setTimeout(r,30));
+    const buf=await file.arrayBuffer();
+    const names=XLSX.read(buf,{type:'array',bookSheets:true}).SheetNames;
+    if(!names.includes(d.sheet)) throw new Error(`Sheet “${d.sheet}” tidak ada di file ini. Sheet yang ada: ${names.join(', ')}`);
+    const wb=XLSX.read(buf,{type:'array',sheets:d.sheet});
+    const ws=wb.Sheets[d.sheet];
+    const rows=XLSX.utils.sheet_to_json(ws,{defval:null,raw:true});
+    if(!rows.length) throw new Error('Sheet kosong.');
+    const headers=Object.keys(rows[0]);
+    const stats={nopol:0,nik:0,hp:0}, warn=[];
+    const seed=await getSeed(key);
+    const out=BUILDERS[key]({rows,headers,seed,stats,warn});
+    // pemeriksaan kebocoran data pribadi pada hasil akhir
+    const blob=JSON.stringify(out.data);
+    const leaks=[...(blob.match(NIK)||[]),...(blob.match(HP)||[]),...(blob.match(PLAT)||[]).filter(x=>!/^\[/.test(x))];
+    if(out.data.rows.length<20) warn.push('Jumlah baris sangat sedikit ('+out.data.rows.length+'). Pastikan ini file yang benar.');
+    const prev=live[key]?live[key].data.rows.length:0;
+    if(prev && out.data.rows.length < prev*0.9) warn.push(`Jumlah baris turun dari ${fmt(prev)} menjadi ${fmt(out.data.rows.length)} (lebih dari 10%). Pastikan tidak ada baris yang terhapus tanpa sengaja.`);
+    pending[key]={data:out.data,file:file.name,blocked:leaks.length>0};
+    renderResult(key,out,stats,warn,leaks,file.name);
+  }catch(e){
+    res.innerHTML=`<div class="msg bad"><b>Gagal membaca file.</b> ${esc(e.message||e)}</div>`;
+  }
+}
+
+function yearTable(key,newRows){
+  const yr=DATASETS[key].year, a={}, b={};
+  (live[key]?live[key].data.rows:[]).forEach(r=>{const y=yr(r);a[y]=(a[y]||0)+1});
+  newRows.forEach(r=>{const y=yr(r);b[y]=(b[y]||0)+1});
+  const ys=[...new Set([...Object.keys(a),...Object.keys(b)])].sort();
+  const hasPrev=!!live[key];
+  return `<table><tr><th>Tahun</th>${hasPrev?'<th class="n">Tayang sekarang</th>':''}<th class="n">File baru</th>${hasPrev?'<th class="n">Selisih</th>':''}</tr>`+
+    ys.map(y=>{const p=a[y]||0,n=b[y]||0,df=n-p;
+      return `<tr><td>${y}</td>${hasPrev?`<td class="n">${fmt(p)}</td>`:''}<td class="n">${fmt(n)}</td>${hasPrev?`<td class="n ${df>0?'up':df<0?'down':''}">${df>0?'+':''}${fmt(df)}</td>`:''}</tr>`}).join('')+'</table>';
+}
+
+function renderResult(key,out,stats,warn,leaks,fname){
+  const total=out.data.rows.length, prev=live[key]?live[key].data.rows.length:null;
+  let h=`<div class="msg ok"><b>${esc(fname)}</b> terbaca: ${fmt(total)} baris${prev!=null?` (tayang sekarang ${fmt(prev)}, selisih ${total-prev>=0?'+':''}${fmt(total-prev)})`:''}${out.skip?`; ${fmt(out.skip)} baris kosong dilewati`:''}.</div>`;
+  if(stats.nopol||stats.nik||stats.hp) h+=`<div class="msg info">Penyamaran otomatis: ${fmt(stats.nopol)} plat nomor, ${fmt(stats.nik)} NIK, ${fmt(stats.hp)} nomor HP diganti penanda.</div>`;
+  if(leaks.length) h+=`<div class="msg bad"><b>Data pribadi masih terdeteksi (${leaks.length}) di hasil akhir, jadi tidak boleh diterbitkan.</b> Contoh: ${esc(leaks.slice(0,3).join(' | '))}. Bersihkan di Excel lalu unggah ulang.</div>`;
+  warn.forEach(w=>h+=`<div class="msg warn">⚠ ${esc(w)}</div>`);
+  const adds=Object.entries(out.added||{}).filter(([,v])=>v.length);
+  if(adds.length && live[key]){
+    h+=`<details><summary>Nilai baru yang belum ada di data tayang (${adds.map(([k,v])=>k+': '+v.length).join(', ')}) — cek apakah ada salah ketik</summary>`+
+       adds.map(([k,v])=>`<div><b>${k}</b><br>${v.slice(0,60).map(x=>`<span class="chip">${esc(x||'(kosong)')}</span>`).join('')}${v.length>60?` …+${v.length-60} lagi`:''}</div>`).join('')+`</details>`;
+  }
+  h+=`<details open><summary>Jumlah baris per tahun</summary>${yearTable(key,out.data.rows)}</details>`;
+  h+=`<div class="row" style="margin-top:12px"><input type="text" id="note-${key}" placeholder="Catatan versi (mis. “Data Januari 2027”)" maxlength="120">
+      <button class="primary" id="pub-${key}" ${leaks.length?'disabled':''}>Terbitkan ke dashboard</button></div><div id="pubmsg-${key}"></div>`;
+  $('res-'+key).innerHTML=h;
+  $('pub-'+key).addEventListener('click',()=>publish(key));
+}
+
+async function publish(key){
+  const p=pending[key]; if(!p||p.blocked) return;
+  const btn=$('pub-'+key), msg=$('pubmsg-'+key);
+  const note=$('note-'+key).value.trim()||('Unggah '+p.file);
+  btn.disabled=true; msg.innerHTML='<div class="msg info">Menerbitkan…</div>';
+  const {data,error}=await sb.rpc('publish_dataset',{p_key:key,p_data:p.data,p_note:note});
+  if(error){ btn.disabled=false; msg.innerHTML=`<div class="msg bad">Gagal menerbitkan: ${esc(error.message)}</div>`; return; }
+  msg.innerHTML=`<div class="msg ok"><b>Berhasil diterbitkan sebagai versi ${data}.</b> Dashboard publik langsung memakai data ini.</div>`;
+  delete pending[key];
+  await loadLive();
+  const meta=document.querySelector('#c-'+key+' .meta');
+  if(meta){ const l=live[key]; meta.textContent=`Tayang: versi ${l.version} · ${tgl(l.updated_at)} · ${fmt(l.data.rows.length)} baris · “${l.note||''}”`; }
+}
+
+async function renderHist(){
+  $('hist').textContent='Memuat…';
+  const {data,error}=await sb.from('dataset_history').select('key,version,note,created_at').order('created_at',{ascending:false}).limit(60);
+  if(error){ $('hist').innerHTML=`<div class="msg bad">${esc(error.message)}</div>`; return; }
+  if(!data.length){ $('hist').innerHTML='<div class="small">Belum ada versi yang diterbitkan.</div>'; return; }
+  $('hist').innerHTML='<table><tr><th>Data</th><th>Versi</th><th>Waktu</th><th>Catatan</th><th></th></tr>'+
+    data.map(r=>{const cur=live[r.key]&&live[r.key].version===r.version;
+      return `<tr><td>${esc(DATASETS[r.key]?.label||r.key)}</td><td>${r.version}${cur?' <span class="chip">tayang</span>':''}</td><td>${tgl(r.created_at)}</td><td>${esc(r.note||'')}</td>
+      <td>${cur?'':`<button class="danger" data-k="${r.key}" data-v="${r.version}">Kembalikan</button>`}</td></tr>`}).join('')+'</table>';
+  $('hist').querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',async()=>{
+    if(!confirm(`Kembalikan “${DATASETS[b.dataset.k]?.label}” ke versi ${b.dataset.v}? Dashboard publik langsung berubah.`)) return;
+    b.disabled=true;
+    const {error}=await sb.rpc('rollback_dataset',{p_key:b.dataset.k,p_version:+b.dataset.v});
+    if(error){ alert('Gagal: '+error.message); b.disabled=false; return; }
+    await loadLive(); renderCards(); renderHist();
+  }));
+}
+
+/* ============ Login ============ */
+function show(v){ ['vLogin','vApp'].forEach(x=>$(x).classList.toggle('hide',x!==v)); $('btnOut').classList.toggle('hide',v!=='vApp'); }
+async function enter(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){ show('vLogin'); return; }
+  const {data:adm,error}=await sb.from('admins').select('user_id');
+  if(error||!adm||!adm.length){ await sb.auth.signOut(); show('vLogin'); $('loginMsg').innerHTML='<div class="msg bad">Akun ini bukan admin.</div>'; return; }
+  $('who').textContent=session.user.email;
+  show('vApp');
+  try{ await loadLive(); }catch(e){ console.error(e); }
+  renderCards();
+}
+$('btnIn').addEventListener('click',async()=>{
+  $('loginMsg').innerHTML='';
+  const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+  $('pw').value='';
+  if(error){ $('loginMsg').innerHTML='<div class="msg bad">Email atau password salah.</div>'; return; }
+  enter();
+});
+$('pw').addEventListener('keydown',e=>{ if(e.key==='Enter') $('btnIn').click(); });
+$('btnOut').addEventListener('click',async()=>{ await sb.auth.signOut(); location.reload(); });
+$('tabUp').addEventListener('click',()=>{ $('pUp').classList.remove('hide'); $('pHist').classList.add('hide'); $('tabUp').setAttribute('aria-selected',true); $('tabHist').setAttribute('aria-selected',false); });
+$('tabHist').addEventListener('click',()=>{ $('pHist').classList.remove('hide'); $('pUp').classList.add('hide'); $('tabHist').setAttribute('aria-selected',true); $('tabUp').setAttribute('aria-selected',false); renderHist(); });
+enter();
+</script>
+</body>
+</html>

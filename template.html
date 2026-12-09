@@ -2,6 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="config.js"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -1170,5 +1171,15 @@ return{render:()=>render(),destroy:()=>{try{cM&&cM.destroy()}catch(e){}try{cD&&c
   matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>cur&&cur.render());
   let k0=(location.hash||'').slice(1);if(!MODS[k0])k0='pemadaman';
   mount(k0);
+  // Data terbaru dari server (diterbitkan lewat admin.html). Kalau gagal, dashboard tetap memakai data bawaan di halaman ini.
+  if(window.PANTAU_CFG){
+    const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+    fetch(PANTAU_CFG.url+'/rest/v1/datasets?select=key,data',{headers:{apikey:PANTAU_CFG.key},signal:ctl.signal})
+      .then(r=>r.ok?r.json():[]).then(rows=>{
+        if(!rows||!rows.length)return;
+        window.__LIVE={};rows.forEach(r=>{if(MODS[r.key])window.__LIVE[r.key]=r.data});
+        const k=name;name=null;mount(k); // gambar ulang dengan data server
+      }).catch(()=>{});
+  }
 })();
 </script>
