@@ -18,7 +18,10 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data")
 
 F_KEBAKARAN = "DATA-KEBAKARAN_FINAL_2018-2026.xlsx"
-F_PENYELAMATAN = "data-penyelamatan 2019-2026.xlsx"
+# Penyelamatan dibaca langsung dari Excel pusat (sheet "Kejadian").
+# Kalau namanya berganti (mis. v3), ubah dua baris ini.
+P_PENYELAMATAN = r"E:\python project\export laporan penyelamatan\Penyelamatan_2019-2026_v2.xlsx"
+SHEET_PENYELAMATAN = "Kejadian"
 F_INSPEKSI = "data-Inspeksi_Lengkap_2019-2026_v3.xlsx"
 F_PEMBERDAYAAN = "data-Pemberdayaan_Lengkap_2022-2026-b.xlsx"
 
@@ -144,12 +147,11 @@ def build_pemadaman(seed):
 
 def build_penyelamatan(seed):
     kats, kecs, desas, names = (Dict(seed[k]) for k in ("kats", "kecs", "desas", "names"))
-    xl = pd.ExcelFile(os.path.join(DATA, F_PENYELAMATAN))
+    if not os.path.exists(P_PENYELAMATAN):
+        sys.exit("File Excel pusat penyelamatan tidak ditemukan: " + P_PENYELAMATAN)
     rows = []
-    for sh in xl.sheet_names:
-        if not sh.strip().isdigit():
-            continue  # lewati sheet Rekap
-        df = xl.parse(sh)
+    sh = SHEET_PENYELAMATAN
+    for df in [pd.read_excel(P_PENYELAMATAN, sheet_name=sh)]:
         c = dict(desa=col(df, "DESA"), kec=col(df, "kecamatan"), tgl=col(df, "tanggal"),
                  nama=col(df, "nama kegiatan"), jenis=col(df, "jenis kegiatan"))
         for _, r in df.iterrows():
