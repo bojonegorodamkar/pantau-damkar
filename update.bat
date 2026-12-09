@@ -1,6 +1,10 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
+set "REPO=%CD%"
+set GIT_CONFIG_COUNT=1
+set GIT_CONFIG_KEY_0=safe.directory
+set "GIT_CONFIG_VALUE_0=%REPO:\=/%"
 echo Membangun dashboard dari Excel di folder data...
 python build.py
 if errorlevel 1 (
