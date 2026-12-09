@@ -283,12 +283,17 @@ async function handleFile(key, file){
     }
     // pemeriksaan kebocoran data pribadi pada hasil akhir
     const blob=JSON.stringify(out.data);
-    const leaks=[...(blob.match(NIK)||[]),...(blob.match(HP)||[]),...(blob.match(PLAT)||[]).filter(x=>!/^\[/.test(x))];
+    // NIK dan nomor HP: pasti data pribadi -> memblokir penerbitan.
+    const leaks=[...(blob.match(NIK)||[]),...(blob.match(HP)||[])];
+    // Mirip plat nomor (minimal 2 digit): bisa nama tempat/kode, jadi hanya peringatan dengan konteks, admin yang memutuskan.
+    const PLAT_CEK=/(?<![A-Za-z0-9])[A-Z]{1,2}\s?\d{2,4}\s?[A-Z]{1,3}(?![A-Za-z0-9])/g;
+    const soft=[]; for(const m of blob.matchAll(PLAT_CEK)){ if(soft.length<8) soft.push('…'+blob.slice(Math.max(0,m.index-35),m.index+m[0].length+25)+'…'); }
     if(out.data.rows.length<20) warn.push('Jumlah baris sangat sedikit ('+out.data.rows.length+'). Pastikan ini file yang benar.');
     const prev=live[key]?live[key].data.rows.length:0;
     if(prev && out.data.rows.length < prev*0.9) warn.push(`Jumlah baris turun dari ${fmt(prev)} menjadi ${fmt(out.data.rows.length)} (lebih dari 10%). Pastikan tidak ada baris yang terhapus tanpa sengaja.`);
     pending[key]={data:out.data,file:file.name,blocked:leaks.length>0};
-    renderResult(key,out,stats,warn,leaks,file.name);
+    pending[key].soft=soft.length;
+    renderResult(key,out,stats,warn,leaks,file.name,soft);
   }catch(e){
     res.innerHTML=`<div class="msg bad"><b>Gagal membaca file.</b> ${esc(e.message||e)}</div>`;
   }
@@ -305,13 +310,15 @@ function yearTable(key,newRows){
       return `<tr><td>${y}</td>${hasPrev?`<td class="n">${fmt(p)}</td>`:''}<td class="n">${fmt(n)}</td>${hasPrev?`<td class="n ${df>0?'up':df<0?'down':''}">${df>0?'+':''}${fmt(df)}</td>`:''}</tr>`}).join('')+'</table>';
 }
 
-function renderResult(key,out,stats,warn,leaks,fname){
+function renderResult(key,out,stats,warn,leaks,fname,soft=[]){
   const total=out.data.rows.length, prev=live[key]?live[key].data.rows.length:null;
   let h=`<div class="msg ok"><b>${esc(fname)}</b> terbaca: ${fmt(total)} baris${prev!=null?` (tayang sekarang ${fmt(prev)}, selisih ${total-prev>=0?'+':''}${fmt(total-prev)})`:''}${out.skip?`; ${fmt(out.skip)} baris kosong dilewati`:''}.</div>`;
   if(out.modeMsg) h+=`<div class="msg info"><b>Cara penggantian:</b> ${esc(out.modeMsg)}</div>`;
   if(stats.nopol||stats.nik||stats.hp) h+=`<div class="msg info">Penyamaran otomatis: ${fmt(stats.nopol)} plat nomor, ${fmt(stats.nik)} NIK, ${fmt(stats.hp)} nomor HP diganti penanda.</div>`;
   if(leaks.length) h+=`<div class="msg bad"><b>Data pribadi masih terdeteksi (${leaks.length}) di hasil akhir, jadi tidak boleh diterbitkan.</b> Contoh: ${esc(leaks.slice(0,3).join(' | '))}. Bersihkan di Excel lalu unggah ulang.</div>`;
   warn.forEach(w=>h+=`<div class="msg warn">⚠ ${esc(w)}</div>`);
+  if(soft.length) h+=`<div class="msg warn"><b>Ada teks yang mirip plat nomor.</b> Biasanya nama tempat atau kode, tapi periksa dulu:<ul style="margin:6px 0 6px 18px;padding:0">${soft.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <label style="color:inherit"><input type="checkbox" id="chk-${key}"> Saya sudah memeriksa, ini bukan plat nomor atau data pribadi.</label></div>`;
   const adds=Object.entries(out.added||{}).filter(([,v])=>v.length);
   if(adds.length && live[key]){
     h+=`<details><summary>Nilai baru yang belum ada di data tayang (${adds.map(([k,v])=>k+': '+v.length).join(', ')}) — cek apakah ada salah ketik</summary>`+
@@ -319,9 +326,10 @@ function renderResult(key,out,stats,warn,leaks,fname){
   }
   h+=`<details open><summary>Jumlah baris per tahun</summary>${yearTable(key,out.data.rows)}</details>`;
   h+=`<div class="row" style="margin-top:12px"><input type="text" id="note-${key}" placeholder="Catatan versi (mis. “Data Januari 2027”)" maxlength="120">
-      <button class="primary" id="pub-${key}" ${leaks.length?'disabled':''}>Terbitkan ke dashboard</button></div><div id="pubmsg-${key}"></div>`;
+      <button class="primary" id="pub-${key}" ${(leaks.length||soft.length)?'disabled':''}>Terbitkan ke dashboard</button></div><div id="pubmsg-${key}"></div>`;
   $('res-'+key).innerHTML=h;
   $('pub-'+key).addEventListener('click',()=>publish(key));
+  if(soft.length&&!leaks.length){ const c=$('chk-'+key); c.addEventListener('change',()=>{ $('pub-'+key).disabled=!c.checked; }); }
 }
 
 async function publish(key){
