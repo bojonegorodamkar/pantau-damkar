@@ -200,6 +200,17 @@ const BUILDERS = {
   }
 };
 
+// Gabungkan file baru dengan data yang tayang: tahun yang ada di file DIGANTI seluruhnya, tahun lain dipertahankan.
+// Kamus (kecamatan, desa, dll) di data baru sudah memuat kamus lama (urutan lama dipertahankan), jadi indeks baris lama tetap sah.
+function mergeByYear(yr, liveRows, newData){
+  const fileYears=new Set(newData.rows.map(yr));
+  const liveYears=new Set(liveRows.map(yr));
+  const kept=[...liveYears].filter(y=>!fileYears.has(y)).sort();
+  if(!kept.length) return {data:newData, mode:'replace', fileYears:[...fileYears].sort(), kept};
+  const rows=liveRows.filter(r=>!fileYears.has(yr(r))).concat(newData.rows);
+  return {data:{...newData,rows}, mode:'byYear', fileYears:[...fileYears].sort(), kept};
+}
+
 const DATASETS = {
   pemadaman:    {label:'Pemadaman kebakaran',  sheet:'DATA FINAL',   hint:'DATA-KEBAKARAN_FINAL…xlsx (sheet “DATA FINAL”)', year:r=>r[0]},
   penyelamatan: {label:'Penyelamatan',         sheet:'Kejadian',     hint:'Penyelamatan_2019-2026_v2.xlsx (sheet “Kejadian”)', year:r=>Math.floor(r[0]/10000)},
@@ -259,6 +270,17 @@ async function handleFile(key, file){
     const stats={nopol:0,nik:0,hp:0}, warn=[];
     const seed=await getSeed(key);
     const out=BUILDERS[key]({rows,headers,seed,stats,warn});
+    out.modeMsg='';
+    if(live[key]){
+      const m=mergeByYear(d.year, live[key].data.rows, out.data);
+      if(m.mode==='byYear'){
+        if(key==='penyelamatan') m.data.rows.sort((a,b)=>a[0]-b[0]);
+        out.data=m.data;
+        out.modeMsg=`File ini berisi tahun ${m.fileYears.join(', ')}. Hanya tahun itu yang diganti; tahun ${m.kept.join(', ')} tetap seperti yang tayang sekarang.`;
+      }else{
+        out.modeMsg=`File ini mencakup semua tahun yang tayang, jadi seluruh data diganti dengan isi file.`;
+      }
+    }
     // pemeriksaan kebocoran data pribadi pada hasil akhir
     const blob=JSON.stringify(out.data);
     const leaks=[...(blob.match(NIK)||[]),...(blob.match(HP)||[]),...(blob.match(PLAT)||[]).filter(x=>!/^\[/.test(x))];
@@ -286,6 +308,7 @@ function yearTable(key,newRows){
 function renderResult(key,out,stats,warn,leaks,fname){
   const total=out.data.rows.length, prev=live[key]?live[key].data.rows.length:null;
   let h=`<div class="msg ok"><b>${esc(fname)}</b> terbaca: ${fmt(total)} baris${prev!=null?` (tayang sekarang ${fmt(prev)}, selisih ${total-prev>=0?'+':''}${fmt(total-prev)})`:''}${out.skip?`; ${fmt(out.skip)} baris kosong dilewati`:''}.</div>`;
+  if(out.modeMsg) h+=`<div class="msg info"><b>Cara penggantian:</b> ${esc(out.modeMsg)}</div>`;
   if(stats.nopol||stats.nik||stats.hp) h+=`<div class="msg info">Penyamaran otomatis: ${fmt(stats.nopol)} plat nomor, ${fmt(stats.nik)} NIK, ${fmt(stats.hp)} nomor HP diganti penanda.</div>`;
   if(leaks.length) h+=`<div class="msg bad"><b>Data pribadi masih terdeteksi (${leaks.length}) di hasil akhir, jadi tidak boleh diterbitkan.</b> Contoh: ${esc(leaks.slice(0,3).join(' | '))}. Bersihkan di Excel lalu unggah ulang.</div>`;
   warn.forEach(w=>h+=`<div class="msg warn">⚠ ${esc(w)}</div>`);
