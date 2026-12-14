@@ -699,7 +699,7 @@ function build(){
   $('kec').onchange=e=>{st.c=+e.target.value;st.page=0;render()};
   $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
   $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
-  $('all').onclick=()=>setYear(0);
+  let lastY=MAXY;$('all').onclick=()=>{if(st.y===0)setYear(lastY);else{lastY=st.y;setYear(0)}};
   $('clr').onclick=()=>{st.y=MAXY;st.o=-1;st.p=-1;st.c=-1;st.page=0;render()};
   $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
   $('pn').onclick=()=>{st.page++;drawList()};
@@ -834,7 +834,7 @@ function build(){
   $('d2').onchange=e=>{if(e.target.value){st.to=toN(e.target.value);if(st.to<st.from)st.from=st.to;st.page=0;render()}};
   $('py').onclick=()=>{const y=curYear();setYear(y==null?(st.from/1e4|0):Math.max(MINY,y-1))};
   $('ny').onclick=()=>{const y=curYear();setYear(y==null?(st.to/1e4|0):Math.min(MAXY,y+1))};
-  $('all').onclick=()=>{st.from=MINN;st.to=MAXN;st.page=0;render()};
+  let lastR=null;$('all').onclick=()=>{if(st.from===MINN&&st.to===MAXN&&lastR){st.from=lastR[0];st.to=lastR[1]}else{lastR=[st.from,st.to];st.from=MINN;st.to=MAXN}st.page=0;render()};
   $('clr').onclick=()=>{st.from=20260101;st.to=MAXN;st.kat=-1;st.page=0;render()};
   $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
   $('pn').onclick=()=>{st.page++;drawList()};
@@ -965,7 +965,7 @@ function build(){
   $('kec').onchange=e=>{st.kec=+e.target.value;st.page=0;render()};
   $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
   $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
-  $('all').onclick=()=>setYear(0);
+  let lastY=MAXY;$('all').onclick=()=>{if(st.y===0)setYear(lastY);else{lastY=st.y;setYear(0)}};
   $('clr').onclick=()=>{st.y=MAXY;st.kat=-1;st.kec=-1;st.page=0;render()};
   $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
   $('pn').onclick=()=>{st.page++;drawList()};
@@ -990,14 +990,15 @@ function render(){
     const prev=y===MAXY&&prevAll.every(r=>r[1])?prevAll.filter(r=>r[1]%10000<=mdLimit):prevAll;
     if(prev.length)dl=delta(total,prev.length)+(y===MAXY&&prevAll.every(r=>r[1])?'dibanding periode sama tahun lalu':'dibanding tahun lalu');
   }
-  const s=cur.filter(r=>r[5]===1).length,t=cur.filter(r=>r[5]===2).length,n=s+t;
+  const s=cur.filter(r=>r[5]===1).length,t=cur.filter(r=>r[5]===2).length,n=s+t,bn=cur.length-n;
+  const bnTxt=bn&&n?'. '+fmt(bn)+' inspeksi belum dinilai (data sebelum 2025 tanpa keterangan)':'';
   const bc={};base.forEach(r=>bc[r[2]]=(bc[r[2]]||0)+1);const tc=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];
   const kc={};cur.forEach(r=>kc[r[3]]=(kc[r[3]]||0)+1);const tk=Object.entries(kc).sort((a,b)=>b[1]-a[1])[0];
   const nd=y===0||y>=2025?'':'';
   $('kpis').innerHTML=`
    <div class="kpi hero"><div class="kl">Total inspeksi</div><div class="kv">${fmt(total)}</div><div class="ks">${dl}</div></div>
-   <div class="kpi"><div class="kl">Sesuai</div><div class="kv ${n?'good':'na'}">${n?fmt(s):'-'}</div><div class="ks">${n?pct(s,n)+' dari '+fmt(n)+' bangunan yang dinilai':'Penilaian belum tercatat'}</div><div class="kd">Sarana proteksi kebakaran sudah memenuhi ketentuan</div></div>
-   <div class="kpi"><div class="kl">Tidak sesuai</div><div class="kv ${n?'bad':'na'}">${n?fmt(t):'-'}</div><div class="ks">${n?pct(t,n)+' dari '+fmt(n)+' bangunan yang dinilai':'Penilaian belum tercatat'}</div><div class="kd">Ada sarana proteksi yang belum memenuhi ketentuan dan perlu perbaikan sebelum dinyatakan sesuai</div></div>
+   <div class="kpi"><div class="kl">Sesuai</div><div class="kv ${n?'good':'na'}">${n?fmt(s):'-'}</div><div class="ks">${n?pct(s,n)+' dari '+fmt(n)+' bangunan yang dinilai'+bnTxt:'Penilaian belum tercatat'}</div><div class="kd">Sarana proteksi kebakaran sudah memenuhi ketentuan</div></div>
+   <div class="kpi"><div class="kl">Tidak sesuai</div><div class="kv ${n?'bad':'na'}">${n?fmt(t):'-'}</div><div class="ks">${n?pct(t,n)+' dari '+fmt(n)+' bangunan yang dinilai'+bnTxt:'Penilaian belum tercatat'}</div><div class="kd">Ada sarana proteksi yang belum memenuhi ketentuan dan perlu perbaikan sebelum dinyatakan sesuai</div></div>
    <div class="kpi"><div class="kl">Jenis terbanyak</div><div class="kv t">${tc?esc(KATS[tc[0]]):'-'}</div><div class="ks">${tc?fmt(tc[1])+' bangunan, '+pct(tc[1],base.length)+' dari semua jenis':''}</div></div>
    `;
   drawMonthly(cur);drawDonut(base);drawKat(base);drawKec(sel(y,kat,-1));drawList();
@@ -1111,7 +1112,7 @@ function build(){
   $('kec').onchange=e=>{st.c=+e.target.value;st.page=0;render()};
   $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
   $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
-  $('all').onclick=()=>setYear(0);
+  let lastY=MAXY;$('all').onclick=()=>{if(st.y===0)setYear(lastY);else{lastY=st.y;setYear(0)}};
   $('clr').onclick=()=>{st.y=MAXY;st.j=-1;st.k=-1;st.c=-1;st.page=0;render()};
   $('mk').onclick=()=>{st.m='k';render()};$('mp').onclick=()=>{st.m='p';render()};
   $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
