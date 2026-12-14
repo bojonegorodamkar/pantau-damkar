@@ -6,17 +6,27 @@ window.PANTAU_CFG = {
   key: "sb_publishable_rDpwYBMTO_ML0DUIkcC7vQ_-uM80A0k"
 };
 
-// ===== Isi footer. Kosongkan ("") atau hapus baris yang belum ada; bagian kosong tidak ditampilkan. =====
+// ===== Isi footer. Bagian yang kosong tidak ditampilkan. =====
 window.PANTAU_CFG.footer = {
-  alamat: "",          // contoh: "Jl. ... No. ..., Bojonegoro"
-  jam: "",             // contoh: "Layanan darurat 24 jam"
-  darurat: [           // nomor yang tampil sebagai tombol telepon
-    { label: "Panggilan darurat", nomor: "112" },
-    { label: "Pemadam kebakaran", nomor: "113" }
+  alamat: "",
+  jam: "Layanan gratis 24 jam. Hubungi pos terdekat.",
+  darurat: [           // hanya lewat WhatsApp; nomor ditulis seperti biasa (08...)
+    { label: "Pos Kota",        nomor: "0823 3066 8443" },
+    { label: "Pos Baureno",     nomor: "0811 3471 446" },
+    { label: "Pos Temayang",    nomor: "0811 3471 447" },
+    { label: "Pos Padangan",    nomor: "0811 3471 448" },
+    { label: "Pos Kedungadem",  nomor: "0811 3487 037" },
+    { label: "Pos Sekar",       nomor: "0811 3487 038" },
+    { label: "Pos Ngambon",     nomor: "0811 3487 039" },
+    { label: "Pos Ngraho",      nomor: "0821 3121 9971" },
+    { label: "Pos Ngasem",      nomor: "0823 4943 0055" },
+    { label: "Pos Sumberrejo",  nomor: "0823 4943 0066" }
   ],
-  medsos: [            // contoh: { nama: "Instagram", url: "https://instagram.com/..." }
+  medsos: [
+    { nama: "Instagram @damkarbojonegoro", url: "https://instagram.com/damkarbojonegoro" },
+    { nama: "Facebook damkar.bojonegoro", url: "https://facebook.com/damkar.bojonegoro" },
+    { nama: "lynk.id/damkarbojonegoro",  url: "https://lynk.id/damkarbojonegoro" }
   ],
-  tautan: [            // contoh: { nama: "Situs Pemkab Bojonegoro", url: "https://bojonegorokab.go.id" }
-  ],
-  diperbarui: ""       // kosong = tanggal halaman terakhir diterbitkan
+  tautan: [],
+  diperbarui: ""
 };

@@ -401,6 +401,20 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 .site-foot .bot{border-top:1px solid #2A3946;max-width:1280px;margin:0 auto;padding:12px 20px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#8D9AA6;font-size:12px}
 @media (max-width:820px){.site-foot .in{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.site-foot .in{grid-template-columns:1fr}}
+
+/* ===== Warna per modul ===== */
+:root[data-mod="penyelamatan"]{--brand:#1E8A4C;--brand-d:#146B3A;--brand-l:#E0F3E7;--h1:#CDEBD8;--h2:#93D2AC;--h3:#4FAF76;--h4:#1E8A4C}
+:root[data-theme="dark"][data-mod="penyelamatan"]{--brand:#5CCB8A;--brand-d:#86DDAA;--brand-l:#12301F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-mod="penyelamatan"]{--brand:#5CCB8A;--brand-d:#86DDAA;--brand-l:#12301F}}
+:root[data-mod="inspeksi"]{--brand:#1F64B0;--brand-d:#164C87;--brand-l:#E1ECF8;--h1:#CFE0F3;--h2:#94BCE6;--h3:#4C8BD0;--h4:#1F64B0}
+:root[data-theme="dark"][data-mod="inspeksi"]{--brand:#6BA6EA;--brand-d:#94C0F2;--brand-l:#14263A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-mod="inspeksi"]{--brand:#6BA6EA;--brand-d:#94C0F2;--brand-l:#14263A}}
+:root[data-mod="pemberdayaan"]{--brand:#C7337A;--brand-d:#9C2560;--brand-l:#FBE4EF;--h1:#F5CDE0;--h2:#EA9BC1;--h3:#D9609A;--h4:#C7337A}
+:root[data-theme="dark"][data-mod="pemberdayaan"]{--brand:#EE7FB2;--brand-d:#F4A6CB;--brand-l:#3A1A2A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-mod="pemberdayaan"]{--brand:#EE7FB2;--brand-d:#F4A6CB;--brand-l:#3A1A2A}}
+.site-foot .logos{display:flex;gap:10px;align-items:center;margin-bottom:10px}.site-foot .logos img{height:46px;width:auto}
+.site-foot .wa{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #2A3946}.site-foot .wa b{color:#fff;font-weight:600;white-space:nowrap}
+.site-foot .in{grid-template-columns:1.3fr 1.3fr .9fr .9fr}
 </style>
 
 <header class="top"><div class="in">
@@ -415,12 +429,12 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 <footer class="site-foot" aria-label="Informasi situs">
   <div class="in">
     <div>
-      <div class="brand-n">Pantau Damkar Bojonegoro</div>
+      <div class="logos"><img src="img/logo-pemkab.png" alt="Logo Kabupaten Bojonegoro"><img src="img/logo-damkar.png" alt="Logo Damkarmat"></div><div class="brand-n">Pantau Damkar Bojonegoro</div>
       <div id="fDesc">Dashboard statistik kegiatan pemadam kebakaran dan penyelamatan Kabupaten Bojonegoro.</div>
       <div id="fAlamat"></div>
       <div class="sos" id="fSos"></div>
     </div>
-    <div><h3>Darurat</h3><div id="fDarurat"></div></div>
+    <div><h3>Call center (WhatsApp)</h3><div id="fDarurat"></div></div>
     <div><h3>Data</h3><ul>
       <li><a href="#pemadaman" data-go="pemadaman">Pemadaman kebakaran</a></li>
       <li><a href="#penyelamatan" data-go="penyelamatan">Penyelamatan</a></li>
@@ -440,8 +454,8 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   $('fYear').textContent=new Date().getFullYear();
   if(C.alamat) $('fAlamat').innerHTML='<div style="margin-top:8px">'+esc(C.alamat)+'</div>'+(C.jam?'<div>'+esc(C.jam)+'</div>':'');
-  var d=(C.darurat&&C.darurat.length)?C.darurat:[{label:'Panggilan darurat',nomor:'112'},{label:'Pemadam kebakaran',nomor:'113'}];
-  $('fDarurat').innerHTML=d.map(function(x){return '<div style="margin-bottom:8px">'+esc(x.label)+'<br><a class="emer" href="tel:'+esc(String(x.nomor).replace(/[^0-9+]/g,''))+'">'+esc(x.nomor)+'</a></div>'}).join('');
+  var d=C.darurat||[];
+  $('fDarurat').innerHTML=(C.jam?'<div style="margin-bottom:6px;color:#fff;font-weight:600">'+esc(C.jam)+'</div>':'')+d.map(function(x){var n=String(x.nomor).replace(/[^0-9]/g,'').replace(/^0/,'62');return '<a class="wa" href="https://wa.me/'+n+'" target="_blank" rel="noopener"><span>'+esc(x.label)+'</span><b>'+esc(x.nomor)+'</b></a>'}).join('');
   $('fSos').innerHTML=(C.medsos||[]).filter(function(x){return x.url}).map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.nama)+'</a>'}).join('');
   $('fLinks').innerHTML=(C.tautan||[]).filter(function(x){return x.url}).map(function(x){return '<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.nama)+'</a></li>'}).join('')||'<li><a href="#" onclick="scrollTo({top:0,behavior:\'smooth\'});return false">Kembali ke atas</a></li>';
   document.querySelectorAll('.site-foot [data-go]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById('tab-'+a.dataset.go);if(t){e.preventDefault();t.click();scrollTo({top:0,behavior:'smooth'});}})});
@@ -1199,7 +1213,7 @@ return{render:()=>render(),destroy:()=>{try{cM&&cM.destroy()}catch(e){}try{cD&&c
   const host=document.getElementById('mod');let cur=null,name=null;
   function mount(k){
     if(cur){try{cur.destroy()}catch(e){}cur=null}
-    name=k;host.className='m-'+k;host.innerHTML='';
+    name=k;document.documentElement.dataset.mod=k;host.className='m-'+k;host.innerHTML='';
     host.appendChild(document.getElementById('t-'+k).content.cloneNode(true));
     document.getElementById('h1').textContent=META[k].h1;
     document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.m===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
