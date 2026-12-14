@@ -1,0 +1,72 @@
+/* ===== Tema uji: soft gradient peach (dipakai hanya di tema-soft.html) ===== */
+html.soft:root{
+  color-scheme:light;
+  --bg:#FFF6F1; --panel:rgba(255,255,255,.86); --soft:#FFF1EA; --line:#F4E2DA; --line2:#F8ECE6;
+  --ink:#2E2228; --mute:#7A6870; --faint:#A8959C;
+  --head:#2E2228; --grid:rgba(46,34,40,.07);
+  --shadow:0 2px 6px rgba(201,96,78,.06),0 12px 32px rgba(201,96,78,.08);
+  --brand:#E8615A; --brand-d:#C9463F; --brand-l:#FDE7E2; --g2:#F6A880;
+  --good:#1E8A5C; --good-bg:#DDF5E9; --bad:#C9463F; --bad-bg:#FDE4E0;
+}
+html.soft:root[data-mod="pemadaman"]{--brand:#E8615A;--brand-d:#C9463F;--brand-l:#FDE7E2;--g2:#F6A880;--h1:#FBD9CF;--h2:#F6B3A3;--h3:#EE8977;--h4:#E8615A}
+html.soft:root[data-mod="penyelamatan"]{--brand:#2FA67A;--brand-d:#1E8A5C;--brand-l:#DFF5EC;--g2:#7FD6B8;--h1:#CDEFE2;--h2:#98DCC2;--h3:#5BC39E;--h4:#2FA67A}
+html.soft:root[data-mod="inspeksi"]{--brand:#3B8FD9;--brand-d:#2A72B5;--brand-l:#E2EFFB;--g2:#8EC5F2;--h1:#D3E7F8;--h2:#A6CDF0;--h3:#6FAEE5;--h4:#3B8FD9}
+html.soft:root[data-mod="pemberdayaan"]{--brand:#C960A8;--brand-d:#A84689;--brand-l:#F8E3F1;--g2:#B39DF0;--h1:#F2D4E8;--h2:#E3A9D0;--h3:#D47FB8;--h4:#C960A8}
+
+/* latar krem dengan bentuk blur lembut */
+html.soft body{background:var(--bg);position:relative}
+html.soft body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 32% at 8% 6%, color-mix(in srgb,var(--g2) 45%,transparent), transparent 70%),
+    radial-gradient(34% 30% at 96% 12%, color-mix(in srgb,var(--brand) 22%,transparent), transparent 70%),
+    radial-gradient(40% 36% at 85% 92%, color-mix(in srgb,var(--g2) 30%,transparent), transparent 70%),
+    radial-gradient(30% 30% at 10% 88%, color-mix(in srgb,var(--brand) 14%,transparent), transparent 70%);
+  transition:background .6s}
+
+/* header terang */
+html.soft .top{background:linear-gradient(120deg,color-mix(in srgb,var(--brand) 16%,#fff),color-mix(in srgb,var(--g2) 22%,#fff));color:var(--ink);border-bottom:1px solid var(--line)}
+html.soft .eyebrow{color:var(--brand-d)}
+html.soft .lead{color:var(--mute)}
+html.soft .hlogo span{color:var(--ink)}
+html.soft .tab{background:rgba(255,255,255,.55);color:var(--mute);border-radius:14px 14px 0 0}
+html.soft .tab:hover{background:rgba(255,255,255,.85);color:var(--ink)}
+html.soft .tab[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 -4px 14px rgba(201,96,78,.08)}
+html.soft .tab:focus-visible{outline-color:var(--brand)}
+
+/* filter */
+html.soft #mod .filters{background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html.soft #mod select,html.soft #mod input[type=date],html.soft #mod .nb,html.soft #mod .all,html.soft #mod .yb{border-radius:10px}
+
+/* kartu */
+html.soft #mod .kpi,html.soft #mod .panel{border-radius:20px;border:1px solid rgba(255,255,255,.9);background:var(--panel);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+html.soft #mod .kpi:hover,html.soft #mod .panel:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(201,96,78,.08),0 18px 40px rgba(201,96,78,.12)}
+html.soft #mod .kpi.hero{background:linear-gradient(135deg,var(--brand),var(--g2));border-color:transparent;color:#fff;box-shadow:0 10px 30px color-mix(in srgb,var(--brand) 35%,transparent)}
+html.soft #mod .kpi.hero .kl,html.soft #mod .kpi.hero .ks{color:rgba(255,255,255,.9)}
+html.soft #mod .kpi.hero .ks *{color:inherit}
+html.soft #mod .bt{border-radius:99px;overflow:hidden}
+html.soft #mod .bf{border-radius:99px;background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35))}
+html.soft #mod .br.on{background:var(--brand-l);border-radius:10px}
+html.soft #mod table th{background:var(--soft)}
+
+/* footer hangat */
+html.soft .site-foot{background:linear-gradient(135deg,#3A2730,#2B1D24)}
+
+/* ===== animasi ===== */
+@keyframes softIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.soft #mod .panel{animation:softIn .45s ease both}
+html.soft #mod .kpi{animation:softIn .35s ease both}
+html.soft #mod .kpis .kpi:nth-child(2){animation-delay:.05s}
+html.soft #mod .kpis .kpi:nth-child(3){animation-delay:.1s}
+html.soft #mod .kpis .kpi:nth-child(4){animation-delay:.15s}
+html.soft #mod .kpis .kpi:nth-child(5){animation-delay:.2s}
+html.soft #mod .g .panel:nth-child(2){animation-delay:.08s}
+html.soft #mod .bf{transition:width .5s ease}
+html.soft .kmap .k{transition:filter .15s,fill .4s}
+
+@media (prefers-reduced-motion:reduce){
+  html.soft #mod .kpi,html.soft #mod .panel{animation:none!important;transition:none!important}
+  html.soft #mod .kpi:hover,html.soft #mod .panel:hover{transform:none}
+}
+@keyframes softGrow{from{transform:scaleX(0)}to{transform:none}}
+html.soft #mod .bf{transform-origin:left center;animation:softGrow .6s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){html.soft #mod .bf{animation:none!important}}

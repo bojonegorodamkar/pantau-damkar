@@ -226,7 +226,14 @@ def main():
         f.write("window.__EMB=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
     with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
-    print("Selesai -> index.html + embedded.js")
+    # Halaman uji tema soft: sama persis dengan index.html, ditambah soft.css + soft.js.
+    chart = '<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>'
+    if chart in html:
+        soft = html.replace(chart, chart + '\n<link rel="stylesheet" href="soft.css">\n<script src="soft.js"></script>', 1)
+        soft = soft.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
+        with open(os.path.join(BASE, "tema-soft.html"), "w", encoding="utf-8") as f:
+            f.write(soft)
+    print("Selesai -> index.html + tema-soft.html + embedded.js")
 
 
 if __name__ == "__main__":
