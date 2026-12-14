@@ -70,3 +70,7 @@ html.soft .kmap .k{transition:filter .15s,fill .4s}
 @keyframes softGrow{from{transform:scaleX(0)}to{transform:none}}
 html.soft #mod .bf{transform-origin:left center;animation:softGrow .6s cubic-bezier(.2,.7,.2,1) both}
 @media (prefers-reduced-motion:reduce){html.soft #mod .bf{animation:none!important}}
+
+/* palet grafik pastel */
+html.soft:root{--c1:#EE7A6E;--c2:#6FA8DC;--c3:#F2B84B;--c4:#5DBB8A;--c5:#9B86D9;--c6:#F29A63;--c7:#8FA7BE;--c8:#D97AB0;--c9:#BCAFB4}
+html.soft #mod .kpi.hero .dl{background:rgba(255,255,255,.28)!important;color:#fff!important;border-radius:99px;padding:1px 8px}
