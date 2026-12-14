@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
 <title>Admin · Pantau Damkar Bojonegoro</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -11,6 +13,7 @@
 <script src="embedded.js"></script>
 <script src="entries.js"></script>
 <script src="desa_resmi.js"></script>
+<script src="icons.js"></script>
 <style>
 :root{--bg:#f4f5f7;--panel:#fff;--ink:#14202b;--mute:#5d6b78;--line:#dde2e8;--brand:#c8321f;--ok:#14803c;--warn:#b45309;--bad:#b91c1c;--navy:#14202b}
 *{box-sizing:border-box}
@@ -68,6 +71,7 @@ td.act{white-space:nowrap}td.act button{padding:4px 9px;font-size:13px}
 <header>
   <div><div class="eyebrow">Pantau Damkar · Bojonegoro</div><h1>Halaman Admin</h1></div>
   <span class="who" id="who"></span>
+  <a href="panduan.html" target="_blank" style="color:#fff;font-size:13px;margin-right:12px">Panduan</a>
   <button id="btnOut" class="hide">Keluar</button>
 </header>
 <main>
@@ -118,6 +122,8 @@ td.act{white-space:nowrap}td.act button{padding:4px 9px;font-size:13px}
   <div id="pHist" class="hide">
     <div class="card"><h2>Riwayat penerbitan</h2><div class="meta">Tiap penerbitan tersimpan sebagai versi. Mengembalikan versi lama dicatat sebagai versi baru, jadi riwayat tidak hilang.</div>
       <div id="hist">Memuat…</div></div>
+    <div class="card"><h2>Cadangan data</h2><div class="meta">Unduh semua data yang tayang (keempat jenis data) dan semua inputan form dalam satu file. Simpan di laptop atau Google Drive, misalnya sebulan sekali. File ini berisi kolom privat inputan (jam, alamat), jadi jangan dibagikan.</div>
+      <div class="row"><button id="btnBackup">Unduh cadangan (.json)</button><span id="bkMsg" class="small"></span></div></div>
   </div>
 </section>
 </main>
@@ -333,7 +339,7 @@ async function handleFile(key, file){
     pending[key].soft=soft.length;
     renderResult(key,out,stats,warn,leaks,file.name,soft);
   }catch(e){
-    res.innerHTML=`<div class="msg bad"><b>Gagal membaca file.</b> ${esc(e.message||e)}</div>`;
+    res.innerHTML=`<div class="msg bad"><b>Gagal membaca file.</b> ${esc(e.message||e)}. Pastikan file yang dipilih adalah Excel yang benar (nama sheet dan kolom tidak diubah).</div>`;
   }
 }
 
@@ -374,7 +380,7 @@ function renderResult(key,out,stats,warn,leaks,fname,soft=[]){
   if(ei&&ei.match.length) $('mark-'+key).addEventListener('click',async ev=>{
     const b=ev.target; b.disabled=true;
     const {error}=await sb.from('entries').update({status:'sudah_excel',updated_at:new Date().toISOString()}).in('id',ei.match.map(e=>e.id));
-    if(error){ b.disabled=false; b.insertAdjacentHTML('afterend',` <span class="down">Gagal: ${esc(error.message)}</span>`); return; }
+    if(error){ b.disabled=false; b.insertAdjacentHTML('afterend',` <span class="down">Gagal: ${esc(friendly(error))}</span>`); return; }
     await loadEntries(); b.outerHTML='<b>✓ Ditandai sudah masuk Excel.</b>';
   });
   if(soft.length&&!leaks.length){ const c=$('chk-'+key); c.addEventListener('change',()=>{ $('pub-'+key).disabled=!c.checked; }); }
@@ -386,7 +392,7 @@ async function publish(key){
   const note=$('note-'+key).value.trim()||('Unggah '+p.file);
   btn.disabled=true; msg.innerHTML='<div class="msg info">Menerbitkan…</div>';
   const {data,error}=await sb.rpc('publish_dataset',{p_key:key,p_data:p.data,p_note:note});
-  if(error){ btn.disabled=false; msg.innerHTML=`<div class="msg bad">Gagal menerbitkan: ${esc(error.message)}</div>`; return; }
+  if(error){ btn.disabled=false; msg.innerHTML=`<div class="msg bad">Gagal menerbitkan: ${esc(friendly(error))}</div>`; return; }
   msg.innerHTML=`<div class="msg ok"><b>Berhasil diterbitkan sebagai versi ${data}.</b> Dashboard publik langsung memakai data ini.</div>`;
   delete pending[key];
   await loadLive();
@@ -397,7 +403,7 @@ async function publish(key){
 async function renderHist(){
   $('hist').textContent='Memuat…';
   const {data,error}=await sb.from('dataset_history').select('key,version,note,created_at').order('created_at',{ascending:false}).limit(60);
-  if(error){ $('hist').innerHTML=`<div class="msg bad">${esc(error.message)}</div>`; return; }
+  if(error){ $('hist').innerHTML=`<div class="msg bad">${esc(friendly(error))}</div>`; return; }
   if(!data.length){ $('hist').innerHTML='<div class="small">Belum ada versi yang diterbitkan.</div>'; return; }
   $('hist').innerHTML='<table><tr><th>Data</th><th>Versi</th><th>Waktu</th><th>Catatan</th><th></th></tr>'+
     data.map(r=>{const cur=live[r.key]&&live[r.key].version===r.version;
@@ -407,7 +413,7 @@ async function renderHist(){
     if(!confirm(`Kembalikan “${DATASETS[b.dataset.k]?.label}” ke versi ${b.dataset.v}? Dashboard publik langsung berubah.`)) return;
     b.disabled=true;
     const {error}=await sb.rpc('rollback_dataset',{p_key:b.dataset.k,p_version:+b.dataset.v});
-    if(error){ alert('Gagal: '+error.message); b.disabled=false; return; }
+    if(error){ alert(friendly(error)); b.disabled=false; return; }
     await loadLive(); renderCards(); renderHist();
   }));
 }
@@ -553,7 +559,7 @@ $('inForm').addEventListener('submit',async ev=>{
   const wasEdit=editId;
   const {error}=await (editId?sb.from('entries').update(row).eq('id',editId):sb.from('entries').insert(row));
   btn.disabled=false;
-  if(error){ msg.innerHTML=`<div class="msg bad">Gagal menyimpan: ${esc(error.message)}</div>`; return; }
+  if(error){ msg.innerHTML=`<div class="msg bad">Gagal menyimpan: ${esc(friendly(error))}</div>`; return; }
   const sam=(stats.nopol||stats.nik||stats.hp)?` Disamarkan otomatis: ${stats.nopol} plat, ${stats.nik} NIK, ${stats.hp} nomor HP.`:'';
   msg.innerHTML=`<div class="msg ok"><b>${wasEdit?'Perubahan disimpan.':'Inputan tersimpan.'}</b>${esc(sam)} Sudah tampil di dashboard (muat ulang halaman dashboard untuk melihat).</div>`;
   editId=null; renderForm({tanggal:v.tanggal,kec:v.kec});
@@ -594,7 +600,7 @@ async function entryAction(a,id,btn){
     if(!confirm('Hapus inputan ini? Tidak bisa dikembalikan.\n\n'+entrySummary(e))){ btn.disabled=false; return; }
     ({error}=await sb.from('entries').delete().eq('id',id));
   }
-  if(error){ alert('Gagal: '+error.message); btn.disabled=false; return; }
+  if(error){ alert(friendly(error)); btn.disabled=false; return; }
   await loadEntries(); renderEntries();
 }
 
@@ -637,6 +643,26 @@ function entryMatches(key,data,fileRows,yr){
   return {n:act.length,match,years:[...years].sort()};
 }
 
+/* ============ Pesan error awam ============ */
+function friendly(err){
+  const m=String((err&&(err.message||err.error_description))||err||'');
+  if(/failed to fetch|networkerror|load failed|timeout/i.test(m)) return 'Tidak bisa terhubung ke server. Periksa internet. Kalau internet lancar, server mungkin sedang bangun dari tidur atau sedang perawatan: tunggu 1 menit lalu coba lagi.';
+  if(/jwt|expired|session|refresh token/i.test(m)) return 'Sesi login sudah habis. Klik Keluar, lalu masuk lagi.';
+  if(/row-level security|permission denied|not allowed|bukan admin|42501/i.test(m)) return 'Akun ini tidak punya izin admin untuk melakukan ini.';
+  if(/duplicate key/i.test(m)) return 'Data yang sama sudah ada.';
+  if(/payload too large|413/i.test(m)) return 'File terlalu besar untuk dikirim sekaligus.';
+  return 'Terjadi kesalahan: '+m+'. Coba muat ulang halaman (Ctrl+F5). Kalau tetap gagal, kirim tangkapan layar pesan ini ke pengelola web.';
+}
+async function backup(){
+  const msg=$('bkMsg'); msg.textContent='Menyiapkan…';
+  const [a,b]=await Promise.all([sb.from('datasets').select('key,version,updated_at,note,data'),sb.from('entries').select('*')]);
+  if(a.error||b.error){ msg.textContent=friendly(a.error||b.error); return; }
+  const blob=new Blob([JSON.stringify({dibuat:new Date().toISOString(),datasets:a.data,bawaan:window.__EMB||null,entries:b.data})],{type:'application/json'});
+  const u=URL.createObjectURL(blob), l=document.createElement('a'); l.href=u; l.download='cadangan-pantau-damkar-'+today()+'.json'; l.click(); setTimeout(()=>URL.revokeObjectURL(u),2000);
+  msg.textContent='Selesai: '+(a.data.length)+' data tayang di server, '+b.data.length+' inputan form.';
+}
+$('btnBackup').addEventListener('click',backup);
+
 /* ============ Login ============ */
 function show(v){ ['vLogin','vApp'].forEach(x=>$(x).classList.toggle('hide',x!==v)); $('btnOut').classList.toggle('hide',v!=='vApp'); }
 async function enter(){
@@ -671,6 +697,14 @@ $('fKey').addEventListener('change',renderEntries);
 $('fStatus').addEventListener('change',renderEntries);
 $('btnExport').addEventListener('click',exportXlsx);
 enter();
+</script>
+<script>
+(function(){ // ikon di halaman admin
+  var I=window.PANTAU_ICON; if(!I) return;
+  var add=function(id,n){var e=document.getElementById(id); if(e&&!e.querySelector('.ico')) e.insertAdjacentHTML('afterbegin',I(n)+' ');};
+  add('tabUp','database'); add('tabIn','list'); add('tabHist','clock'); add('btnExport','list'); add('btnBackup','database'); add('btnOut','link'); add('btnIn','check');
+  var st=document.createElement('style'); st.textContent='[role=tab] .ico,button .ico{width:15px;height:15px;vertical-align:-3px;margin-right:2px}'; document.head.appendChild(st);
+})();
 </script>
 </body>
 </html>

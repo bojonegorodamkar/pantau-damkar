@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<title>Panduan Admin · Pantau Damkar Bojonegoro</title>
+<style>
+body{font:15px/1.65 Figtree,system-ui,sans-serif;color:#14202B;background:#EDF0F2;margin:0}
+header{background:#14202B;color:#fff;padding:22px 20px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#B6C2CC}
+main{max-width:860px;margin:0 auto;padding:20px}
+section{background:#fff;border-radius:12px;padding:18px 22px;margin:0 0 16px;box-shadow:0 1px 2px rgba(20,32,43,.06)}
+h2{font-size:18px;margin:0 0 8px;color:#C8321F}ol,ul{padding-left:22px;margin:6px 0}li{margin:4px 0}
+.tip{background:#FBE9E5;border-left:4px solid #C8321F;padding:8px 12px;border-radius:6px;margin:10px 0}
+.ok{background:#DDF3E6;border-left:4px solid #12633A;padding:8px 12px;border-radius:6px;margin:10px 0}
+a{color:#C8321F}code{background:#F4F6F8;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header><h1>Panduan Admin Pantau Damkar</h1><p>Untuk petugas yang memperbarui data dashboard. Tidak perlu keahlian IT.</p></header>
+<main>
+<section><h2>Alamat penting</h2>
+<ul>
+<li>Dashboard publik: <a href="./">bojonegorodamkar.github.io/pantau-damkar</a></li>
+<li>Halaman admin: <a href="admin.html">bojonegorodamkar.github.io/pantau-damkar/admin.html</a></li>
+</ul>
+<div class="tip">Masuk admin memakai email dan password admin yang diberikan pengelola. Jangan membagikan password lewat grup WA.</div>
+</section>
+
+<section><h2>1. Memperbarui data dari Excel (tiap bulan)</h2>
+<ol>
+<li>Lengkapi Excel pusat (tambah baris bulan ini, betulkan typo). Jangan ubah <b>nama sheet</b> dan <b>judul kolom</b>.</li>
+<li>Buka halaman admin, masuk, pilih tab <b>Unggah data</b>.</li>
+<li>Tarik file Excel ke kartu yang sesuai (Pemadaman, Penyelamatan, Inspeksi, atau Pemberdayaan), atau klik kartunya untuk memilih file.</li>
+<li>Baca pratinjau: jumlah baris per tahun, kolom <b>Selisih</b>, dan peringatan berwarna kuning atau merah.</li>
+<li>Kalau angkanya masuk akal, isi catatan versi (mis. "Data Desember 2026") lalu klik <b>Terbitkan ke dashboard</b>.</li>
+</ol>
+<div class="ok">File berisi <b>satu tahun saja</b> hanya mengganti tahun itu; tahun lain tidak berubah. File <b>semua tahun</b> mengganti semuanya.</div>
+<div class="tip">Kalau muncul tulisan merah "Data pribadi masih terdeteksi", berarti di Excel ada NIK atau nomor HP di kolom yang tampil. Hapus dulu di Excel, lalu unggah ulang.</div>
+</section>
+
+<section><h2>2. Menambah satu kejadian lewat form</h2>
+<ol>
+<li>Tab <b>Input satuan</b>, pilih jenis data, isi form (kolom bertanda * wajib).</li>
+<li>Klik <b>Simpan inputan</b>. Kejadian langsung tampil di dashboard.</li>
+<li>Akhir bulan: klik <b>Unduh Excel</b>, salin barisnya ke Excel pusat, lalu klik <b>Sudah masuk Excel</b> pada inputan itu supaya tidak terhitung dua kali.</li>
+</ol>
+</section>
+
+<section><h2>3. Kalau salah terbit</h2>
+<p>Tab <b>Riwayat &amp; kembalikan</b> → klik <b>Kembalikan</b> pada versi sebelum kesalahan. Dashboard langsung kembali seperti semula.</p>
+</section>
+
+<section><h2>4. Cadangan rutin</h2>
+<p>Sebulan sekali: tab <b>Riwayat &amp; kembalikan</b> → <b>Unduh cadangan (.json)</b>. Simpan di laptop dan Google Drive kantor. Simpan juga salinan Excel pusat.</p>
+</section>
+
+<section><h2>5. Kalau ada masalah</h2>
+<ul>
+<li><b>Dashboard lama memuat / data belum berubah</b>: tekan <code>Ctrl + F5</code>. Perubahan tampilan butuh sampai 10 menit untuk sampai ke semua pengunjung.</li>
+<li><b>"Tidak bisa terhubung ke server"</b>: server gratis bisa tidur kalau lama tidak dibuka. Tunggu 1 menit lalu coba lagi. Dashboard tetap tampil memakai data cadangan.</li>
+<li><b>"Sesi login sudah habis"</b>: klik Keluar, lalu masuk lagi.</li>
+<li><b>Lupa password admin</b>: hubungi pengelola akun Supabase (lihat catatan serah terima).</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

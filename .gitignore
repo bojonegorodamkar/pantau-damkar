@@ -4,3 +4,5 @@ tools/original.html
 *.xlsx
 ~$*
 __pycache__/
+PR.md
+SERAH_TERIMA.md
