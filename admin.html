@@ -55,7 +55,8 @@ details{margin:8px 0;font-size:13.5px}summary{cursor:pointer;color:var(--mute)}
 .grid input,.grid select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:3px 0 2px;background:#fff}
 .grid .hint{font-size:12px;color:var(--mute);min-height:16px;margin-bottom:8px}
 .grid .radios{display:flex;gap:14px;padding:9px 0}
-.grid .radios label{color:var(--ink);font-size:14px}
+.grid .radios label{color:var(--ink);font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.grid input[type=radio]{width:auto;margin:0}
 .req::after{content:" *";color:var(--brand)}
 .sect{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 2px;border-top:1px solid var(--line);padding-top:10px}
 td.act{white-space:nowrap}td.act button{padding:4px 9px;font-size:13px}
@@ -428,7 +429,7 @@ function desaSuggest(key,kec){
   const b=baseOf(key); if(!b||!(key==='pemadaman'||key==='penyelamatan')||!kec) return [];
   const kd=KEC_DICT[key], dd=key==='pemadaman'?'desa':'desas', seen=new Set();
   b.rows.forEach(r=>{ if(b[kd][r[2]]!==kec) return; const v=b[dd][r[3]]; if(!v) return;
-    const n=capW(String(v).replace(/^(ds|desa|kel|kelurahan)\b\.?\s*/i,'').trim()); if(n) seen.add(n); });
+    const n=capW(String(v).replace(/^(ds|desa|kel|kelurahan)\b\.?\s*/i,'').trim()); if(n&&!/[\d\/,()]/.test(n)&&n.length<=30) seen.add(n); }); // buang entri kotor (RT/RW, alamat)
   return [...seen].sort((a,c)=>a.localeCompare(c,'id'));
 }
 function minutes(a,b){ if(!a||!b) return null; const [h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number); let d=(h2*60+m2)-(h1*60+m1); if(d<0) d+=1440; return d; }
