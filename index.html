@@ -5,6 +5,8 @@
 <script src="config.js"></script>
 <script src="embedded.js"></script>
 <script src="entries.js"></script>
+<script src="kecmap_geo.js"></script>
+<script src="kecmap.js"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -498,6 +500,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     </section>
     <section class="panel">
       <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="kmap" id="kecMap"></div>
       <div class="bl scroll" id="kecList"></div>
     </section>
   </div>
@@ -544,6 +547,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     </section>
     <section class="panel">
       <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="kmap" id="kecMap"></div>
       <div class="bl scroll" id="kecList"></div>
     </section>
   </div>
@@ -591,6 +595,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     </section>
     <section class="panel">
       <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="kmap" id="kecMap"></div>
       <div class="bl scroll" id="kecList"></div>
     </section>
   </div>
@@ -640,6 +645,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     </section>
     <section class="panel">
       <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="kmap" id="kecMap"></div>
       <div class="bl scroll" id="kecList"></div>
     </section>
   </div>
@@ -763,7 +769,7 @@ function drawLists(){
   const bc=sel(y,o,p,-1),cc=cnt(bc,2);
   const items=KEC.map((n,i)=>({n:tc(n),i,v:cc[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
   $('subK').textContent=items.length+' wilayah';
-  bars($('kecList'),items,bc.length,()=>'--c2',it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);
+  bars($('kecList'),items,bc.length,()=>'--c2',it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);window.kecMap&&kecMap($('kecMap'),items,it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);
 }
 function drawDonut(base){
   chartDefaults();const c=cnt(base,5);
@@ -897,7 +903,7 @@ function drawKat(){
 function drawKec(cur){
   const c={};cur.forEach(r=>{const k=r[2]<0?'Tidak tercatat':KECS[r[2]];c[k]=(c[k]||0)+1});
   const items=Object.entries(c).map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v);
-  $('subK').textContent=items.length+' wilayah';bars($('kecList'),items,cur.length,()=>'--c2',null,null);
+  $('subK').textContent=items.length+' wilayah';bars($('kecList'),items,cur.length,()=>'--c2',null,null);window.kecMap&&kecMap($('kecMap'),items,null,null);
 }
 const PER=20;
 function drawDonut(){
@@ -1038,7 +1044,7 @@ function drawKec(rows){
   const c={};rows.forEach(r=>c[r[3]]=(c[r[3]]||0)+1);
   const items=Object.entries(c).map(([i,v])=>({n:KECS[i],i:+i,v})).sort((a,b)=>b.v-a.v);
   $('subK').textContent=items.length+' wilayah';
-  bars($('kecList'),items,rows.length,()=>'--c2',it=>{st.kec=st.kec===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.kec);
+  bars($('kecList'),items,rows.length,()=>'--c2',it=>{st.kec=st.kec===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.kec);window.kecMap&&kecMap($('kecMap'),items,it=>{st.kec=st.kec===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.kec);
 }
 function drawDonut(base){
   chartDefaults();const c={};base.forEach(r=>c[r[2]]=(c[r[2]]||0)+1);
@@ -1177,7 +1183,7 @@ function drawLists(){
   const bc=sel(y,j,k,-1),cc=tallyBy(bc,4),tc=sum(bc,val);
   const items=KEC.map((n,i)=>({n,i,v:cc[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
   $('subK').textContent=items.length+' wilayah';
-  bars($('kecList'),items,tc,()=>'--c2',it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);
+  bars($('kecList'),items,tc,()=>'--c2',it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);window.kecMap&&kecMap($('kecMap'),items,it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);
 }
 function drawDonut(base){
   chartDefaults();const c=tallyBy(base,3),unit=st.m==='k'?'kegiatan':'peserta';
