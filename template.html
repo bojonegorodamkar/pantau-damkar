@@ -420,9 +420,18 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 .site-foot .logos{display:flex;gap:10px;align-items:center;margin-bottom:10px}.site-foot .logos img{height:46px;width:auto}
 .site-foot .wa{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #2A3946}.site-foot .wa b{color:#fff;font-weight:600;white-space:nowrap}
 @media (min-width:821px){.site-foot .in{grid-template-columns:1.3fr 1.3fr .9fr .9fr}}
+
+/* logo kanan atas */
+.top .in{position:relative}
+.hlogo{position:absolute;right:0;top:0;display:flex;align-items:center;gap:8px}
+.hlogo img{height:40px;width:auto}
+.hlogo span{font-size:12px;font-weight:700;line-height:1.2;color:#fff;letter-spacing:.02em}
+.top .in>h1,.top .in>.eyebrow,.top .in>.sub{padding-right:190px}
+@media (max-width:640px){.hlogo img{height:30px}.hlogo span{display:none}.top .in>h1,.top .in>.eyebrow,.top .in>.sub{padding-right:76px}}
 </style>
 
 <header class="top"><div class="in">
+  <div class="hlogo"><img src="img/logo-pemkab.png" alt="Logo Kabupaten Bojonegoro"><img src="img/logo-damkar.png" alt="Logo Damkarmat Bojonegoro"><span>Damkarmat<br>Bojonegoro</span></div>
   <div class="eyebrow">PANTAU DAMKAR &middot; Kabupaten Bojonegoro</div>
   <h1 id="h1"></h1>
   <p class="lead" id="lead"></p>
