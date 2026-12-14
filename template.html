@@ -386,6 +386,21 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-pemberdayaan .sub2{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:2px 0 2px}
 #mod.m-pemberdayaan td.r,#mod.m-pemberdayaan th.r{text-align:right}
 #mod.m-pemberdayaan td.r{font:500 12px 'IBM Plex Mono',monospace}
+
+/* ===== Footer situs ===== */
+.site-foot{background:var(--head);color:#C9D3DC;margin-top:28px;font-size:13px;line-height:1.6}
+.site-foot .in{max-width:1280px;margin:0 auto;padding:30px 20px 18px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
+.site-foot h3{color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.site-foot a{color:#C9D3DC;text-decoration:none}.site-foot a:hover{color:#fff;text-decoration:underline}
+.site-foot ul{list-style:none;margin:0;padding:0}.site-foot li{margin:0 0 6px}
+.site-foot .brand-n{color:#fff;font-weight:700;font-size:16px;margin-bottom:6px}
+.site-foot .sos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.site-foot .sos a{border:1px solid #3A4A58;border-radius:999px;padding:3px 10px;font-size:12px}
+.site-foot .emer{display:inline-block;background:var(--brand);color:#fff;border-radius:8px;padding:6px 12px;font-weight:700;margin-top:4px}
+.site-foot .emer:hover{color:#fff;text-decoration:none;filter:brightness(1.1)}
+.site-foot .bot{border-top:1px solid #2A3946;max-width:1280px;margin:0 auto;padding:12px 20px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#8D9AA6;font-size:12px}
+@media (max-width:820px){.site-foot .in{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.site-foot .in{grid-template-columns:1fr}}
 </style>
 
 <header class="top"><div class="in">
@@ -396,6 +411,43 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 </div></header>
 
 <div id="mod" role="tabpanel"></div>
+
+<footer class="site-foot" aria-label="Informasi situs">
+  <div class="in">
+    <div>
+      <div class="brand-n">Pantau Damkar Bojonegoro</div>
+      <div id="fDesc">Dashboard statistik kegiatan pemadam kebakaran dan penyelamatan Kabupaten Bojonegoro.</div>
+      <div id="fAlamat"></div>
+      <div class="sos" id="fSos"></div>
+    </div>
+    <div><h3>Darurat</h3><div id="fDarurat"></div></div>
+    <div><h3>Data</h3><ul>
+      <li><a href="#pemadaman" data-go="pemadaman">Pemadaman kebakaran</a></li>
+      <li><a href="#penyelamatan" data-go="penyelamatan">Penyelamatan</a></li>
+      <li><a href="#inspeksi" data-go="inspeksi">Inspeksi bangunan</a></li>
+      <li><a href="#pemberdayaan" data-go="pemberdayaan">Pemberdayaan masyarakat</a></li>
+    </ul></div>
+    <div><h3>Tautan</h3><ul id="fLinks"></ul></div>
+  </div>
+  <div class="bot">
+    <span>&copy; <span id="fYear"></span> Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi.</span>
+    <span id="fUpd"></span>
+  </div>
+</footer>
+<script>
+(function(){
+  var C=(window.PANTAU_CFG&&window.PANTAU_CFG.footer)||{}, $=function(i){return document.getElementById(i)};
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  $('fYear').textContent=new Date().getFullYear();
+  if(C.alamat) $('fAlamat').innerHTML='<div style="margin-top:8px">'+esc(C.alamat)+'</div>'+(C.jam?'<div>'+esc(C.jam)+'</div>':'');
+  var d=(C.darurat&&C.darurat.length)?C.darurat:[{label:'Panggilan darurat',nomor:'112'},{label:'Pemadam kebakaran',nomor:'113'}];
+  $('fDarurat').innerHTML=d.map(function(x){return '<div style="margin-bottom:8px">'+esc(x.label)+'<br><a class="emer" href="tel:'+esc(String(x.nomor).replace(/[^0-9+]/g,''))+'">'+esc(x.nomor)+'</a></div>'}).join('');
+  $('fSos').innerHTML=(C.medsos||[]).filter(function(x){return x.url}).map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.nama)+'</a>'}).join('');
+  $('fLinks').innerHTML=(C.tautan||[]).filter(function(x){return x.url}).map(function(x){return '<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.nama)+'</a></li>'}).join('')||'<li><a href="#" onclick="scrollTo({top:0,behavior:\'smooth\'});return false">Kembali ke atas</a></li>';
+  document.querySelectorAll('.site-foot [data-go]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById('tab-'+a.dataset.go);if(t){e.preventDefault();t.click();scrollTo({top:0,behavior:'smooth'});}})});
+  $('fUpd').textContent='Data diperbarui: '+(C.diperbarui||document.lastModified.split(' ')[0]);
+})();
+</script>
 
 <template id="t-pemadaman">
 <div class="filters"><div class="in">
