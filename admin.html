@@ -10,6 +10,7 @@
 <script src="config.js"></script>
 <script src="embedded.js"></script>
 <script src="entries.js"></script>
+<script src="desa_resmi.js"></script>
 <style>
 :root{--bg:#f4f5f7;--panel:#fff;--ink:#14202b;--mute:#5d6b78;--line:#dde2e8;--brand:#c8321f;--ok:#14803c;--warn:#b45309;--bad:#b91c1c;--navy:#14202b}
 *{box-sizing:border-box}
@@ -425,12 +426,11 @@ function kecOptions(key){
   return [...seen].sort((a,c)=>a.localeCompare(c,'id'));
 }
 function dictOpts(key,dk){ const b=baseOf(key); return b?[...new Set((b[dk]||[]).filter(Boolean))]:[]; }
+// Daftar desa resmi (desa_resmi.js); kecamatan dicocokkan tanpa peduli huruf besar/kecil dan ejaan Sumberrejo/Sumberejo.
 function desaSuggest(key,kec){
-  const b=baseOf(key); if(!b||!(key==='pemadaman'||key==='penyelamatan')||!kec) return [];
-  const kd=KEC_DICT[key], dd=key==='pemadaman'?'desa':'desas', seen=new Set();
-  b.rows.forEach(r=>{ if(b[kd][r[2]]!==kec) return; const v=b[dd][r[3]]; if(!v) return;
-    const n=capW(String(v).replace(/^(ds|desa|kel|kelurahan)\b\.?\s*/i,'').trim()); if(n&&!/[\d\/,()]/.test(n)&&n.length<=30) seen.add(n); }); // buang entri kotor (RT/RW, alamat)
-  return [...seen].sort((a,c)=>a.localeCompare(c,'id'));
+  const n=x=>{const k=String(x||'').toLowerCase().replace(/[^a-z]/g,'');return k==='sumberrejo'?'sumberejo':k;};
+  const R=window.DESA_RESMI||{}, hit=Object.keys(R).find(k=>n(k)===n(kec));
+  return hit?R[hit]:[];
 }
 function minutes(a,b){ if(!a||!b) return null; const [h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number); let d=(h2*60+m2)-(h1*60+m1); if(d<0) d+=1440; return d; }
 
@@ -497,7 +497,7 @@ function fieldHtml(fd,v){
   }else if(fd.type==='radio'){
     inp=`<div class="radios">${fd.opts.map(o=>`<label><input type="radio" name="${fd.id}" value="${esc(o)}" ${o===val?'checked':''}> ${esc(fd.show[o]||o)}</label>`).join('')}</div>`;
   }else if(fd.type==='desa'){
-    inp=`<input id="${id}" name="${fd.id}" list="dl-desa" value="${esc(val)}" placeholder="Ketik atau pilih" maxlength="80"><datalist id="dl-desa"></datalist>`;
+    inp=`<select id="${id}" name="${fd.id}" data-val="${esc(val)}"><option value="">— pilih kecamatan dulu —</option></select>`;
   }else{
     inp=`<input id="${id}" name="${fd.id}" type="${fd.type}" value="${esc(val)}"${fd.step?` step="${fd.step}"`:''}${fd.min!=null?` min="${fd.min}"`:''}${fd.ph?` placeholder="${esc(fd.ph)}"`:''}${fd.type==='text'?' maxlength="200"':''}>`;
   }
@@ -511,7 +511,17 @@ function renderForm(values={}){
   $('inTitle').textContent=editId?`Edit inputan #${editId}`:'Input satu kejadian';
   $('in_tanggal').max=today();
   const kecEl=$('in_kec');
-  if(kecEl&&$('in_desa')){ const upd=()=>{ $('dl-desa').innerHTML=desaSuggest(inKey,kecEl.value).map(d=>`<option value="${esc(d)}">`).join(''); }; kecEl.addEventListener('change',upd); upd(); }
+  if(kecEl&&$('in_desa')){
+    const ds=$('in_desa');
+    const upd=()=>{
+      const cur=ds.value||ds.dataset.val||'', list=desaSuggest(inKey,kecEl.value);
+      let h=`<option value="">${kecEl.value?(list.length?'— pilih desa/kelurahan —':'— daftar desa tidak ditemukan —'):'— pilih kecamatan dulu —'}</option>`;
+      if(cur&&!list.includes(cur)) h+=`<option value="${esc(cur)}">${esc(cur)} (nama lama, bukan daftar resmi)</option>`;
+      h+=list.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('');
+      ds.innerHTML=h; ds.value=cur; ds.dataset.val='';
+    };
+    kecEl.addEventListener('change',()=>{ ds.dataset.val=''; ds.value=''; upd(); }); upd();
+  }
   if(inKey==='pemadaman'){
     const h=()=>{ const m=minutes($('in_jam_lapor').value,$('in_jam_tiba').value); $('rtHint').textContent=m!=null?`Selisih lapor → tiba: ${m} menit`:'Isi jam lapor & jam tiba di bawah untuk melihat selisihnya.'; };
     ['in_jam_lapor','in_jam_tiba'].forEach(i=>$(i).addEventListener('input',h)); h();
