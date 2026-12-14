@@ -1,0 +1,18 @@
+# Menjaga proyek Supabase gratis tetap aktif: proyek gratis "tidur" kalau 7 hari tidak diakses.
+# Berjalan otomatis tiap 3 hari dan hanya MEMBACA data publik dengan kunci publishable (aman, sudah publik di config.js).
+name: Jaga server tetap aktif
+on:
+  schedule:
+    - cron: "17 1 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://exnysfxcmnwxqllywlpa.supabase.co/rest/v1/datasets?select=key&limit=1" \
+            -H "apikey: sb_publishable_rDpwYBMTO_ML0DUIkcC7vQ_-uM80A0k")
+          echo "HTTP $code"
+          test "$code" = "200"
