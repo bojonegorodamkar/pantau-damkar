@@ -1,7 +1,7 @@
-"""Bangun index.html dashboard SADAM dari file Excel di folder data/.
+"""Bangun dashboard Pantau Damkar (index.html + embedded.js) dari file Excel.
 
 Pakai:  python build.py
-Hasil:  index.html (siap diunggah ke GitHub Pages)
+Hasil:  index.html dan embedded.js (siap diunggah ke GitHub Pages)
 
 Hanya kolom yang dipakai grafik yang dimasukkan ke dashboard. Kolom pribadi
 (pelapor, alamat detail, anggota, dll) TIDAK pernah dibaca ke hasil.
@@ -17,10 +17,11 @@ import pandas as pd
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data")
 
-F_KEBAKARAN = "DATA-KEBAKARAN_FINAL_2018-2026.xlsx"
+# Kebakaran dibaca langsung dari folder "sumber data inti" (data bersih, 9 Des 2026).
+F_KEBAKARAN = r"E:\python project\sumber data inti\DATA-KEBAKARAN_FINAL_2018-2026.xlsx"
 # Penyelamatan dibaca langsung dari Excel pusat (sheet "Kejadian").
 # Kalau namanya berganti (mis. v3), ubah dua baris ini.
-P_PENYELAMATAN = r"E:\python project\export laporan penyelamatan\Penyelamatan_2019-2026_v2.xlsx"
+P_PENYELAMATAN = r"E:\python project\sumber data inti\Penyelamatan_2019-2026_v2.xlsx"
 SHEET_PENYELAMATAN = "Kejadian"
 F_INSPEKSI = "data-Inspeksi_Lengkap_2019-2026_v3.xlsx"
 F_PEMBERDAYAAN = "data-Pemberdayaan_Lengkap_2022-2026-b.xlsx"
@@ -214,15 +215,18 @@ def main():
     out = build_all()
     html = open(os.path.join(BASE, "template.html"), encoding="utf-8").read()
     for k, d in out.items():
-        line = "const D=(window.__LIVE&&window.__LIVE['%s'])||" % k + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";"
         marker = "/*@@DATA:%s@@*/" % k
         if marker not in html:
             sys.exit("Penanda %s tidak ada di template.html" % marker)
-        html = html.replace(marker, line)
+        # Data server (window.__LIVE, dari admin) dipakai bila ada; kalau tidak, data bawaan di embedded.js.
+        html = html.replace(marker, "const D=(window.__LIVE&&window.__LIVE['%s'])||window.__EMB['%s'];" % (k, k))
         print("%-13s %6d baris" % (k, len(d["rows"])))
+    with open(os.path.join(BASE, "embedded.js"), "w", encoding="utf-8") as f:
+        f.write("// Data bawaan dashboard (dibuat build.py dari Excel). Cadangan bila server tidak terjangkau.\n")
+        f.write("window.__EMB=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
     with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
-    print("Selesai -> index.html")
+    print("Selesai -> index.html + embedded.js")
 
 
 if __name__ == "__main__":

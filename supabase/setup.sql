@@ -87,3 +87,37 @@ grant execute on function public.is_admin() to anon, authenticated;
 -- 4) SETELAH membuat akun admin di Authentication > Users, jalankan baris ini
 --    (ganti emailnya dengan email akun admin):
 -- insert into public.admins (user_id) select id from auth.users where email = 'EMAIL-ADMIN@contoh.com';
+
+-- ============================================================
+-- 5) Inputan satuan dari form admin (14 Des 2026).
+-- Disimpan terpisah dari data Excel supaya unggah Excel tidak menghapusnya.
+-- status 'aktif' = ikut tayang di dashboard; 'sudah_excel' = sudah disalin ke Excel pusat (tidak dihitung lagi).
+create table if not exists public.entries (
+  id         bigserial primary key,
+  key        text not null check (key in ('pemadaman','penyelamatan','inspeksi','pemberdayaan')),
+  tanggal    date not null,
+  payload    jsonb not null,
+  status     text not null default 'aktif' check (status in ('aktif','sudah_excel')),
+  created_at timestamptz not null default now(),
+  created_by uuid default auth.uid(),
+  updated_at timestamptz not null default now()
+);
+alter table public.entries enable row level security;
+
+drop policy if exists "publik baca inputan aktif" on public.entries;
+create policy "publik baca inputan aktif" on public.entries for select to anon using (status = 'aktif');
+drop policy if exists "admin baca inputan" on public.entries;
+create policy "admin baca inputan" on public.entries for select to authenticated using (public.is_admin() or status = 'aktif');
+drop policy if exists "admin tambah inputan" on public.entries;
+create policy "admin tambah inputan" on public.entries for insert to authenticated with check (public.is_admin());
+drop policy if exists "admin ubah inputan" on public.entries;
+create policy "admin ubah inputan" on public.entries for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin hapus inputan" on public.entries;
+create policy "admin hapus inputan" on public.entries for delete to authenticated using (public.is_admin());
+
+-- Publik hanya boleh membaca kolom yang dibutuhkan dashboard (bukan siapa yang menginput / kapan).
+grant select (key, tanggal, payload, status) on public.entries to anon;
+grant select, insert, update, delete on public.entries to authenticated;
+grant usage, select on sequence public.entries_id_seq to authenticated;
+-- Kolom khusus Excel (jam, jarak, alamat, nama gedung, catatan). Publik TIDAK diberi izin membaca kolom ini.
+alter table public.entries add column if not exists extra jsonb not null default '{}'::jsonb;

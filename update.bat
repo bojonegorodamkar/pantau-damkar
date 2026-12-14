@@ -15,7 +15,7 @@ if errorlevel 1 (
 )
 echo.
 echo Mengunggah ke GitHub...
-git add index.html
+git add index.html embedded.js
 git commit -m "Update data dashboard %date%"
 git push
 echo.
