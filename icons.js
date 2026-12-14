@@ -26,6 +26,23 @@
     fb: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
     link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',
+    home: '<path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>',
+    trees: '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0ZM7 16v6M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
+    tree: '<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17ZM12 22v-3"/>',
+    sprout: '<path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+    zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    paw: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+    store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
+    car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+    gas: '<rect x="6" y="5" width="12" height="17" rx="4"/><path d="M9 2h6v3H9zM6 13h12"/>',
+    school: '<path d="M14 22v-4a2 2 0 1 0-4 0v4M18 10l4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2M18 5v17M4 6l8-4 8 4M6 5v17"/><circle cx="12" cy="9" r="2"/>',
+    more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+    snake: '<path d="M4 20c4 0 4-4 8-4s4 4 8 4"/><path d="M20 20c0-3-3-4-6-5s-6-2-6-6a4 4 0 0 1 8 0"/><path d="M16 9h2.5M17.5 9l1 1.5"/>',
+    bee: '<ellipse cx="12" cy="14" rx="5" ry="7"/><path d="M7.5 11h9M7.5 15h9M9 7.5 6 3M15 7.5 18 3"/><path d="M7 10C4 9 2 10 2 12s3 2 5 1M17 10c3-1 5 0 5 2s-3 2-5 1"/>',
+    droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    ring: '<circle cx="12" cy="14" r="7"/><path d="m9 4 3 3 3-3-1.5-2h-3z"/>',
+    cat: '<path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5M16 14v.5M11.25 16.25h1.5L12 17z"/>',
+    ambulance: '<path d="M10 10H6M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.68-.95l-1.9-.63a1 1 0 0 1-.6-.53L17.38 8.4A1 1 0 0 0 16.46 8H14M8 8v4M9 18h6"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
     clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
   };
   function ic(n, cls) {
@@ -40,7 +57,18 @@
     [/peserta|kelompok/i, 'users'], [/penyebab|objek|jenis|giat/i, 'tag'], [/inspeksi|bangunan/i, 'building'], [/total/i, 'activity']
   ];
   function pick(t) { for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(t)) return RULES[i][1]; return null; }
+  var ITEM = [
+    [/hutan/i, 'trees'], [/lahan|pekarangan|sampah|jerami|bambu/i, 'sprout'], [/rumah|permukiman/i, 'home'],
+    [/listrik|meteran|travo|gardu/i, 'zap'], [/kandang|ternak|hewan/i, 'paw'], [/usaha|toko/i, 'store'],
+    [/kendaraan|laka/i, 'car'], [/lpg|^gas$/i, 'gas'], [/oven/i, 'flame'], [/gedung|sekolah/i, 'school'],
+    [/pohon/i, 'tree'], [/^ular/i, 'snake'], [/tawon|lebah/i, 'bee'], [/bbm|tumpah/i, 'droplet'], [/cincin/i, 'ring'],
+    [/kucing/i, 'cat'], [/evakuasi|korban/i, 'ambulance'], [/lain/i, 'more']
+  ];
   function deco(root) {
+    root.querySelectorAll('#objList .bn:not([data-ic]), #mod.m-penyelamatan #katList .bn:not([data-ic])').forEach(function (el) {
+      el.setAttribute('data-ic', '1'); var t = el.textContent.trim();
+      for (var i = 0; i < ITEM.length; i++) if (ITEM[i][0].test(t)) { el.insertAdjacentHTML('afterbegin', ic(ITEM[i][1], 'it')); break; }
+    });
     root.querySelectorAll('.kl:not([data-ic]), .pt h2:not([data-ic])').forEach(function (el) {
       el.setAttribute('data-ic', '1');
       var n = pick(el.textContent.trim()); if (n) el.insertAdjacentHTML('afterbegin', ic(n));
@@ -51,6 +79,7 @@
     '.kpi.hero .kl .ico,.kpi.dark .kl .ico{color:inherit}' +
     '.pt h2 .ico{width:17px;height:17px;margin-right:7px;color:var(--brand);vertical-align:-3px}' +
     '.tab b{display:inline-flex;align-items:center;gap:7px}.tab b .ico{width:17px;height:17px}.tab[aria-selected=true] b .ico{color:var(--brand)}' +
+    '.bn .ico.it{width:16px;height:16px;margin-right:7px;color:var(--mute);vertical-align:-3px}.br.on .bn .ico.it{color:var(--brand)}' +
     '.site-foot h3{display:flex;align-items:center;gap:7px}.site-foot h3 .ico{width:15px;height:15px;color:#fff}' +
     '.site-foot .sos a{display:inline-flex;align-items:center;gap:6px}.site-foot .sos .ico{width:14px;height:14px}' +
     '.site-foot .wa span{display:inline-flex;align-items:center;gap:6px}.site-foot .wa .ico{width:14px;height:14px;color:#25D366}' +
