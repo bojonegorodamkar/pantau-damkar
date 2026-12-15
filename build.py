@@ -20,7 +20,8 @@ DATA = os.path.join(BASE, "data")
 # Folder master data (privat). Salinan cloud: Google Drive akun bojonegorodamkar,
 # folder "Pantau Damkar - master data (PRIVAT)". Kalau build dijalankan di tempat lain
 # (mis. sesi cloud), unduh isi folder itu lalu set PANTAU_MASTER=<folder unduhan>.
-MASTER = os.environ.get("PANTAU_MASTER") or r"E:\python project\sumber data inti"
+_DRIVE = r"G:\My Drive\Pantau Damkar - master data (PRIVAT)"   # Google Drive for Desktop (sinkron otomatis)
+MASTER = os.environ.get("PANTAU_MASTER") or (_DRIVE if os.path.isdir(_DRIVE) else r"E:\python project\sumber data inti")
 
 # Kebakaran dibaca langsung dari folder "sumber data inti" (data bersih, 9 Des 2026).
 F_KEBAKARAN = os.path.join(MASTER, r"DATA-KEBAKARAN_FINAL_2018-2026.xlsx")
@@ -292,6 +293,7 @@ def build_all():
 
 
 def main():
+    print("Master data:", MASTER)
     out = build_all()
     html = open(os.path.join(BASE, "template.html"), encoding="utf-8").read()
     for k, d in out.items():

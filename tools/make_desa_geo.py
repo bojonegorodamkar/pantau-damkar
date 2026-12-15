@@ -1,6 +1,6 @@
 # Membuat desa_geo.js (batas 431 desa) dari batas_desa_sadam.json, proyeksi sama dengan kecmap_geo.js (600 x 394).
 import json, math, os, sys
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get("PANTAU_MASTER") or r"E:\python project\sumber data inti", "batas_desa_sadam.json")
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get("PANTAU_MASTER") or r"G:\My Drive\Pantau Damkar - master data (PRIVAT)", "batas_desa_sadam.json")
 j = json.load(open(SRC, encoding="utf8"))
 lo, la = [], []
 def walk(c):
