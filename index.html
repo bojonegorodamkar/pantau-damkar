@@ -4,16 +4,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612151917">
-<script src="soft.js?v=202612151917"></script>
-<script src="config.js?v=202612151917"></script>
-<script src="embedded.js?v=202612151917"></script>
-<script src="entries.js?v=202612151917"></script>
-<script src="kecmap_geo.js?v=202612151917"></script>
-<script src="kecmap.js?v=202612151917"></script>
-<script src="desa_geo.js?v=202612151917"></script>
-<script src="wilayah.js?v=202612151917"></script>
-<script src="icons.js?v=202612151917"></script>
+<link rel="stylesheet" href="soft.css?v=202612151922">
+<script src="soft.js?v=202612151922"></script>
+<script src="config.js?v=202612151922"></script>
+<script src="embedded.js?v=202612151922"></script>
+<script src="entries.js?v=202612151922"></script>
+<script src="kecmap_geo.js?v=202612151922"></script>
+<script src="kecmap.js?v=202612151922"></script>
+<script src="desa_geo.js?v=202612151922"></script>
+<script src="wilayah.js?v=202612151922"></script>
+<script src="icons.js?v=202612151922"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -465,6 +465,82 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-sarana .dc span{font-size:11px;color:var(--mute)}
 #mod.m-sarana .note{font-size:12px;color:var(--faint)}
 #mod.m-sarana footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
+/* siaga */
+#mod.m-siaga .wrap{max-width:1280px;margin:0 auto}
+#mod.m-siaga .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+#mod.m-siaga .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+#mod.m-siaga .fg{display:flex;align-items:center;gap:8px;min-width:0}
+#mod.m-siaga .fl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+#mod.m-siaga select{font:600 12px Figtree,sans-serif;padding:6px 28px 6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%;
+  appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238794A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#mod.m-siaga button:focus-visible,#mod.m-siaga select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#mod.m-siaga .clear{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
+#mod.m-siaga .clear[hidden]{display:none}
+#mod.m-siaga .yn{display:flex;align-items:center;gap:6px}
+#mod.m-siaga .nb{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+#mod.m-siaga .nb:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+#mod.m-siaga .nb:disabled{opacity:.35;cursor:default}
+#mod.m-siaga .yl{font:600 14px 'IBM Plex Mono',monospace;min-width:56px;text-align:center}
+#mod.m-siaga .all{font:600 12px Figtree,sans-serif;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-siaga .all[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#mod.m-siaga .main{padding:16px 0 36px;display:flex;flex-direction:column;gap:14px}
+#mod.m-siaga .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#mod.m-siaga .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+#mod.m-siaga .kpi.hero{background:var(--head);border-color:var(--head);color:#fff}
+#mod.m-siaga .kl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+#mod.m-siaga .hero .kl{color:#9DABB7}
+#mod.m-siaga .kv{font:500 32px/1.1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+#mod.m-siaga .kv.t{font:800 22px/1.2 Figtree,sans-serif;margin:8px 0 4px;overflow-wrap:anywhere}
+#mod.m-siaga .kv.good{color:var(--good)}
+#mod.m-siaga .kv.bad{color:var(--bad)}
+#mod.m-siaga .kv.na{color:var(--faint)}
+#mod.m-siaga .ks{font-size:12px;color:var(--mute)}
+#mod.m-siaga .hero .ks{color:#B6C2CC}
+#mod.m-siaga .kd{font-size:11.5px;line-height:1.4;color:var(--faint);margin-top:8px;padding-top:8px;border-top:1px solid var(--line2)}
+#mod.m-siaga .dl{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:6px}
+#mod.m-siaga .dl.up{background:var(--good-bg);color:var(--good)}
+#mod.m-siaga .dl.dn{background:var(--bad-bg);color:var(--bad)}
+#mod.m-siaga .hero .dl.up{background:rgba(127,221,166,.18);color:#7FDDA6}
+#mod.m-siaga .hero .dl.dn{background:rgba(255,168,155,.18);color:#FFA89B}
+#mod.m-siaga .g{display:grid;gap:14px}
+#mod.m-siaga .g21{grid-template-columns:2fr 1fr}
+#mod.m-siaga .g11{grid-template-columns:1fr 1fr}
+@media(max-width:900px){#mod.m-siaga .g21,#mod.m-siaga .g11{grid-template-columns:1fr}}
+#mod.m-siaga .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#mod.m-siaga .pt{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+#mod.m-siaga .pt h2{font-size:15px;font-weight:700}
+#mod.m-siaga .pt span{font-size:12px;color:var(--mute)}
+#mod.m-siaga .cw{position:relative;height:290px;width:100%;min-width:0}
+#mod.m-siaga .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+#mod.m-siaga .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#mod.m-siaga .bl{display:flex;flex-direction:column;gap:3px}
+#mod.m-siaga .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 6px;margin-inline:-6px;border-radius:6px;background:none;border:0;text-align:left;font:inherit;color:inherit;width:calc(100% + 12px)}
+#mod.m-siaga button.br{cursor:pointer}
+#mod.m-siaga button.br:hover{background:var(--soft)}
+#mod.m-siaga .br.on{background:var(--brand-l)}
+#mod.m-siaga .bn{font-size:13px;overflow-wrap:anywhere}
+#mod.m-siaga .bv{font:500 12px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+#mod.m-siaga .bv em{font-style:normal;color:var(--faint);margin-left:6px}
+#mod.m-siaga .bt{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+#mod.m-siaga .bf{height:100%;border-radius:3px;transition:width .3s}
+#mod.m-siaga .scroll{max-height:430px;overflow-y:auto;padding-right:4px}
+#mod.m-siaga .tw{overflow-x:auto}
+#mod.m-siaga table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+#mod.m-siaga th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:7px 8px;background:var(--soft);border-bottom:2px solid var(--line);white-space:nowrap}
+#mod.m-siaga td{padding:7px 8px;text-align:left;font-size:12.5px;border-bottom:1px solid var(--line2);color:var(--ink)}
+#mod.m-siaga td.d{font:500 12px 'IBM Plex Mono',monospace;white-space:nowrap;color:var(--mute)}
+#mod.m-siaga td.nk{font-weight:500;min-width:220px}
+#mod.m-siaga .chip{display:inline-block;font:600 11px Figtree,sans-serif;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+#mod.m-siaga .chip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+#mod.m-siaga .pg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+#mod.m-siaga .pg .nb{width:auto;padding:0 12px;font-size:12px;font-weight:600}
+#mod.m-siaga .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#mod.m-siaga .dc b{font:500 26px 'IBM Plex Mono',monospace}
+#mod.m-siaga .dc span{font-size:11px;color:var(--mute)}
+#mod.m-siaga .note{font-size:12px;color:var(--faint)}
+#mod.m-siaga footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
+#mod.m-siaga td.r,#mod.m-siaga th.r{text-align:right}#mod.m-siaga table.cara{min-width:0;margin:6px 0 10px}#mod.m-siaga #cara p{font-size:14px;line-height:1.55;color:var(--ink)}
 #mod .cov{display:flex;flex-direction:column;gap:6px}#mod .note{font-size:12px;color:var(--mute);line-height:1.55}
 #mod .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#mod .chips span{font:500 11.5px Figtree,sans-serif;background:var(--soft);border-radius:99px;padding:3px 9px;color:var(--ink)}
 /* pemberdayaan */
@@ -572,6 +648,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-mod="inspeksi"]{--brand:#6BA6EA;--brand-d:#94C0F2;--brand-l:#14263A}}
 :root[data-mod="odod"]{--brand:#C27803;--brand-d:#8F5902;--brand-l:#FDF0D5;--h1:#FBE3B0;--h2:#F5C66B;--h3:#E39E2A;--h4:#C27803}
 :root[data-mod="sarana"]{--brand:#0E7C86;--brand-d:#0A5C63;--brand-l:#DDF3F4;--h1:#C6EBED;--h2:#8DD3D8;--h3:#45AEB6;--h4:#0E7C86}
+:root[data-mod="siaga"]{--brand:#2E7D4F;--brand-d:#1E5C39;--brand-l:#E1F2E7;--h1:#CDEBD8;--h2:#93D0A8;--h3:#4FA873;--h4:#2E7D4F}
 :root[data-mod="pemberdayaan"]{--brand:#C7337A;--brand-d:#9C2560;--brand-l:#FBE4EF;--h1:#F5CDE0;--h2:#EA9BC1;--h3:#D9609A;--h4:#C7337A}
 :root[data-theme="dark"][data-mod="pemberdayaan"]{--brand:#EE7FB2;--brand-d:#F4A6CB;--brand-l:#3A1A2A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-mod="pemberdayaan"]{--brand:#EE7FB2;--brand-d:#F4A6CB;--brand-l:#3A1A2A}}
@@ -596,7 +673,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <div class="eyebrow">PANTAU DAMKAR &middot; Kabupaten Bojonegoro</div>
   <h1 id="h1"></h1>
   <p class="lead" id="lead"></p>
-  <nav class="tabs" role="tablist" aria-label="Pilih modul"><button class="tab" role="tab" id="tab-pemadaman" data-m="pemadaman" aria-selected="false"><b>Pemadaman</b><small>Kebakaran</small></button><button class="tab" role="tab" id="tab-penyelamatan" data-m="penyelamatan" aria-selected="false"><b>Penyelamatan</b><small>Non kebakaran</small></button><button class="tab" role="tab" id="tab-inspeksi" data-m="inspeksi" aria-selected="false"><b>Inspeksi</b><small>Proteksi bangunan</small></button><button class="tab" role="tab" id="tab-pemberdayaan" data-m="pemberdayaan" aria-selected="false"><b>Pemberdayaan</b><small>Edukasi dan sosialisasi</small></button><button class="tab" role="tab" id="tab-odod" data-m="odod" aria-selected="false"><b>ODOD</b><small>One Day One Door</small></button><button class="tab" role="tab" id="tab-sarana" data-m="sarana" aria-selected="false"><b>Pos &amp; Hydrant</b><small>Sarana</small></button></nav>
+  <nav class="tabs" role="tablist" aria-label="Pilih modul"><button class="tab" role="tab" id="tab-pemadaman" data-m="pemadaman" aria-selected="false"><b>Pemadaman</b><small>Kebakaran</small></button><button class="tab" role="tab" id="tab-penyelamatan" data-m="penyelamatan" aria-selected="false"><b>Penyelamatan</b><small>Non kebakaran</small></button><button class="tab" role="tab" id="tab-inspeksi" data-m="inspeksi" aria-selected="false"><b>Inspeksi</b><small>Proteksi bangunan</small></button><button class="tab" role="tab" id="tab-pemberdayaan" data-m="pemberdayaan" aria-selected="false"><b>Pemberdayaan</b><small>Edukasi dan sosialisasi</small></button><button class="tab" role="tab" id="tab-odod" data-m="odod" aria-selected="false"><b>ODOD</b><small>One Day One Door</small></button><button class="tab" role="tab" id="tab-sarana" data-m="sarana" aria-selected="false"><b>Pos &amp; Hydrant</b><small>Sarana</small></button><button class="tab" role="tab" id="tab-siaga" data-m="siaga" aria-selected="false"><b>Siap Siaga</b><small>Indeks kecamatan</small></button></nav>
 </div></header>
 
 <div id="mod" role="tabpanel"></div>
@@ -617,6 +694,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
       <li><a href="#pemberdayaan" data-go="pemberdayaan">Pemberdayaan masyarakat</a></li>
       <li><a href="#odod" data-go="odod">ODOD (One Day One Door)</a></li>
       <li><a href="#sarana" data-go="sarana">Pos &amp; hydrant</a></li>
+      <li><a href="#siaga" data-go="siaga">Indeks siap siaga</a></li>
     </ul></div>
     <div><h3>Tautan</h3><ul id="fLinks"></ul></div>
   </div>
@@ -920,9 +998,45 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 <footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Data hydrant dari Satu Data; data pos penanganan dari Excel kebakaran.</footer>
 </div>
 </template>
+<template id="t-siaga">
+<div class="filters"><div class="in">
+  <div class="fg"><span class="fl">Tahun</span>
+    <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
+    <button class="all" id="all" aria-pressed="false">Semua</button></div>
+</div></div>
+<div class="wrap"><main class="main">
+  <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+  <div class="g g21">
+    <section class="panel">
+      <div class="pt"><h2>Peta kesiapan per kecamatan</h2><span>Hijau tinggi, kuning sedang, merah rendah</span></div>
+      <div class="kmap" id="map"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Peringkat kecamatan</h2><span id="subR"></span></div>
+      <div class="bl scroll" id="rank"></div>
+    </section>
+  </div>
+  <div class="g g11">
+    <section class="panel">
+      <div class="pt"><h2 id="ttlD">Rincian</h2><span id="subD"></span></div>
+      <div class="bl" id="det"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Cara menghitung</h2><span>Rumus internal</span></div>
+      <div id="cara"></div>
+    </section>
+  </div>
+  <section class="panel">
+    <div class="pt"><h2>Semua kecamatan</h2><span id="subT"></span></div>
+    <div class="tw"><table id="tbl"></table></div>
+  </section>
+</main>
+<footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Indeks Siap Siaga adalah rumus internal Damkar, belum ditetapkan perbup. Nama relawan tidak ditampilkan.</footer>
+</div>
+</template>
 
 <script>
-const META={"pemadaman": {"h1": "Pemadaman Kebakaran", "label": "Pemadaman", "sub": "Kebakaran"}, "penyelamatan": {"h1": "Kejadian Non Kebakaran: Penyelamatan", "label": "Penyelamatan", "sub": "Non kebakaran"}, "inspeksi": {"h1": "Inspeksi Sistem Proteksi Kebakaran Bangunan", "label": "Inspeksi", "sub": "Proteksi bangunan"}, "pemberdayaan": {"h1": "Pemberdayaan Masyarakat: Edukasi dan Sosialisasi", "label": "Pemberdayaan", "sub": "Edukasi dan sosialisasi"}, "odod": {"h1": "ODOD: One Day One Door", "label": "ODOD", "sub": "One Day One Door"}, "sarana": {"h1": "Pos Damkar dan Hydrant", "label": "Pos & Hydrant", "sub": "Sarana"}};
+const META={"pemadaman": {"h1": "Pemadaman Kebakaran", "label": "Pemadaman", "sub": "Kebakaran"}, "penyelamatan": {"h1": "Kejadian Non Kebakaran: Penyelamatan", "label": "Penyelamatan", "sub": "Non kebakaran"}, "inspeksi": {"h1": "Inspeksi Sistem Proteksi Kebakaran Bangunan", "label": "Inspeksi", "sub": "Proteksi bangunan"}, "pemberdayaan": {"h1": "Pemberdayaan Masyarakat: Edukasi dan Sosialisasi", "label": "Pemberdayaan", "sub": "Edukasi dan sosialisasi"}, "odod": {"h1": "ODOD: One Day One Door", "label": "ODOD", "sub": "One Day One Door"}, "sarana": {"h1": "Pos Damkar dan Hydrant", "label": "Pos & Hydrant", "sub": "Sarana"}, "siaga": {"h1": "Indeks Daerah Siap Siaga Kebakaran", "label": "Siap Siaga", "sub": "Indeks kecamatan"}};
 const MODS={
 pemadaman:function(){
 
@@ -1649,6 +1763,69 @@ function render(){
   $('subL').textContent=fmt(hy.length)+' titik hydrant tahun '+hyY;
   $('tbl').innerHTML='<thead><tr><th>Lokasi</th><th>Kecamatan</th><th>Kondisi</th><th>Peta</th></tr></thead><tbody>'+
     hy.slice().sort((a,b)=>a[1].localeCompare(b[1])||a[2].localeCompare(b[2])).map(r=>`<tr><td class="nk">${esc(r[2])}</td><td>${esc(r[1])}</td><td>${r[5]===2?'<span class="tag bad">Rusak</span>':r[5]===1?'<span class="tag good">Baik</span>':'-'}</td><td>${r[3]!=null?gm(r[3],r[4]):'<span class="note">Belum ada koordinat</span>'}</td></tr>`).join('')+'</tbody>';
+}
+build();render();
+return{render:()=>render(),destroy:()=>{}};
+
+},siaga:function(){
+
+const D=(window.__LIVE&&window.__LIVE['siaga'])||window.__EMB['siaga'];
+// rows: [tahun, kecamatan, jml desa, sODOD, sSosialisasi, sRedkar, sPos, sAir, indeks, kebakaran tahun itu, desa dikunjungi ODOD, kegiatan sosialisasi, desa ber-Redkar, jarak pos km (0 = ada pos), hidran baik]
+const R=D.rows,B=D.bobot,YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
+const st={y:MAXY,k:null};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KAT=v=>v>=70?0:v>=50?1:2, KN=['Tinggi','Sedang','Rendah'], KC=['#2E8B57','#E0A526','#D2483C'], KBG=['#E3F3EA','#FBF0D6','#FBE2DF'];
+const tag=v=>`<span class="tag" style="background:${KBG[KAT(v)]};color:${KC[KAT(v)]==='#E0A526'?'#8A5A00':KC[KAT(v)]}">${KN[KAT(v)]}</span>`;
+const KOMP=[['Redkar',5,'redkar'],['ODOD',3,'odod'],['Sosialisasi',4,'sos'],['Pos damkar',6,'pos'],['Sumber air',7,'air']];
+function build(){
+  $('py').onclick=()=>{st.y=Math.max(MINY,st.y-1);render()};
+  $('ny').onclick=()=>{st.y=Math.min(MAXY,st.y+1);render()};
+  $('all').hidden=true;
+  $('cara').innerHTML=`<p>Indeks Siap Siaga adalah <b>rumus internal Damkar Bojonegoro</b> untuk melihat kesiapan tiap kecamatan menghadapi kebakaran. Belum ditetapkan dalam peraturan bupati. Nilai 0 sampai 100, dihitung dari lima komponen:</p>
+  <table class="cara"><thead><tr><th>Komponen</th><th class="r">Bobot</th><th>Cara menilai (nilai 0-100)</th></tr></thead><tbody>
+  <tr><td>Redkar (relawan kebakaran)</td><td class="r">${B.redkar}%</td><td>Persentase desa yang punya Redkar</td></tr>
+  <tr><td>ODOD (One Day One Door)</td><td class="r">${B.odod}%</td><td>Persentase desa yang dikunjungi dalam 12 bulan terakhir</td></tr>
+  <tr><td>Sosialisasi</td><td class="r">${B.sos}%</td><td>Jumlah kegiatan dalam 12 bulan dibanding jumlah desa (1 kegiatan per desa = nilai penuh)</td></tr>
+  <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos (Pos Kota atau pos bantu) di kecamatan = 100; pos terdekat ≤10 km = 75; ≤20 km = 50; lebih jauh = 25</td></tr>
+  <tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Sementara baru hidran kondisi baik: 0 unit = 0; 1 = 50; 2-3 = 75; 4 atau lebih = 100. PDAM, embung, sungai dan sumber air lain menyusul.</td></tr>
+  </tbody></table>
+  <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50. <b>Prioritas</b> = kecamatan yang kebakarannya termasuk sepertiga terbanyak tetapi indeksnya belum Tinggi.</p>`;
+}
+function pick(k){st.k=st.k===k?null:k;render()}
+function render(){
+  const y=st.y,rs=R.filter(r=>r[0]===y).sort((a,b)=>b[8]-a[8]);
+  $('yl').textContent=y;$('py').disabled=y<=MINY;$('ny').disabled=y>=MAXY;
+  const now=new Date(),cur=y===now.getFullYear();
+  $('lead').textContent=`Kesiapan tiap kecamatan menghadapi kebakaran, ${cur?'12 bulan terakhir sampai hari ini':'tahun '+y}. Rumus internal Damkar, bukan penilaian resmi.`;
+  const avg=Math.round(rs.reduce((a,r)=>a+r[8],0)/rs.length),by=[[],[],[]];rs.forEach(r=>by[KAT(r[8])].push(r[1]));
+  const kj=rs.map(r=>r[9]).sort((a,b)=>b-a),cut=kj[Math.floor(kj.length/3)-1]||1;
+  const prio=rs.filter(r=>r[9]>=cut&&r[9]>0&&KAT(r[8])>0);
+  $('kpis').innerHTML=`
+   <div class="kpi hero"><div class="kl">Indeks kabupaten</div><div class="kv">${avg}<small style="font-size:16px;opacity:.7">/100</small></div><div class="ks">rata-rata ${rs.length} kecamatan</div></div>
+   <div class="kpi"><div class="kl">Siaga tinggi</div><div class="kv" style="color:${KC[0]}">${by[0].length}</div><div class="ks">kecamatan</div></div>
+   <div class="kpi"><div class="kl">Siaga sedang</div><div class="kv" style="color:#B07D0A">${by[1].length}</div><div class="ks">kecamatan</div></div>
+   <div class="kpi"><div class="kl">Siaga rendah</div><div class="kv" style="color:${KC[2]}">${by[2].length}</div><div class="ks">${by[2].length?esc(by[2].join(', ')):'tidak ada'}</div></div>`;
+  const items=rs.map(r=>({n:r[1],v:r[8],r}));
+  kecMap($('map'),items,it=>pick(it.n),it=>it.n===st.k,{
+    color:it=>it?KC[KAT(it.v)]:'var(--soft)',
+    tip:(n,it)=>`<b>${esc(n)}</b>: ${it?it.v+' / 100 · Siaga '+KN[KAT(it.v)]:'-'}`,
+    legend:`<div class="lg">${KN.map((k,i)=>`<i style="background:${KC[i]}"></i><span>${k}</span>`).join(' ')}<span style="margin-left:auto">Klik kecamatan untuk melihat rinciannya</span></div>`});
+  $('subR').textContent='urut dari indeks tertinggi';
+  $('rank').innerHTML=rs.map(r=>`<button class="br${st.k===r[1]?' on':''}" data-k="${esc(r[1])}"><span class="bn">${esc(r[1])} ${prio.includes(r)?'<span class="tag" style="background:#FBE2DF;color:#B42318">Prioritas</span>':''}</span><span class="bv">${r[8]}</span><span class="bt"><span class="bf" style="display:block;width:${r[8]}%;background:${KC[KAT(r[8])]}"></span></span></button>`).join('');
+  $('rank').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  // rincian
+  const r=rs.find(x=>x[1]===st.k)||rs[0];
+  $('ttlD').textContent='Rincian: '+r[1];
+  $('subD').innerHTML=`Indeks <b>${r[8]}</b> / 100 ${tag(r[8])}`;
+  const ket=[`${fmt(r[12])} dari ${r[2]} desa punya Redkar`,`${fmt(r[10])} dari ${r[2]} desa dikunjungi`,`${fmt(r[11])} kegiatan, ${r[2]} desa`,r[13]?`Pos terdekat ±${String(r[13]).replace('.',',')} km`:'Ada pos di kecamatan ini',r[14]?`${r[14]} hidran kondisi baik`:'Belum ada hidran tercatat'];
+  $('det').innerHTML=KOMP.map((c,i)=>`<div class="br"><span class="bn"><b>${c[0]}</b> <em class="note">· bobot ${B[c[2]]}%</em><br><span class="note">${ket[i]}</span></span><span class="bv">${r[c[1]]}</span><span class="bt"><span class="bf" style="display:block;width:${r[c[1]]}%;background:${KC[KAT(r[c[1]])]}"></span></span></div>`).join('')+
+    `<p class="note">Kebakaran di ${esc(r[1])} tahun ${y}: <b>${fmt(r[9])}</b> kejadian. ${prio.includes(r)?'Termasuk <b>prioritas</b>: kebakaran banyak tetapi kesiapan belum tinggi.':''}</p>`;
+  // tabel
+  $('subT').textContent=prio.length?prio.length+' kecamatan prioritas':'';
+  $('tbl').innerHTML='<thead><tr><th>Kecamatan</th><th class="r">Indeks</th><th>Kategori</th><th class="r">Redkar</th><th class="r">ODOD</th><th class="r">Sosialisasi</th><th class="r">Pos</th><th class="r">Sumber air</th><th class="r">Kebakaran '+y+'</th></tr></thead><tbody>'+
+    rs.map(r=>`<tr><td class="nk">${esc(r[1])}${prio.includes(r)?' <span class="tag" style="background:#FBE2DF;color:#B42318">Prioritas</span>':''}</td><td class="r"><b>${r[8]}</b></td><td>${tag(r[8])}</td><td class="r">${r[5]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td><td class="r">${r[6]}</td><td class="r">${r[7]}</td><td class="r">${fmt(r[9])}</td></tr>`).join('')+'</tbody>';
 }
 build();render();
 return{render:()=>render(),destroy:()=>{}};

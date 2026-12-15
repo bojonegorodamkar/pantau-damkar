@@ -35,6 +35,8 @@ F_PEMBERDAYAAN = os.path.join(MASTER, r"Pemberdayaan_2022-2026_v2.xlsx")
 F_ODOD = os.path.join(MASTER, r"ODOD_SADAM_2023-2026.xlsx")
 F_HYDRANT = os.path.join(MASTER, r"Hydrant_2021-2026.xlsx")
 F_POS = os.path.join(MASTER, r"Pos_Damkar_koordinat.csv")
+# Redkar: hanya kecamatan, desa, tahun yang dibaca (nama relawan TIDAK).
+F_REDKAR = os.path.join(MASTER, r"Redkar_2022-2025.xlsx")
 # Nama pos baku (urutan tetap). Isian kolom "Pos" di Excel kebakaran dicocokkan ke sini.
 POS = ["Kota", "Baureno", "Padangan", "Kedungadem", "Sekar", "Ngambon", "Temayang", "Ngraho", "Ngasem", "Sumberrejo"]
 POS_KEC = {"Kota": "Bojonegoro"}
@@ -282,6 +284,82 @@ def build_sarana(seed):
     return dict(pos=pos, rows=rows)
 
 
+# ---------------- Indeks Siap Siaga (rumus internal Damkar, belum ada perbup) ----------------
+# Per kecamatan, 0-100. Bobot: Redkar 25, ODOD 20, Sosialisasi 20, Pos 20, Sumber air 15.
+BOBOT = dict(redkar=25, odod=20, sos=20, pos=20, air=15)
+
+
+def _nk(s):
+    k = re.sub(r"^(kec|kecamatan)\.?\s+", "", str(s).lower())
+    k = re.sub(r"[^a-z]", "", k)
+    return {"sumberrejo": "sumberejo"}.get(k, k)
+
+
+def _nd(s):
+    k = re.sub(r"[^a-z]", "", str(s).lower())
+    k2 = re.sub(r"^(kelurahan|desa|kel|ds)", "", k)
+    k = k2 if len(k2) > 3 else k
+    return k.replace("rejo", "rjo").replace("rr", "r")
+
+
+def build_siaga(out):
+    import math
+    t = open(os.path.join(BASE, "desa_geo.js"), encoding="utf-8").read()
+    G = json.loads(t[t.index("{"):t.rindex("}") + 1])
+    lon0, lat1, cs, S = G["proj"]
+    desa, cen, nama = {}, {}, {}
+    for key, (x, y) in G["lab"].items():
+        kc, d = key.split("|")
+        k = _nk(kc); nama[k] = kc
+        desa.setdefault(k, set()).add(_nd(d)); cen.setdefault(k, []).append((x, y))
+    cen = {k: (sum(a for a, _ in v) / len(v), sum(b for _, b in v) / len(v)) for k, v in cen.items()}
+    km = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1]) / S * 111.32
+    O, Pm, Sa, P = out["odod"], out["pemberdayaan"], out["sarana"], out["pemadaman"]
+    rk = pd.read_excel(F_REDKAR, header=None, usecols=[5, 6, 7])
+    rk.columns = ["kec", "desa", "th"]
+    rk = rk.dropna(subset=["kec", "desa"])
+    today = int(pd.Timestamp.today().strftime("%Y%m%d"))
+    years = sorted({r[0] for r in O["rows"]})
+    rows = []
+    for y in years:
+        end = min(y * 10000 + 1231, today); start = end - 10000  # 12 bulan terakhir
+        vis = {}
+        for r in O["rows"]:
+            if start < r[1] <= end and r[2] is not None and r[3] is not None:
+                vis.setdefault(_nk(O["kec"][r[2]]), set()).add(_nd(O["desa"][r[3]]))
+        sos = {}
+        for r in Pm["rows"]:
+            if start < r[1] <= end and r[4] is not None:
+                k = _nk(Pm["kec"][r[4]]); sos[k] = sos.get(k, 0) + 1
+        red = {}
+        for a, b, th in zip(rk.kec, rk.desa, rk.th):
+            if pd.isna(th) or int(th) <= y:
+                red.setdefault(_nk(a), set()).add(_nd(b))
+        pos = [(_nk(p[1]), ((p[3] - lon0) * cs * S, (lat1 - p[2]) * S)) for p in Sa["pos"] if p[2] is not None and (not p[4] or p[4] <= y)]
+        hy_years = [r[0] for r in Sa["rows"] if r[0] <= y]
+        hyy = max(hy_years) if hy_years else None
+        hyd = {}
+        for r in Sa["rows"]:
+            if r[0] == hyy and r[5] != 2:
+                k = _nk(r[1]); hyd[k] = hyd.get(k, 0) + r[6]
+        kej = {}
+        for r in P["rows"]:
+            if r[0] == y:
+                k = _nk(P["kec"][r[2]]); kej[k] = kej.get(k, 0) + 1
+        for k in sorted(desa):
+            n = len(desa[k])
+            od = len(vis.get(k, set()) & desa[k]); rd = len(red.get(k, set()) & desa[k]); so = sos.get(k, 0)
+            dist = min([km(cen[k], c) for _, c in pos] or [99])
+            ada = any(pk == k for pk, _ in pos)
+            s1 = min(100, od / n * 100); s2 = min(100, so / n * 100); s3 = min(100, rd / n * 100)
+            s4 = 100 if ada else 75 if dist <= 10 else 50 if dist <= 20 else 25
+            h = hyd.get(k, 0); s5 = 0 if h == 0 else 50 if h == 1 else 75 if h < 4 else 100
+            iss = (BOBOT["odod"] * s1 + BOBOT["sos"] * s2 + BOBOT["redkar"] * s3 + BOBOT["pos"] * s4 + BOBOT["air"] * s5) / 100
+            rows.append([y, nama[k], n, round(s1), round(s2), round(s3), s4, s5, round(iss),
+                         kej.get(k, 0), od, so, rd, 0 if ada else round(dist, 1), h])
+    return dict(bobot=BOBOT, rows=rows)
+
+
 BUILDERS = dict(pemadaman=build_pemadaman, penyelamatan=build_penyelamatan,
                 inspeksi=build_inspeksi, pemberdayaan=build_pemberdayaan,
                 odod=build_odod, sarana=build_sarana)
@@ -289,7 +367,9 @@ BUILDERS = dict(pemadaman=build_pemadaman, penyelamatan=build_penyelamatan,
 
 def build_all():
     seed = json.load(open(os.path.join(BASE, "tools", "seed.json"), encoding="utf-8"))
-    return {k: fn(seed.get(k, {})) for k, fn in BUILDERS.items()}
+    out = {k: fn(seed.get(k, {})) for k, fn in BUILDERS.items()}
+    out["siaga"] = build_siaga(out)
+    return out
 
 
 def main():

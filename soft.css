@@ -113,3 +113,4 @@ html.soft #mod .sect{display:flex;align-items:center;gap:10px;font:800 20px Figt
 #mod .tag{display:inline-block;font:600 12px Figtree,sans-serif;padding:2px 9px;border-radius:99px}
 #mod .tag.good{background:var(--good-bg);color:var(--good)}#mod .tag.bad{background:var(--bad-bg);color:var(--bad)}
 html.soft #mod .bl.scroll{overflow-x:hidden}
+html.soft:root[data-mod="siaga"]{--brand:#2E7D4F;--brand-d:#1E5C39;--brand-l:#E1F2E7;--g2:#93D0A8;--h1:#CDEBD8;--h2:#93D0A8;--h3:#4FA873;--h4:#2E7D4F}

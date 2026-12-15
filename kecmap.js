@@ -37,7 +37,7 @@
     var h = '<svg viewBox="0 0 ' + G.w + ' ' + G.h + '" role="img" aria-label="Peta sebaran kejadian per kecamatan">';
     var names = Object.keys(G.kec);
     names.forEach(function (n) {
-      var it = byKey[norm(n)], v = it ? it.v : 0, c = col(step(v));
+      var it = byKey[norm(n)], v = it ? it.v : 0, c = opt.color ? opt.color(it) : col(step(v));
       var on = it && activeFn && activeFn(it);
       h += '<path class="k' + (onClick && it ? ' cl' : '') + (on ? ' on' : '') + '" data-n="' + esc(n) + '" d="' + G.kec[n] + '" fill="' + c + '" stroke="' + c + '"></path>';
     });
@@ -47,6 +47,7 @@
     var lg = '<div class="lg"><span>Sedikit</span>';
     STEPS.forEach(function (p) { lg += '<i style="background:' + col(p) + '"></i>'; });
     lg += '<span>Banyak</span><span style="margin-left:auto">' + (onClick ? 'Klik kecamatan untuk memfilter' : 'Arahkan kursor untuk melihat angka') + '</span></div>';
+    if (opt.legend) lg = opt.legend;
     if (opt.plain) lg = '';
     el.innerHTML = h + lg;
     // dorong kecamatan aktif ke atas supaya garis tepinya terlihat
@@ -57,7 +58,7 @@
       p.addEventListener('mousemove', function (e) {
         var r = el.getBoundingClientRect();
         tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
-        tip.innerHTML = (opt.icon || '') + '<b>' + esc(n) + '</b>: ' + (it ? it.v.toLocaleString('id-ID') : 0) + ' ' + (opt.unit || 'kejadian');
+        tip.innerHTML = opt.tip ? opt.tip(n, it) : (opt.icon || '') + '<b>' + esc(n) + '</b>: ' + (it ? it.v.toLocaleString('id-ID') : 0) + ' ' + (opt.unit || 'kejadian');
         tip.style.display = 'block';
       });
       p.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
