@@ -24,7 +24,7 @@ F_KEBAKARAN = r"E:\python project\sumber data inti\DATA-KEBAKARAN_FINAL_2018-202
 P_PENYELAMATAN = r"E:\python project\sumber data inti\Penyelamatan_2019-2026_v2.xlsx"
 SHEET_PENYELAMATAN = "Kejadian"
 F_INSPEKSI = r"E:\python project\sumber data inti\Inspeksi_2019-2026_v4.xlsx"
-F_PEMBERDAYAAN = "data-Pemberdayaan_Lengkap_2022-2026-b.xlsx"
+F_PEMBERDAYAAN = r"E:\python project\sumber data inti\Pemberdayaan_2022-2026_v2.xlsx"
 
 # Penyelamatan: jenis kegiatan di Excel -> kategori di dashboard
 PENYELAMATAN_KAT = {
