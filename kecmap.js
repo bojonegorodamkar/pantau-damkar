@@ -95,7 +95,7 @@
     pos: 'M12 3.2l7.5 5.6v10.4c0 .6-.4 1-1 1h-4.3v-5.2H9.8v5.2H5.5c-.6 0-1-.4-1-1V8.8z',
     hyd: 'M9.5 3.5h5v1.8h-5zM8.3 6h7.4v2H8.3zM9.2 8.6h5.6v9.6H9.2zM6 11h3v3.2H6zM15 11h3v3.2h-3zM7.5 18.8h9v1.9h-9z'
   };
-  window.iconSvg = function (k, c) { return '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-3px;margin-right:5px"><path fill="' + (c || 'currentColor') + '" d="' + ICON[k] + '"/></svg>'; };
+  window.iconSvg = function (k, c) { return '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-3px;margin-right:5px"><path fill="' + (c || 'currentColor') + '" d="' + ICON[k] + '"/></svg>'; };
   function col(p) { return p === 0 ? 'var(--soft)' : 'color-mix(in srgb, var(--brand) ' + p + '%, var(--panel))'; }
   function marksSvg(marks, r) {
     return (marks || []).map(function (m) {
@@ -109,7 +109,7 @@
   }
   var CSS2 = '.kmap .mk circle{stroke:#fff;stroke-width:.8;cursor:default;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}.kmap .mk.pos circle{fill:#C2410C}.kmap .mk.hyd circle{fill:#2563EB}.kmap .mk.hyd.rusak circle{fill:#8A94A3}' +
     '.kmap .mt{font-family:Figtree,system-ui,sans-serif;font-weight:700;fill:#7C2D12;paint-order:stroke;stroke:#fff;stroke-width:2.2px;stroke-linejoin:round;pointer-events:none}' +
-    '.kmap svg{max-height:460px}.kmap .back{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}' +
+    '.kmap svg{max-height:460px}.kmap svg.ic{width:15px;height:15px;display:inline-block;max-height:none}.kmap .back{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}' +
     '.kmap .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}.kmap .hd{font:600 12px Figtree,sans-serif;color:var(--brand)}' +
     '.kmap .mlg{display:flex;gap:12px;font:500 11px Figtree,sans-serif;color:var(--mute);margin-top:4px;flex-wrap:wrap}.kmap .mlg span{display:inline-flex;align-items:center}';
   var inj = false;
