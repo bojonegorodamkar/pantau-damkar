@@ -3,7 +3,9 @@
 // JANGAN pernah menaruh kunci "secret" / "service_role" di sini.
 window.PANTAU_CFG = {
   url: "https://exnysfxcmnwxqllywlpa.supabase.co",
-  key: "sb_publishable_rDpwYBMTO_ML0DUIkcC7vQ_-uM80A0k"
+  key: "sb_publishable_rDpwYBMTO_ML0DUIkcC7vQ_-uM80A0k",
+  // URL Web App Apps Script untuk form "Minta data". Kosong = form menampilkan "belum aktif".
+  exportUrl: ""
 };
 
 // ===== Isi footer. Bagian yang kosong tidak ditampilkan. =====

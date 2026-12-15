@@ -4,16 +4,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612151923">
-<script src="soft.js?v=202612151923"></script>
-<script src="config.js?v=202612151923"></script>
-<script src="embedded.js?v=202612151923"></script>
-<script src="entries.js?v=202612151923"></script>
-<script src="kecmap_geo.js?v=202612151923"></script>
-<script src="kecmap.js?v=202612151923"></script>
-<script src="desa_geo.js?v=202612151923"></script>
-<script src="wilayah.js?v=202612151923"></script>
-<script src="icons.js?v=202612151923"></script>
+<link rel="stylesheet" href="soft.css?v=202612152308">
+<script src="soft.js?v=202612152308"></script>
+<script src="config.js?v=202612152308"></script>
+<script src="embedded.js?v=202612152308"></script>
+<script src="entries.js?v=202612152308"></script>
+<script src="kecmap_geo.js?v=202612152308"></script>
+<script src="kecmap.js?v=202612152308"></script>
+<script src="desa_geo.js?v=202612152308"></script>
+<script src="wilayah.js?v=202612152308"></script>
+<script src="icons.js?v=202612152308"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -695,7 +695,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
       <li><a href="#odod" data-go="odod">ODOD (One Day One Door)</a></li>
       <li><a href="#sarana" data-go="sarana">Pos &amp; hydrant</a></li>
       <li><a href="#siaga" data-go="siaga">Indeks siap siaga</a></li>
-    </ul></div>
+    </ul><button type="button" class="emer" id="fMinta" style="border:0;cursor:pointer;margin-top:10px">Minta data (export)</button></div>
     <div><h3>Tautan</h3><ul id="fLinks"></ul></div>
   </div>
   <div class="bot">
@@ -703,6 +703,66 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <span id="fUpd"></span>
   </div>
 </footer>
+<dialog id="mDlg" aria-labelledby="mTtl"><form id="mForm" method="dialog">
+  <h2 id="mTtl">Minta data Pantau Damkar</h2>
+  <p class="mi">Isi formulir ini. Admin Damkar akan memeriksa permintaan Anda lalu mengirim file data ke email Anda.</p>
+  <label>Email Anda<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+  <label>Nama dan instansi<input name="nama" required maxlength="150" placeholder="contoh: Budi, Universitas ..."></label>
+  <fieldset><legend>Data yang diminta</legend><div class="mc">
+    <label><input type="checkbox" name="d" value="Pemadaman">Pemadaman kebakaran</label>
+    <label><input type="checkbox" name="d" value="Penyelamatan">Penyelamatan</label>
+    <label><input type="checkbox" name="d" value="Inspeksi">Inspeksi bangunan</label>
+    <label><input type="checkbox" name="d" value="Pemberdayaan">Pemberdayaan</label>
+    <label><input type="checkbox" name="d" value="ODOD">ODOD</label>
+    <label><input type="checkbox" name="d" value="Hydrant">Hydrant</label>
+  </div></fieldset>
+  <label>Tahun<input name="tahun" maxlength="60" placeholder="contoh: 2024-2025 (kosongkan jika semua)"></label>
+  <label>Keperluan<textarea name="keperluan" required maxlength="1000" rows="3" placeholder="contoh: skripsi, laporan kecamatan, liputan"></textarea></label>
+  <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <p class="mm" id="mMsg" role="status"></p>
+  <div class="mb"><button type="button" id="mBatal">Tutup</button><button type="submit" id="mKirim">Kirim permintaan</button></div>
+</form></dialog>
+<style>
+#mDlg{border:0;border-radius:14px;padding:0;max-width:520px;width:calc(100% - 28px);box-shadow:0 20px 60px rgba(0,0,0,.35);color:#1F161B}
+#mDlg::backdrop{background:rgba(20,10,15,.55)}
+#mForm{padding:22px 22px 18px;font-size:15px}
+#mForm h2{margin:0 0 6px;font-size:20px}
+#mForm .mi{margin:0 0 14px;color:#4A3D44;line-height:1.5}
+#mForm label{display:block;margin:0 0 12px;font-weight:600}
+#mForm input:not([type=checkbox]),#mForm textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px 11px;border:1px solid #CDBFC4;border-radius:8px;font:inherit;font-weight:400}
+#mForm fieldset{border:1px solid #E3D3D8;border-radius:8px;margin:0 0 12px;padding:8px 12px}
+#mForm legend{font-weight:600;padding:0 4px}
+#mForm .mc{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+#mForm .mc label{font-weight:400;margin:4px 0;display:flex;gap:7px;align-items:center}
+#mForm .mm{min-height:1.2em;margin:4px 0 10px;font-weight:600}
+#mForm .mm.err{color:#B3261E}#mForm .mm.ok{color:#2E7D4F}
+#mForm .mb{display:flex;justify-content:flex-end;gap:10px}
+#mForm .mb button{font:inherit;font-weight:700;border-radius:9px;padding:9px 16px;cursor:pointer;border:1px solid #CDBFC4;background:#fff}
+#mForm #mKirim{background:var(--brand,#C0392B);border-color:transparent;color:#fff}
+#mForm #mKirim:disabled{opacity:.6;cursor:wait}
+@media (max-width:440px){#mForm .mc{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var d=document.getElementById('mDlg'),f=document.getElementById('mForm'),m=document.getElementById('mMsg'),k=document.getElementById('mKirim');
+  var U=(window.PANTAU_CFG&&window.PANTAU_CFG.exportUrl)||'';
+  function msg(t,c){m.textContent=t;m.className='mm '+(c||'')}
+  document.getElementById('fMinta').onclick=function(){msg('');k.disabled=false;k.hidden=false;d.showModal()};
+  document.getElementById('mBatal').onclick=function(){d.close()};
+  var T={ok:['Permintaan terkirim. Admin akan membalas ke email Anda setelah diperiksa.','ok'],email:['Alamat email tidak valid.','err'],kurang:['Lengkapi nama, data yang diminta dan keperluan.','err'],tunggu:['Permintaan dari email ini baru saja masuk. Coba lagi 10 menit lagi.','err'],sibuk:['Sedang banyak permintaan. Coba lagi nanti.','err']};
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var dd=[].map.call(f.querySelectorAll('input[name=d]:checked'),function(x){return x.value});
+    if(!dd.length){msg('Pilih minimal satu data.','err');return}
+    if(!U){msg('Fitur permintaan data belum aktif. Silakan hubungi call center.','err');return}
+    var b=new URLSearchParams();['email','nama','tahun','keperluan','website'].forEach(function(n){b.append(n,f.elements[n].value)});b.append('data',dd.join(', '));
+    k.disabled=true;msg('Mengirim...');
+    fetch(U,{method:'POST',body:b}).then(function(r){return r.text()}).then(function(t){
+      var x=T[String(t).trim()]||T.ok;msg(x[0],x[1]);if(x[1]==='ok'){f.reset();k.hidden=true}else k.disabled=false;
+    }).catch(function(){msg('Koneksi bermasalah, status pengiriman tidak bisa dipastikan. Coba kirim lagi atau hubungi call center.','err');k.disabled=false});
+  });
+})();
+</script>
 <script>
 (function(){
   var C=(window.PANTAU_CFG&&window.PANTAU_CFG.footer)||{}, $=function(i){return document.getElementById(i)};
