@@ -739,13 +739,13 @@ function render(){
     if(pv.length)dl=delta(total,pv.length)+((y===MAXY&&full)?'dibanding periode sama tahun lalu':'dibanding tahun lalu');
   }
   const ya=cur.filter(r=>r[9]===1).length,ti=cur.filter(r=>r[9]===2).length,n=ya+ti;
-  const rugi=sum(cur,r=>r[7]),kor=sum(cur,r=>r[8]),sel=sum(cur,r=>r[10]||0),nsel=cur.filter(r=>r[10]>0).length;
+  const rugi=sum(cur,r=>r[7]),kor=sum(cur,r=>r[8]),aset=sum(cur,r=>r[10]||0),nsel=cur.filter(r=>r[10]>0).length;
   $('kpis').innerHTML=`
    <div class="kpi hero"><div class="kl">Total kejadian</div><div class="kv">${fmt(total)}</div><div class="ks">${dl}</div></div>
    <div class="kpi"><div class="kl">Respontime: Ya</div><div class="kv ${n?'good':'na'}">${n?fmt(ya):'-'}</div><div class="ks">${n?pct(ya,n)+' dari '+fmt(n)+' kejadian yang tercatat':'Belum tercatat'}</div></div>
    <div class="kpi"><div class="kl">Respontime: Tidak</div><div class="kv ${n?'bad':'na'}">${n?fmt(ti):'-'}</div><div class="ks">${n?pct(ti,n)+' dari '+fmt(n)+' kejadian yang tercatat':'Belum tercatat'}</div></div>
    <div class="kpi"><div class="kl">Total kerugian</div><div class="kv t">${rp(rugi)}</div><div class="ks">Rp ${fmt(rugi)}</div></div>
-   <div class="kpi"><div class="kl">Aset terselamatkan</div><div class="kv t ${nsel?'good':'na'}">${nsel?rp(sel):'-'}</div><div class="ks">${nsel?'Rp '+fmt(sel)+' dari '+fmt(nsel)+' kejadian':'Belum tercatat (data mulai 2023)'}</div></div>
+   <div class="kpi"><div class="kl">Aset terselamatkan</div><div class="kv t ${nsel?'good':'na'}">${nsel?rp(aset):'-'}</div><div class="ks">${nsel?'Rp '+fmt(aset)+' dari '+fmt(nsel)+' kejadian':'Belum tercatat (data mulai 2023)'}</div></div>
    <div class="kpi"><div class="kl">Jumlah korban</div><div class="kv">${fmt(kor)}</div><div class="ks">orang</div></div>`;
   drawMonthly(cur);drawDonut(sel(y,o,-1,c));drawLists();drawList();
 }
