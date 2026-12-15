@@ -8,12 +8,12 @@ window.PANTAU_ENTRIES = (function () {
   function numOr(v, d) { return (v === '' || v == null || isNaN(+v)) ? d : +v; }
 
   // Ubah satu payload menjadi baris dashboard; `get(kamus, nilai)` mengembalikan indeks (menambah nilai baru bila perlu).
-  function toRow(key, p, get) {
+  function toRow(key, p, get, d) {
     var t = ymdOf(p.tanggal), y = Math.floor(t / 10000);
     if (key === 'pemadaman')
       return [y, t, get('kec', p.kec), get('desa', p.desa), get('obj', p.obj), get('peny', p.peny), get('giat', p.giat),
               numOr(p.kerugian, 0), numOr(p.korban, 0), p.rt === 'ya' ? 1 : p.rt === 'tidak' ? 2 : 0,
-              numOr(p.selamat, 0)];
+              numOr(p.selamat, 0), (d.pos || []).indexOf(p.pos)];
     if (key === 'penyelamatan')
       return [t, get('kats', p.kat), get('kecs', p.kec), get('desas', p.desa), get('names', p.nama)];
     if (key === 'inspeksi')
@@ -39,7 +39,7 @@ window.PANTAU_ENTRIES = (function () {
       if (!m.has(v)) { m.set(v, d[dk].length); d[dk].push(v); }
       return m.get(v);
     }
-    mine.forEach(function (e) { var r = toRow(key, e.payload || {}, get); if (r) d.rows.push(r); });
+    mine.forEach(function (e) { var r = toRow(key, e.payload || {}, get, d); if (r) d.rows.push(r); });
     if (key === 'penyelamatan') d.rows.sort(function (a, b) { return a[0] - b[0]; });
     return d;
   }

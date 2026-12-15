@@ -25,6 +25,27 @@ P_PENYELAMATAN = r"E:\python project\sumber data inti\Penyelamatan_2019-2026_v2.
 SHEET_PENYELAMATAN = "Kejadian"
 F_INSPEKSI = r"E:\python project\sumber data inti\Inspeksi_2019-2026_v4.xlsx"
 F_PEMBERDAYAAN = r"E:\python project\sumber data inti\Pemberdayaan_2022-2026_v2.xlsx"
+# ODOD: ekspor SADAM (satu-satunya sumber), satu sheet per tahun. Kolom Petugas/Deskripsi/Lokasi/Gambar TIDAK dibaca.
+F_ODOD = r"E:\python project\sumber data inti\ODOD_SADAM_2023-2026.xlsx"
+F_HYDRANT = r"E:\python project\sumber data inti\Hydrant_2021-2026.xlsx"
+F_POS = r"E:\python project\sumber data inti\Pos_Damkar_koordinat.csv"
+# Nama pos baku (urutan tetap). Isian kolom "Pos" di Excel kebakaran dicocokkan ke sini.
+POS = ["Kota", "Baureno", "Padangan", "Kedungadem", "Sekar", "Ngambon", "Temayang", "Ngraho", "Ngasem", "Sumberrejo"]
+POS_KEC = {"Kota": "Bojonegoro"}
+
+
+def pos_idx(v):
+    t = re.sub(r"[^a-z ]", " ", clean(v).lower())
+    t = re.sub(r"\b(pos|bantu|mako|damkar)\b", " ", t).split()
+    if not t:
+        return -1
+    w = t[0]
+    if w in ("kota", "bojonegoro"):
+        return 0
+    for i, p in enumerate(POS):
+        if w == p.lower() or (w == "sumberejo" and p == "Sumberrejo"):
+            return i
+    return -1
 
 # Penyelamatan: jenis kegiatan di Excel -> kategori di dashboard
 PENYELAMATAN_KAT = {
@@ -131,7 +152,7 @@ def build_pemadaman(seed):
         th=col(df, "Tahun"), tgl=col(df, "Tanggal"), kec=col(df, "Kecamatan"), desa=col(df, "Desa_Kelurahan"),
         obj=col(df, "kategori"), peny=col(df, "penyebab kebakaran"), giat=col(df, "Giat Kejadian"),
         rugi=col(df, "Jumlah Kerugian"), korban=col(df, "Jumlah Korban"), rt=col(df, "respontime (ya"),
-        sel=col(df, "Nilai Aset yang Terselamatkan"),
+        sel=col(df, "Nilai Aset yang Terselamatkan"), pos=col(df, "Pos"),
     )
     rows = []
     for _, r in df.iterrows():
@@ -143,9 +164,9 @@ def build_pemadaman(seed):
             kec.get(clean(r[c["kec"]]).upper()), desa.get(clean(r[c["desa"]])),
             obj.get(clean(r[c["obj"]])), peny.get(clean(r[c["peny"]])), giat.get(clean(r[c["giat"]])),
             num(r[c["rugi"]]), num(r[c["korban"]]), 1 if rt == "ya" else 2 if rt == "tidak" else 0,
-            round(num(r[c["sel"]])),
+            round(num(r[c["sel"]])), pos_idx(r[c["pos"]]),
         ])
-    return dict(kec=kec.items, desa=desa.items, obj=obj.items, peny=peny.items, giat=giat.items, rows=rows)
+    return dict(kec=kec.items, desa=desa.items, obj=obj.items, peny=peny.items, giat=giat.items, pos=POS, rows=rows)
 
 
 def build_penyelamatan(seed):
@@ -204,13 +225,65 @@ def build_pemberdayaan(seed):
     return dict(jenis=jenis.items, kel=kel.items, kec=kec.items, rows=rows)
 
 
+def build_odod(seed):
+    kec, desa = Dict(seed.get("kec", [])), Dict(seed.get("desa", []))
+    x = pd.ExcelFile(F_ODOD)
+    rows = []
+    for sh in x.sheet_names:
+        if not re.fullmatch(r"\d{4}", sh.strip()):
+            continue
+        df = x.parse(sh)
+        c = dict(tgl=col(df, "Tanggal"), kec=col(df, "Kecamatan"), desa=col(df, "Desa"))
+        for _, r in df.iterrows():
+            t = pd.to_datetime(r[c["tgl"]], dayfirst=True, errors="coerce")
+            if pd.isna(t) or blank(r[c["kec"]]):
+                continue
+            rows.append([t.year, t.year * 10000 + t.month * 100 + t.day,
+                         kec.get(clean(r[c["kec"]]).title()), desa.get(clean(r[c["desa"]]).title())])
+    rows.sort(key=lambda r: r[1])
+    return dict(kec=kec.items, desa=desa.items, rows=rows)
+
+
+def build_sarana(seed):
+    p = pd.read_csv(F_POS)
+    pos = []
+    for n in POS:
+        m = p[p["pos"].str.strip().str.lower() == n.lower()]
+        r = m.iloc[0] if len(m) else None
+        pos.append([n, POS_KEC.get(n, n), None if r is None else round(float(r["lat"]), 6),
+                    None if r is None else round(float(r["long"]), 6), None if r is None else int(r["aktif_sejak"])])
+    h = pd.read_excel(F_HYDRANT)
+    norm = lambda s: re.sub(r"\b(hidran|hydrant|depan|jl|raya)\b|[^a-z ]", " ", str(s).lower()).split()
+    known = []
+    for _, r in h.iterrows():
+        if not blank(r["latitude"]):
+            known.append((clean(r["kecamatan"]), set(norm(r["lokasi"])), float(r["latitude"]), float(r["longitude"])))
+    rows = []
+    for _, r in h.iterrows():
+        lat, lon = (None, None) if blank(r["latitude"]) else (float(r["latitude"]), float(r["longitude"]))
+        if lat is None:  # koordinat tahun ini kosong: ambil dari lokasi sama di tahun lain
+            w = set(norm(r["lokasi"])); best = (0, None)
+            for k, kw, la, lo in known:
+                sc = len(w & kw) / max(1, len(w | kw))
+                if k == clean(r["kecamatan"]) and sc > best[0]:
+                    best = (sc, (la, lo))
+            if best[0] >= 0.5:
+                lat, lon = best[1]
+        ket = clean(r["keterangan"]).lower()
+        rows.append([int(r["tahun"]), clean(r["kecamatan"]), clean(r["lokasi"]),
+                     None if lat is None else round(lat, 6), None if lon is None else round(lon, 6),
+                     2 if ket == "rusak" else 1 if ket == "tidak rusak" else 0, int(num(r["jumlah"], 1))])
+    return dict(pos=pos, rows=rows)
+
+
 BUILDERS = dict(pemadaman=build_pemadaman, penyelamatan=build_penyelamatan,
-                inspeksi=build_inspeksi, pemberdayaan=build_pemberdayaan)
+                inspeksi=build_inspeksi, pemberdayaan=build_pemberdayaan,
+                odod=build_odod, sarana=build_sarana)
 
 
 def build_all():
     seed = json.load(open(os.path.join(BASE, "tools", "seed.json"), encoding="utf-8"))
-    return {k: fn(seed[k]) for k, fn in BUILDERS.items()}
+    return {k: fn(seed.get(k, {})) for k, fn in BUILDERS.items()}
 
 
 def main():

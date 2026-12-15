@@ -11,6 +11,8 @@
 <script src="entries.js"></script>
 <script src="kecmap_geo.js"></script>
 <script src="kecmap.js"></script>
+<script src="desa_geo.js"></script>
+<script src="wilayah.js"></script>
 <script src="icons.js"></script>
 <style>
 :root{
@@ -313,6 +315,158 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-inspeksi .dc span{font-size:11px;color:var(--mute)}
 #mod.m-inspeksi .note{font-size:12px;color:var(--faint)}
 #mod.m-inspeksi footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
+/* odod */
+#mod.m-odod .wrap{max-width:1280px;margin:0 auto}
+#mod.m-odod .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+#mod.m-odod .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+#mod.m-odod .fg{display:flex;align-items:center;gap:8px;min-width:0}
+#mod.m-odod .fl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+#mod.m-odod select{font:600 12px Figtree,sans-serif;padding:6px 28px 6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%;
+  appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238794A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#mod.m-odod button:focus-visible,#mod.m-odod select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#mod.m-odod .clear{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
+#mod.m-odod .clear[hidden]{display:none}
+#mod.m-odod .yn{display:flex;align-items:center;gap:6px}
+#mod.m-odod .nb{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+#mod.m-odod .nb:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+#mod.m-odod .nb:disabled{opacity:.35;cursor:default}
+#mod.m-odod .yl{font:600 14px 'IBM Plex Mono',monospace;min-width:56px;text-align:center}
+#mod.m-odod .all{font:600 12px Figtree,sans-serif;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-odod .all[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#mod.m-odod .main{padding:16px 0 36px;display:flex;flex-direction:column;gap:14px}
+#mod.m-odod .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#mod.m-odod .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+#mod.m-odod .kpi.hero{background:var(--head);border-color:var(--head);color:#fff}
+#mod.m-odod .kl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+#mod.m-odod .hero .kl{color:#9DABB7}
+#mod.m-odod .kv{font:500 32px/1.1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+#mod.m-odod .kv.t{font:800 22px/1.2 Figtree,sans-serif;margin:8px 0 4px;overflow-wrap:anywhere}
+#mod.m-odod .kv.good{color:var(--good)}
+#mod.m-odod .kv.bad{color:var(--bad)}
+#mod.m-odod .kv.na{color:var(--faint)}
+#mod.m-odod .ks{font-size:12px;color:var(--mute)}
+#mod.m-odod .hero .ks{color:#B6C2CC}
+#mod.m-odod .kd{font-size:11.5px;line-height:1.4;color:var(--faint);margin-top:8px;padding-top:8px;border-top:1px solid var(--line2)}
+#mod.m-odod .dl{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:6px}
+#mod.m-odod .dl.up{background:var(--good-bg);color:var(--good)}
+#mod.m-odod .dl.dn{background:var(--bad-bg);color:var(--bad)}
+#mod.m-odod .hero .dl.up{background:rgba(127,221,166,.18);color:#7FDDA6}
+#mod.m-odod .hero .dl.dn{background:rgba(255,168,155,.18);color:#FFA89B}
+#mod.m-odod .g{display:grid;gap:14px}
+#mod.m-odod .g21{grid-template-columns:2fr 1fr}
+#mod.m-odod .g11{grid-template-columns:1fr 1fr}
+@media(max-width:900px){#mod.m-odod .g21,#mod.m-odod .g11{grid-template-columns:1fr}}
+#mod.m-odod .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#mod.m-odod .pt{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+#mod.m-odod .pt h2{font-size:15px;font-weight:700}
+#mod.m-odod .pt span{font-size:12px;color:var(--mute)}
+#mod.m-odod .cw{position:relative;height:290px;width:100%;min-width:0}
+#mod.m-odod .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+#mod.m-odod .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#mod.m-odod .bl{display:flex;flex-direction:column;gap:3px}
+#mod.m-odod .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 6px;margin-inline:-6px;border-radius:6px;background:none;border:0;text-align:left;font:inherit;color:inherit;width:calc(100% + 12px)}
+#mod.m-odod button.br{cursor:pointer}
+#mod.m-odod button.br:hover{background:var(--soft)}
+#mod.m-odod .br.on{background:var(--brand-l)}
+#mod.m-odod .bn{font-size:13px;overflow-wrap:anywhere}
+#mod.m-odod .bv{font:500 12px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+#mod.m-odod .bv em{font-style:normal;color:var(--faint);margin-left:6px}
+#mod.m-odod .bt{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+#mod.m-odod .bf{height:100%;border-radius:3px;transition:width .3s}
+#mod.m-odod .scroll{max-height:430px;overflow-y:auto;padding-right:4px}
+#mod.m-odod .tw{overflow-x:auto}
+#mod.m-odod table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+#mod.m-odod th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:7px 8px;background:var(--soft);border-bottom:2px solid var(--line);white-space:nowrap}
+#mod.m-odod td{padding:7px 8px;text-align:left;font-size:12.5px;border-bottom:1px solid var(--line2);color:var(--ink)}
+#mod.m-odod td.d{font:500 12px 'IBM Plex Mono',monospace;white-space:nowrap;color:var(--mute)}
+#mod.m-odod td.nk{font-weight:500;min-width:220px}
+#mod.m-odod .chip{display:inline-block;font:600 11px Figtree,sans-serif;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+#mod.m-odod .chip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+#mod.m-odod .pg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+#mod.m-odod .pg .nb{width:auto;padding:0 12px;font-size:12px;font-weight:600}
+#mod.m-odod .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#mod.m-odod .dc b{font:500 26px 'IBM Plex Mono',monospace}
+#mod.m-odod .dc span{font-size:11px;color:var(--mute)}
+#mod.m-odod .note{font-size:12px;color:var(--faint)}
+#mod.m-odod footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
+/* sarana */
+#mod.m-sarana .wrap{max-width:1280px;margin:0 auto}
+#mod.m-sarana .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+#mod.m-sarana .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+#mod.m-sarana .fg{display:flex;align-items:center;gap:8px;min-width:0}
+#mod.m-sarana .fl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+#mod.m-sarana select{font:600 12px Figtree,sans-serif;padding:6px 28px 6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%;
+  appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238794A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#mod.m-sarana button:focus-visible,#mod.m-sarana select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#mod.m-sarana .clear{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
+#mod.m-sarana .clear[hidden]{display:none}
+#mod.m-sarana .yn{display:flex;align-items:center;gap:6px}
+#mod.m-sarana .nb{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+#mod.m-sarana .nb:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+#mod.m-sarana .nb:disabled{opacity:.35;cursor:default}
+#mod.m-sarana .yl{font:600 14px 'IBM Plex Mono',monospace;min-width:56px;text-align:center}
+#mod.m-sarana .all{font:600 12px Figtree,sans-serif;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer}
+#mod.m-sarana .all[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#mod.m-sarana .main{padding:16px 0 36px;display:flex;flex-direction:column;gap:14px}
+#mod.m-sarana .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#mod.m-sarana .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+#mod.m-sarana .kpi.hero{background:var(--head);border-color:var(--head);color:#fff}
+#mod.m-sarana .kl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+#mod.m-sarana .hero .kl{color:#9DABB7}
+#mod.m-sarana .kv{font:500 32px/1.1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+#mod.m-sarana .kv.t{font:800 22px/1.2 Figtree,sans-serif;margin:8px 0 4px;overflow-wrap:anywhere}
+#mod.m-sarana .kv.good{color:var(--good)}
+#mod.m-sarana .kv.bad{color:var(--bad)}
+#mod.m-sarana .kv.na{color:var(--faint)}
+#mod.m-sarana .ks{font-size:12px;color:var(--mute)}
+#mod.m-sarana .hero .ks{color:#B6C2CC}
+#mod.m-sarana .kd{font-size:11.5px;line-height:1.4;color:var(--faint);margin-top:8px;padding-top:8px;border-top:1px solid var(--line2)}
+#mod.m-sarana .dl{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:6px}
+#mod.m-sarana .dl.up{background:var(--good-bg);color:var(--good)}
+#mod.m-sarana .dl.dn{background:var(--bad-bg);color:var(--bad)}
+#mod.m-sarana .hero .dl.up{background:rgba(127,221,166,.18);color:#7FDDA6}
+#mod.m-sarana .hero .dl.dn{background:rgba(255,168,155,.18);color:#FFA89B}
+#mod.m-sarana .g{display:grid;gap:14px}
+#mod.m-sarana .g21{grid-template-columns:2fr 1fr}
+#mod.m-sarana .g11{grid-template-columns:1fr 1fr}
+@media(max-width:900px){#mod.m-sarana .g21,#mod.m-sarana .g11{grid-template-columns:1fr}}
+#mod.m-sarana .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#mod.m-sarana .pt{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+#mod.m-sarana .pt h2{font-size:15px;font-weight:700}
+#mod.m-sarana .pt span{font-size:12px;color:var(--mute)}
+#mod.m-sarana .cw{position:relative;height:290px;width:100%;min-width:0}
+#mod.m-sarana .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+#mod.m-sarana .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#mod.m-sarana .bl{display:flex;flex-direction:column;gap:3px}
+#mod.m-sarana .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:5px 6px;margin-inline:-6px;border-radius:6px;background:none;border:0;text-align:left;font:inherit;color:inherit;width:calc(100% + 12px)}
+#mod.m-sarana button.br{cursor:pointer}
+#mod.m-sarana button.br:hover{background:var(--soft)}
+#mod.m-sarana .br.on{background:var(--brand-l)}
+#mod.m-sarana .bn{font-size:13px;overflow-wrap:anywhere}
+#mod.m-sarana .bv{font:500 12px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+#mod.m-sarana .bv em{font-style:normal;color:var(--faint);margin-left:6px}
+#mod.m-sarana .bt{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+#mod.m-sarana .bf{height:100%;border-radius:3px;transition:width .3s}
+#mod.m-sarana .scroll{max-height:430px;overflow-y:auto;padding-right:4px}
+#mod.m-sarana .tw{overflow-x:auto}
+#mod.m-sarana table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+#mod.m-sarana th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:7px 8px;background:var(--soft);border-bottom:2px solid var(--line);white-space:nowrap}
+#mod.m-sarana td{padding:7px 8px;text-align:left;font-size:12.5px;border-bottom:1px solid var(--line2);color:var(--ink)}
+#mod.m-sarana td.d{font:500 12px 'IBM Plex Mono',monospace;white-space:nowrap;color:var(--mute)}
+#mod.m-sarana td.nk{font-weight:500;min-width:220px}
+#mod.m-sarana .chip{display:inline-block;font:600 11px Figtree,sans-serif;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+#mod.m-sarana .chip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+#mod.m-sarana .pg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+#mod.m-sarana .pg .nb{width:auto;padding:0 12px;font-size:12px;font-weight:600}
+#mod.m-sarana .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#mod.m-sarana .dc b{font:500 26px 'IBM Plex Mono',monospace}
+#mod.m-sarana .dc span{font-size:11px;color:var(--mute)}
+#mod.m-sarana .note{font-size:12px;color:var(--faint)}
+#mod.m-sarana footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
+#mod .cov{display:flex;flex-direction:column;gap:6px}#mod .note{font-size:12px;color:var(--mute);line-height:1.55}
+#mod .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#mod .chips span{font:500 11.5px Figtree,sans-serif;background:var(--soft);border-radius:99px;padding:3px 9px;color:var(--ink)}
 /* pemberdayaan */
 #mod.m-pemberdayaan .wrap{max-width:1280px;margin:0 auto}
 #mod.m-pemberdayaan .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
@@ -416,6 +570,8 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 :root[data-mod="inspeksi"]{--brand:#1F64B0;--brand-d:#164C87;--brand-l:#E1ECF8;--h1:#CFE0F3;--h2:#94BCE6;--h3:#4C8BD0;--h4:#1F64B0}
 :root[data-theme="dark"][data-mod="inspeksi"]{--brand:#6BA6EA;--brand-d:#94C0F2;--brand-l:#14263A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-mod="inspeksi"]{--brand:#6BA6EA;--brand-d:#94C0F2;--brand-l:#14263A}}
+:root[data-mod="odod"]{--brand:#C27803;--brand-d:#8F5902;--brand-l:#FDF0D5;--h1:#FBE3B0;--h2:#F5C66B;--h3:#E39E2A;--h4:#C27803}
+:root[data-mod="sarana"]{--brand:#0E7C86;--brand-d:#0A5C63;--brand-l:#DDF3F4;--h1:#C6EBED;--h2:#8DD3D8;--h3:#45AEB6;--h4:#0E7C86}
 :root[data-mod="pemberdayaan"]{--brand:#C7337A;--brand-d:#9C2560;--brand-l:#FBE4EF;--h1:#F5CDE0;--h2:#EA9BC1;--h3:#D9609A;--h4:#C7337A}
 :root[data-theme="dark"][data-mod="pemberdayaan"]{--brand:#EE7FB2;--brand-d:#F4A6CB;--brand-l:#3A1A2A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-mod="pemberdayaan"]{--brand:#EE7FB2;--brand-d:#F4A6CB;--brand-l:#3A1A2A}}
@@ -440,7 +596,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <div class="eyebrow">PANTAU DAMKAR &middot; Kabupaten Bojonegoro</div>
   <h1 id="h1"></h1>
   <p class="lead" id="lead"></p>
-  <nav class="tabs" role="tablist" aria-label="Pilih modul"><button class="tab" role="tab" id="tab-pemadaman" data-m="pemadaman" aria-selected="false"><b>Pemadaman</b><small>Kebakaran</small></button><button class="tab" role="tab" id="tab-penyelamatan" data-m="penyelamatan" aria-selected="false"><b>Penyelamatan</b><small>Non kebakaran</small></button><button class="tab" role="tab" id="tab-inspeksi" data-m="inspeksi" aria-selected="false"><b>Inspeksi</b><small>Proteksi bangunan</small></button><button class="tab" role="tab" id="tab-pemberdayaan" data-m="pemberdayaan" aria-selected="false"><b>Pemberdayaan</b><small>Edukasi dan sosialisasi</small></button></nav>
+  <nav class="tabs" role="tablist" aria-label="Pilih modul"><button class="tab" role="tab" id="tab-pemadaman" data-m="pemadaman" aria-selected="false"><b>Pemadaman</b><small>Kebakaran</small></button><button class="tab" role="tab" id="tab-penyelamatan" data-m="penyelamatan" aria-selected="false"><b>Penyelamatan</b><small>Non kebakaran</small></button><button class="tab" role="tab" id="tab-inspeksi" data-m="inspeksi" aria-selected="false"><b>Inspeksi</b><small>Proteksi bangunan</small></button><button class="tab" role="tab" id="tab-pemberdayaan" data-m="pemberdayaan" aria-selected="false"><b>Pemberdayaan</b><small>Edukasi dan sosialisasi</small></button><button class="tab" role="tab" id="tab-odod" data-m="odod" aria-selected="false"><b>ODOD</b><small>One Day One Desa</small></button><button class="tab" role="tab" id="tab-sarana" data-m="sarana" aria-selected="false"><b>Pos &amp; Hydrant</b><small>Sarana</small></button></nav>
 </div></header>
 
 <div id="mod" role="tabpanel"></div>
@@ -459,6 +615,8 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
       <li><a href="#penyelamatan" data-go="penyelamatan">Penyelamatan</a></li>
       <li><a href="#inspeksi" data-go="inspeksi">Inspeksi bangunan</a></li>
       <li><a href="#pemberdayaan" data-go="pemberdayaan">Pemberdayaan masyarakat</a></li>
+      <li><a href="#odod" data-go="odod">ODOD (One Day One Desa)</a></li>
+      <li><a href="#sarana" data-go="sarana">Pos &amp; hydrant</a></li>
     </ul></div>
     <div><h3>Tautan</h3><ul id="fLinks"></ul></div>
   </div>
@@ -490,6 +648,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <div class="fg"><label class="fl" for="obj">Objek</label><select id="obj"></select></div>
   <div class="fg"><label class="fl" for="peny">Penyebab</label><select id="peny"></select></div>
   <div class="fg"><label class="fl" for="kec">Kecamatan</label><select id="kec"></select></div>
+  <div class="fg"><label class="fl" for="pos">Pos</label><select id="pos"></select></div>
   <button class="clear" id="clr" hidden>Reset filter</button>
 </div></div>
 
@@ -511,16 +670,24 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 
   <div class="g g11">
     <section class="panel">
-      <div class="pt"><h2>Penyebab dan objek kebakaran</h2><span>Klik baris untuk memfilter</span></div>
-      <div class="sub2">Penyebab</div><div class="bl" id="penyList"></div>
-      <div class="sub2" style="margin-top:8px">Objek kebakaran</div><div class="bl" id="objList"></div>
+      <div class="pt"><h2>Pos yang menangani</h2><span id="subP"></span></div>
+      <div class="bl" id="posList"></div>
+      <div id="posWil"></div>
     </section>
     <section class="panel">
-      <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="pt"><h2 id="ttlK">Kecamatan</h2><span id="subK"></span></div>
       <div class="kmap" id="kecMap"></div>
       <div class="bl scroll" id="kecList"></div>
     </section>
   </div>
+
+  <section class="panel">
+    <div class="pt"><h2>Penyebab dan objek kebakaran</h2><span>Klik baris untuk memfilter</span></div>
+    <div class="g g11" style="margin:0">
+      <div><div class="sub2">Penyebab</div><div class="bl" id="penyList"></div></div>
+      <div><div class="sub2">Objek kebakaran</div><div class="bl" id="objList"></div></div>
+    </div>
+  </section>
 
   <section class="panel">
     <div class="pt"><h2>Daftar kejadian</h2><span id="subL"></span></div>
@@ -563,7 +730,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
       <div class="bl" id="katList"></div>
     </section>
     <section class="panel">
-      <div class="pt"><h2>Kecamatan</h2><span id="subK"></span></div>
+      <div class="pt"><h2 id="ttlK">Kecamatan</h2><span id="subK"></span></div>
       <div class="kmap" id="kecMap"></div>
       <div class="bl scroll" id="kecList"></div>
     </section>
@@ -676,14 +843,79 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 <footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Hanya kegiatan di dalam kabupaten. Data gender tercatat mulai 2025.</footer>
 </div>
 </template>
+<template id="t-odod">
+<div class="filters"><div class="in">
+  <div class="fg"><span class="fl">Tahun</span>
+    <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
+    <button class="all" id="all" aria-pressed="false">Semua</button></div>
+  <div class="fg"><label class="fl" for="kec">Kecamatan</label><select id="kec"></select></div>
+  <button class="clear" id="clr" hidden>Reset filter</button>
+</div></div>
+<div class="wrap"><main class="main">
+  <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+  <div class="g g21">
+    <section class="panel">
+      <div class="pt"><h2 id="ttlM">Kunjungan per bulan</h2><span id="subM"></span></div>
+      <div class="cw"><canvas id="cM" role="img" aria-label="Grafik batang kunjungan ODOD per periode"></canvas></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2 id="ttlC">Cakupan desa per kecamatan</h2><span id="subC"></span></div>
+      <div class="bl scroll" id="covList"></div>
+    </section>
+  </div>
+  <section class="panel">
+    <div class="pt"><h2 id="ttlK">Kecamatan</h2><span id="subK"></span></div>
+    <div class="g g21" style="margin:0"><div class="kmap" id="kecMap"></div><div class="bl scroll" id="kecList"></div></div>
+  </section>
+  <section class="panel">
+    <div class="pt"><h2>Daftar kunjungan</h2><span id="subL"></span></div>
+    <div class="tw"><table id="tbl"></table></div>
+    <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
+  </section>
+</main>
+<footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Sumber: SADAM. Nama petugas, isi laporan dan foto tidak ditampilkan.</footer>
+</div>
+</template>
+<template id="t-sarana">
+<div class="filters"><div class="in">
+  <div class="fg"><span class="fl">Tahun</span>
+    <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
+    <button class="all" id="all" aria-pressed="false">Semua</button></div>
+  <span class="note" id="fnote"></span>
+</div></div>
+<div class="wrap"><main class="main">
+  <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+  <div class="g g21">
+    <section class="panel">
+      <div class="pt"><h2>Peta pos dan hydrant</h2><span id="subMap"></span></div>
+      <div class="kmap" id="kecMap"></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Hydrant per kecamatan</h2><span id="subH"></span></div>
+      <div class="bl scroll" id="hydKec"></div>
+    </section>
+  </div>
+  <section class="panel">
+    <div class="pt"><h2>Pos damkar dan kejadian yang ditangani</h2><span id="subP"></span></div>
+    <div class="tw"><table id="tblP"></table></div>
+  </section>
+  <section class="panel">
+    <div class="pt"><h2>Daftar hydrant</h2><span id="subL"></span></div>
+    <div class="tw"><table id="tbl"></table></div>
+  </section>
+</main>
+<footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Data hydrant dari Satu Data; data pos penanganan dari Excel kebakaran.</footer>
+</div>
+</template>
 
 <script>
-const META={"pemadaman": {"h1": "Pemadaman Kebakaran", "label": "Pemadaman", "sub": "Kebakaran"}, "penyelamatan": {"h1": "Kejadian Non Kebakaran: Penyelamatan", "label": "Penyelamatan", "sub": "Non kebakaran"}, "inspeksi": {"h1": "Inspeksi Sistem Proteksi Kebakaran Bangunan", "label": "Inspeksi", "sub": "Proteksi bangunan"}, "pemberdayaan": {"h1": "Pemberdayaan Masyarakat: Edukasi dan Sosialisasi", "label": "Pemberdayaan", "sub": "Edukasi dan sosialisasi"}};
+const META={"pemadaman": {"h1": "Pemadaman Kebakaran", "label": "Pemadaman", "sub": "Kebakaran"}, "penyelamatan": {"h1": "Kejadian Non Kebakaran: Penyelamatan", "label": "Penyelamatan", "sub": "Non kebakaran"}, "inspeksi": {"h1": "Inspeksi Sistem Proteksi Kebakaran Bangunan", "label": "Inspeksi", "sub": "Proteksi bangunan"}, "pemberdayaan": {"h1": "Pemberdayaan Masyarakat: Edukasi dan Sosialisasi", "label": "Pemberdayaan", "sub": "Edukasi dan sosialisasi"}, "odod": {"h1": "ODOD: One Day One Desa", "label": "ODOD", "sub": "One Day One Desa"}, "sarana": {"h1": "Pos Damkar dan Hydrant", "label": "Pos & Hydrant", "sub": "Sarana"}};
 const MODS={
 pemadaman:function(){
 
 const D=(window.__LIVE&&window.__LIVE['pemadaman'])||window.__EMB['pemadaman'];
-const KEC=D.kec,DESA=D.desa,OBJ=D.obj,PENY=D.peny,GIAT=D.giat,R=D.rows; // r=[tahun,yyyymmdd(0=tidak tercatat),kec,desa,objek,penyebab,giat,kerugian,korban,respontime(0 kosong,1 Ya,2 Tidak)]
+const KEC=D.kec,DESA=D.desa,OBJ=D.obj,PENY=D.peny,GIAT=D.giat,POS=D.pos||[],R=D.rows; // r=[tahun,yyyymmdd(0=tidak tercatat),kec,desa,objek,penyebab,giat,kerugian,korban,respontime(0 kosong,1 Ya,2 Tidak),aset terselamatkan,pos(-1 tidak tercatat)]
+const KECN={};KEC.forEach(n=>{KECN[kecKey(n)]=KECN[kecKey(n)]||n});
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
 const MAXN=Math.max(...R.map(r=>r[1]));
@@ -691,7 +923,7 @@ const tally={};R.forEach(r=>tally[r[5]]=(tally[r[5]]||0)+1);
 const RANK={};Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).forEach((k,i)=>RANK[k]=i);
 const NCOL=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'];
 const catCol=k=>RANK[k]<8?NCOL[RANK[k]]:'--c9';
-const st={y:MAXY,o:-1,p:-1,c:-1,page:0};
+const st={y:MAXY,o:-1,p:-1,c:null,d:null,s:-1,page:0};
 const fmt=n=>n.toLocaleString('id-ID');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $=id=>document.getElementById(id);
@@ -701,7 +933,7 @@ const fmtD=n=>{const s=String(n);return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '
 const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
 const sum=(a,f)=>a.reduce((x,r)=>x+f(r),0);
 const rp=n=>n>=1e9?'Rp '+(n/1e9).toFixed(2).replace('.',',')+' miliar':n>=1e6?'Rp '+(n/1e6).toFixed(1).replace('.',',')+' juta':'Rp '+fmt(n);
-function sel(y,o,p,c){return R.filter(r=>(y===0||r[0]===y)&&(o<0||r[4]===o)&&(p<0||r[5]===p)&&(c<0||r[2]===c))}
+function sel(y,o,p,c,s){if(s===undefined)s=st.s;return R.filter(r=>(y===0||r[0]===y)&&(o<0||r[4]===o)&&(p<0||r[5]===p)&&(c===-1||inWil(KEC[r[2]],DESA[r[3]],st.c,st.d))&&(s<0||r[11]===s))}
 function delta(c,p){if(!p)return '';const v=(c-p)/p*100,up=v>=0;return `<span class="dl ${up?'dn':'up'}">${up?'+':'-'}${Math.abs(v).toFixed(1).replace('.',',')}%</span>`}
 let cM,cD;
 function setYear(y){st.y=y;st.page=0;render()}
@@ -709,14 +941,16 @@ function fillSel(id,items,all){$(id).innerHTML=`<option value="-1">${all}</optio
 function build(){
   fillSel('obj',OBJ.map((n,i)=>[n,i]).sort((a,b)=>a[0].localeCompare(b[0])),'Semua objek');
   fillSel('peny',Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).map(i=>[PENY[i],i]),'Semua penyebab');
-  fillSel('kec',KEC.map((n,i)=>[tc(n),i]).sort((a,b)=>a[0].localeCompare(b[0])),'Semua kecamatan');
+  $('kec').innerHTML='<option value="">Semua kecamatan</option>'+Object.keys(KECN).map(k=>[tc(KECN[k]),k]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,k])=>`<option value="${k}">${esc(n)}</option>`).join('');
+  fillSel('pos',POS.map((n,i)=>['Pos '+n,i]),'Semua pos');
+  $('pos').onchange=e=>{st.s=+e.target.value;st.page=0;render()};
   $('obj').onchange=e=>{st.o=+e.target.value;st.page=0;render()};
   $('peny').onchange=e=>{st.p=+e.target.value;st.page=0;render()};
-  $('kec').onchange=e=>{st.c=+e.target.value;st.page=0;render()};
+  $('kec').onchange=e=>{st.c=e.target.value||null;st.d=null;st.page=0;render()};
   $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
   $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
   let lastY=MAXY;$('all').onclick=()=>{if(st.y===0)setYear(lastY);else{lastY=st.y;setYear(0)}};
-  $('clr').onclick=()=>{st.y=MAXY;st.o=-1;st.p=-1;st.c=-1;st.page=0;render()};
+  $('clr').onclick=()=>{st.y=MAXY;st.o=-1;st.p=-1;st.c=null;st.d=null;st.s=-1;st.page=0;render()};
   $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
   $('pn').onclick=()=>{st.page++;drawList()};
 }
@@ -725,11 +959,11 @@ function render(){
   $('yl').textContent=y===0?'Semua':y;
   $('py').disabled=y!==0&&y<=MINY;$('ny').disabled=y!==0&&y>=MAXY;
   $('all').setAttribute('aria-pressed',String(y===0));
-  $('obj').value=o;$('peny').value=p;$('kec').value=c;
-  $('clr').hidden=(y===MAXY&&o<0&&p<0&&c<0);
+  $('obj').value=o;$('peny').value=p;$('kec').value=c||'';$('pos').value=st.s;
+  $('clr').hidden=(y===MAXY&&o<0&&p<0&&!c&&st.s<0);
   const cur=sel(y,o,p,c);
   const rng=y===0?`${MINY} sampai ${MAXY}`:(y===MAXY?`1 Jan ${y} sampai ${fmtD(MAXN)}`:`Tahun ${y}`);
-  $('lead').textContent=`${o<0?'Semua objek':OBJ[o]}${p>=0?', '+PENY[p]:''}${c>=0?', Kec. '+tc(KEC[c]):''}, ${rng}.`;
+  $('lead').textContent=`${o<0?'Semua objek':OBJ[o]}${p>=0?', '+PENY[p]:''}${c?', Kec. '+tc(KECN[c]||c):''}${st.d?', Desa '+tc(st.d.split('|')[1]):''}${st.s>=0?', Pos '+POS[st.s]:''}, ${rng}.`;
   const total=cur.length;
   let dl='Pada rentang terpilih';
   if(y!==0&&y>MINY){
@@ -784,10 +1018,18 @@ function drawLists(){
   bars($('penyList'),PENY.map((n,i)=>({n,i,v:cp[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),bp.length,it=>catCol(it.i),it=>{st.p=st.p===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.p);
   const bo=sel(y,-1,p,c),co=cnt(bo,4);
   bars($('objList'),OBJ.map((n,i)=>({n,i,v:co[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),bo.length,()=>'--c2',it=>{st.o=st.o===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.o);
-  const bc=sel(y,o,p,-1),cc=cnt(bc,2);
-  const items=KEC.map((n,i)=>({n:tc(n),i,v:cc[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
-  $('subK').textContent=items.length+' wilayah';
-  bars($('kecList'),items,bc.length,()=>'--c2',it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);window.kecMap&&kecMap($('kecMap'),items,it=>{st.c=st.c===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.c);
+  wilayahPanel({map:$('kecMap'),list:$('kecList'),sub:$('subK'),ttl:$('ttlK'),rows:sel(y,o,p,-1),kec:r=>KEC[r[2]],desa:r=>DESA[r[3]],c:st.c,d:st.d,bars,
+    set:(cc,dd)=>{st.c=cc;st.d=dd;st.page=0;render()},marks:posMarks()});
+  // Pos yang menangani: hanya kejadian yang kolom pos-nya terisi (mulai 2025)
+  const bs=sel(y,o,p,c,-1).filter(r=>r[11]>=0),cs=cnt(bs,11);
+  $('subP').textContent=bs.length?fmt(bs.length)+' kejadian tercatat pos-nya':'';
+  if(!bs.length){$('posList').innerHTML='<p class="note">Pos yang menangani tercatat mulai 2025. Pilih tahun 2025 atau 2026.</p>';$('posWil').innerHTML='';return}
+  bars($('posList'),POS.map((n,i)=>({n:'Pos '+n,i,v:cs[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),bs.length,()=>'--c1',it=>{st.s=st.s===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.s);
+  if(st.s>=0){
+    const ws=bs.filter(r=>r[11]===st.s),wk=cnt(ws,2);
+    $('posWil').innerHTML='<div class="sub2" style="margin-top:10px">Wilayah yang ditangani Pos '+esc(POS[st.s])+'</div><div class="bl" id="posKec"></div>';
+    bars($('posKec'),Object.keys(wk).map(i=>({n:tc(KEC[i]),i:+i,v:wk[i]})).sort((a,b)=>b.v-a.v),ws.length,()=>'--c3',()=>{},()=>false);
+  }else $('posWil').innerHTML='<p class="note">Klik sebuah pos untuk melihat kecamatan yang ditanganinya. Peta di samping ikut menyesuaikan.</p>';
 }
 function drawDonut(base){
   chartDefaults();const c=cnt(base,5);
@@ -806,8 +1048,8 @@ function drawList(){
   const pages=Math.max(1,Math.ceil(cur.length/PER));
   st.page=Math.min(st.page,pages-1);const sl=cur.slice(st.page*PER,st.page*PER+PER);
   $('subL').textContent=fmt(cur.length)+' kejadian, terbaru di atas';
-  $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Giat kejadian</th><th>Kecamatan</th><th>Desa / Kelurahan</th><th>Objek</th><th>Penyebab</th></tr></thead><tbody>'+
-   sl.map(r=>`<tr><td class="d">${r[1]?fmtD(r[1]):'Tahun '+r[0]}</td><td class="nk">${esc(GIAT[r[6]])}</td><td>${esc(tc(KEC[r[2]]))}</td><td>${esc(tc(DESA[r[3]]))}</td><td>${esc(OBJ[r[4]])}</td><td><span class="chip"><i style="background:${css(catCol(r[5]))}"></i>${esc(PENY[r[5]])}</span></td></tr>`).join('')+'</tbody>';
+  $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Giat kejadian</th><th>Kecamatan</th><th>Desa / Kelurahan</th><th>Pos</th><th>Objek</th><th>Penyebab</th></tr></thead><tbody>'+
+   sl.map(r=>`<tr><td class="d">${r[1]?fmtD(r[1]):'Tahun '+r[0]}</td><td class="nk">${esc(GIAT[r[6]])}</td><td>${esc(tc(KEC[r[2]]))}</td><td>${esc(tc(DESA[r[3]]))}</td><td>${r[11]>=0?esc(POS[r[11]]):'-'}</td><td>${esc(OBJ[r[4]])}</td><td><span class="chip"><i style="background:${css(catCol(r[5]))}"></i>${esc(PENY[r[5]])}</span></td></tr>`).join('')+'</tbody>';
   $('pgi').textContent=cur.length?`Halaman ${st.page+1} dari ${fmt(pages)}`:'Tidak ada data pada filter ini';
   $('pp').disabled=st.page===0;$('pn').disabled=st.page>=pages-1;
 }
@@ -829,7 +1071,7 @@ const catCol=i=>i<8?NCOL[i]:'--c9';
 const toN=s=>+s.replace(/-/g,''); const toS=n=>{const s=String(n);return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6)};
 const MINN=R[0][0],MAXN=R[R.length-1][0];
 const MINY=Math.floor(MINN/1e4),MAXY=Math.floor(MAXN/1e4);
-const st={from:20260101,to:MAXN,kat:-1,page:0};
+const st={from:20260101,to:MAXN,kat:-1,c:null,d:null,page:0};
 const fmt=n=>n.toLocaleString('id-ID');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $=id=>document.getElementById(id);
@@ -837,8 +1079,8 @@ const fmtD=n=>{const s=String(n);return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '
 const daysBetween=(a,b)=>Math.round((Date.UTC(b/1e4|0,(b/100%100|0)-1,b%100)-Date.UTC(a/1e4|0,(a/100%100|0)-1,a%100))/864e5)+1;
 function curYear(){ // tahun penuh yang sedang dipilih, atau null
   const y=st.from/1e4|0; if(st.from===y*1e4+101&&(st.to===y*1e4+1231||(y===MAXY&&st.to===MAXN)))return y; return null}
-function inRange(r,f,t,k){return r[0]>=f&&r[0]<=t&&(k<0||r[1]===k)}
-function sel(f,t,k){return R.filter(r=>inRange(r,f,t,k))}
+function inRange(r,f,t,k,w){return r[0]>=f&&r[0]<=t&&(k<0||r[1]===k)&&(w===false||inWil(r[2]>=0?KECS[r[2]]:'',r[3]>=0?DES[r[3]]:'',st.c,st.d))}
+function sel(f,t,k,w){return R.filter(r=>inRange(r,f,t,k,w))}
 const shiftY=n=>n-1e4;
 function setYear(y){st.from=y*1e4+101;st.to=Math.min(y*1e4+1231,MAXN);st.page=0;render()}
 function delta(c,p){if(!p)return '';const v=(c-p)/p*100,up=v>=0;return `<span class="dl ${up?'up':'dn'}">${up?'+':'-'}${Math.abs(v).toFixed(1).replace('.',',')}%</span>`}
@@ -852,7 +1094,7 @@ function build(){
   $('py').onclick=()=>{const y=curYear();setYear(y==null?(st.from/1e4|0):Math.max(MINY,y-1))};
   $('ny').onclick=()=>{const y=curYear();setYear(y==null?(st.to/1e4|0):Math.min(MAXY,y+1))};
   let lastR=null;$('all').onclick=()=>{if(st.from===MINN&&st.to===MAXN&&lastR){st.from=lastR[0];st.to=lastR[1]}else{lastR=[st.from,st.to];st.from=MINN;st.to=MAXN}st.page=0;render()};
-  $('clr').onclick=()=>{st.from=20260101;st.to=MAXN;st.kat=-1;st.page=0;render()};
+  $('clr').onclick=()=>{st.from=20260101;st.to=MAXN;st.kat=-1;st.c=null;st.d=null;st.page=0;render()};
   $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
   $('pn').onclick=()=>{st.page++;drawList()};
 }
@@ -863,8 +1105,9 @@ function render(){
   $('yl').textContent=y??(isAll?'Semua':'Kustom');
   $('py').disabled=y!=null&&y<=MINY;$('ny').disabled=y!=null&&y>=MAXY;
   $('all').setAttribute('aria-pressed',String(isAll));
-  $('clr').hidden=(from===20260101&&to===MAXN&&kat<0);
-  $('lead').textContent=`${kat<0?'Semua jenis':KATS[kat]}, ${fmtD(from)} sampai ${fmtD(to)}.`;
+  $('clr').hidden=(from===20260101&&to===MAXN&&kat<0&&!st.c);
+  const wl=st.c?', Kec. '+(KECS.find(n=>kecKey(n)===st.c)||st.c)+(st.d?', Desa '+st.d.split('|')[1]:''):'';
+  $('lead').textContent=`${kat<0?'Semua jenis':KATS[kat]}${wl}, ${fmtD(from)} sampai ${fmtD(to)}.`;
   const cur=sel(from,to,kat),total=cur.length;
   const days=daysBetween(from,to);
   const pf=shiftY(from),pt=shiftY(to);
@@ -918,10 +1161,9 @@ function drawKat(){
   const items=KATS.map((n,i)=>({n,i,v:c[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
   bars($('katList'),items,base.length,it=>catCol(it.i),it=>{st.kat=st.kat===it.i?-1:it.i;st.page=0;render()},it=>it.i===st.kat);
 }
-function drawKec(cur){
-  const c={};cur.forEach(r=>{const k=r[2]<0?'Tidak tercatat':KECS[r[2]];c[k]=(c[k]||0)+1});
-  const items=Object.entries(c).map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v);
-  $('subK').textContent=items.length+' wilayah';bars($('kecList'),items,cur.length,()=>'--c2',null,null);window.kecMap&&kecMap($('kecMap'),items,null,null);
+function drawKec(){
+  wilayahPanel({map:$('kecMap'),list:$('kecList'),sub:$('subK'),ttl:$('ttlK'),rows:sel(st.from,st.to,st.kat,false),kec:r=>r[2]>=0?KECS[r[2]]:'',desa:r=>r[3]>=0?DES[r[3]]:'',c:st.c,d:st.d,bars,
+    set:(cc,dd)=>{st.c=cc;st.d=dd;st.page=0;render()},marks:posMarks()});
 }
 const PER=20;
 function drawDonut(){
@@ -1232,6 +1474,161 @@ build();render();
 
 return{render:()=>render(),destroy:()=>{try{cM&&cM.destroy()}catch(e){}try{cD&&cD.destroy()}catch(e){}}};
 
+},odod:function(){
+
+const D=(window.__LIVE&&window.__LIVE['odod'])||window.__EMB['odod'];
+const KEC=D.kec,DESA=D.desa,R=D.rows; // r=[tahun,yyyymmdd,kec,desa]
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
+const MAXN=Math.max(...R.map(r=>r[1]));
+const KECN={};KEC.forEach(n=>{KECN[kecKey(n)]=n});
+const st={y:MAXY,c:null,d:null,page:0};
+const fmt=n=>n.toLocaleString('id-ID');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtD=n=>{const s=String(n);return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4)};
+const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
+const dk=r=>geoKey(KEC[r[2]],DESA[r[3]]);
+function sel(y,w){return R.filter(r=>(y===0||r[0]===y)&&(w===false||inWil(KEC[r[2]],DESA[r[3]],st.c,st.d)))}
+function delta(c,p){if(!p)return '';const v=(c-p)/p*100,up=v>=0;return `<span class="dl ${up?'up':'dn'}">${up?'+':'-'}${Math.abs(v).toFixed(1).replace('.',',')}%</span>`}
+function bars(el,items,total,colorFn,onClick,activeFn){
+  const max=Math.max(1,...items.map(i=>i.v));el.innerHTML='';
+  items.forEach(it=>{const b=document.createElement('button');b.className='br'+(activeFn(it)?' on':'');
+    b.innerHTML=`<span class="bn">${esc(it.n)}</span><span class="bv">${fmt(it.v)}<em>${pct(it.v,total)}</em></span><span class="bt"><span class="bf" style="display:block;width:${it.v/max*100}%;background:${css(colorFn(it))}"></span></span>`;
+    b.onclick=()=>onClick(it);el.appendChild(b)});
+}
+let cM;
+function setYear(y){st.y=y;st.page=0;render()}
+function build(){
+  $('kec').innerHTML='<option value="">Semua kecamatan</option>'+Object.keys(KECN).sort().map(k=>`<option value="${k}">${esc(KECN[k])}</option>`).join('');
+  $('kec').onchange=e=>{st.c=e.target.value||null;st.d=null;st.page=0;render()};
+  $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
+  $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
+  let lastY=MAXY;$('all').onclick=()=>{if(st.y===0)setYear(lastY);else{lastY=st.y;setYear(0)}};
+  $('clr').onclick=()=>{st.y=MAXY;st.c=null;st.d=null;st.page=0;render()};
+  $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
+  $('pn').onclick=()=>{st.page++;drawList()};
+}
+function render(){
+  const y=st.y;
+  $('yl').textContent=y===0?'Semua':y;
+  $('py').disabled=y!==0&&y<=MINY;$('ny').disabled=y!==0&&y>=MAXY;
+  $('all').setAttribute('aria-pressed',String(y===0));
+  $('kec').value=st.c||'';$('clr').hidden=(y===MAXY&&!st.c);
+  const rng=y===0?`${MINY} sampai ${fmtD(MAXN)}`:(y===MAXY?`1 Jan ${y} sampai ${fmtD(MAXN)} (data SADAM terakhir)`:`Tahun ${y}`);
+  $('lead').textContent=`${st.c?'Kec. '+KECN[st.c]+(st.d?', Desa '+st.d.split('|')[1]:''):'Semua kecamatan'}, ${rng}.`;
+  const cur=sel(y),all=desaAll(),nDesa=Object.keys(all).length;
+  let dl='Pada rentang terpilih';
+  if(y!==0&&y>MINY){const lim=y===MAXY?MAXN%10000:9999;const pv=sel(y-1).filter(r=>r[1]%10000<=lim).length;if(pv)dl=delta(cur.length,pv)+(y===MAXY?'dibanding periode sama tahun lalu':'dibanding tahun lalu')}
+  const vis=new Set(cur.map(dk).filter(k=>all[k]));
+  const base=st.c?Object.keys(all).filter(k=>k.split('|')[0]===st.c).length:nDesa;
+  const kecs=new Set(cur.map(r=>kecKey(KEC[r[2]])));
+  const months=y===0?Math.max(1,new Set(cur.map(r=>Math.floor(r[1]/100))).size):(y===MAXY?+String(MAXN).slice(4,6):12);
+  $('kpis').innerHTML=`
+   <div class="kpi hero"><div class="kl">Total kunjungan</div><div class="kv">${fmt(cur.length)}</div><div class="ks">${dl}</div></div>
+   <div class="kpi"><div class="kl">Desa dikunjungi</div><div class="kv good">${fmt(vis.size)}</div><div class="ks">${pct(vis.size,base)} dari ${fmt(base)} desa/kelurahan${st.c?' di kecamatan ini':''}</div></div>
+   <div class="kpi"><div class="kl">Desa belum dikunjungi</div><div class="kv ${base-vis.size?'bad':'good'}">${fmt(base-vis.size)}</div><div class="ks">pada rentang terpilih</div></div>
+   <div class="kpi"><div class="kl">Rata-rata per bulan</div><div class="kv">${fmt(Math.round(cur.length/months))}</div><div class="ks">kunjungan${st.c?'':', di '+kecs.size+' kecamatan'}</div></div>`;
+  drawMonthly(cur);drawCov();
+  wilayahPanel({map:$('kecMap'),list:$('kecList'),sub:$('subK'),ttl:$('ttlK'),rows:sel(y,false),kec:r=>KEC[r[2]],desa:r=>DESA[r[3]],c:st.c,d:st.d,bars,unit:'kunjungan',
+    set:(cc,dd)=>{st.c=cc;st.d=dd;st.page=0;render()},marks:posMarks()});
+  drawList();
+}
+function drawMonthly(cur){
+  Chart.defaults.font.family='Figtree,system-ui,sans-serif';Chart.defaults.font.size=11;Chart.defaults.color=css('--mute');
+  let labels,data;
+  if(st.y!==0){const last=st.y===MAXY?+String(MAXN).slice(4,6):12;labels=MON.slice(0,last);data=labels.map(()=>0);cur.forEach(r=>{const m=Math.floor(r[1]/100)%100-1;if(m<last)data[m]++})}
+  else{labels=YEARS.map(String);data=YEARS.map(y=>cur.filter(r=>r[0]===y).length)}
+  $('ttlM').textContent='Kunjungan per '+(st.y!==0?'bulan':'tahun');
+  const mx=data.indexOf(Math.max(...data));$('subM').textContent=data[mx]?`Puncak: ${labels[mx]} (${fmt(data[mx])})`:'';
+  if(cM)cM.destroy();
+  cM=new Chart($('cM'),{type:'bar',data:{labels,datasets:[{data,backgroundColor:css('--brand'),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},
+    plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{callback:v=>fmt(v)}}}}});
+}
+function covRow(n,a,b){const p=a/Math.max(1,b)*100;return `<div class="br"><span class="bn">${esc(n)}</span><span class="bv">${fmt(a)}/${fmt(b)}<em>${p.toFixed(0)}%</em></span><span class="bt"><span class="bf" style="display:block;width:${p}%;background:${css('--brand')}"></span></span></div>`}
+function drawCov(){
+  const all=desaAll(),vis=new Set(sel(st.y,false).map(dk));
+  if(!st.c){
+    const per={};Object.keys(all).forEach(k=>{const c=k.split('|')[0];per[c]=per[c]||[0,0];per[c][1]++;if(vis.has(k))per[c][0]++});
+    $('ttlC').textContent='Cakupan desa per kecamatan';$('subC').textContent='desa dikunjungi / jumlah desa';
+    $('covList').innerHTML=Object.keys(per).sort((a,b)=>per[b][0]/per[b][1]-per[a][0]/per[a][1]).map(c=>covRow(KECN[c]||c,per[c][0],per[c][1])).join('');
+  }else{
+    const ks=Object.keys(all).filter(k=>k.split('|')[0]===st.c),belum=ks.filter(k=>!vis.has(k)).map(k=>all[k].n).sort();
+    $('ttlC').textContent='Desa belum dikunjungi';$('subC').textContent='Kec. '+(KECN[st.c]||st.c)+' · '+belum.length+' dari '+ks.length+' desa';
+    $('covList').innerHTML=belum.length?'<div class="chips">'+belum.map(n=>`<span>${esc(n)}</span>`).join('')+'</div>':'<p class="note">Semua desa di kecamatan ini sudah dikunjungi pada rentang terpilih.</p>';
+  }
+}
+const PER=20;
+function drawList(){
+  const cur=sel(st.y).sort((a,b)=>b[1]-a[1]);
+  const pages=Math.max(1,Math.ceil(cur.length/PER));
+  st.page=Math.min(st.page,pages-1);const sl=cur.slice(st.page*PER,st.page*PER+PER);
+  $('subL').textContent=fmt(cur.length)+' kunjungan, terbaru di atas';
+  $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Kecamatan</th><th>Desa / Kelurahan</th></tr></thead><tbody>'+
+   sl.map(r=>`<tr><td class="d">${fmtD(r[1])}</td><td>${esc(KEC[r[2]])}</td><td>${esc(DESA[r[3]])}</td></tr>`).join('')+'</tbody>';
+  $('pgi').textContent=cur.length?`Halaman ${st.page+1} dari ${fmt(pages)}`:'Tidak ada data pada filter ini';
+  $('pp').disabled=st.page===0;$('pn').disabled=st.page>=pages-1;
+}
+build();render();
+return{render:()=>render(),destroy:()=>{try{cM&&cM.destroy()}catch(e){}}};
+
+},sarana:function(){
+
+const D=(window.__LIVE&&window.__LIVE['sarana'])||window.__EMB['sarana'];
+const POS=D.pos,H=D.rows; // pos=[nama,kecamatan,lat,lon,aktif sejak]; H=[tahun,kecamatan,lokasi,lat,lon,kondisi(0 -,1 baik,2 rusak),jumlah]
+const P=(window.__LIVE&&__LIVE.pemadaman)||(window.__EMB&&__EMB.pemadaman);
+const YEARS=[...new Set(H.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
+const st={y:MAXY};
+const fmt=n=>n.toLocaleString('id-ID');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
+const KOND=['-','Baik','Rusak'];
+function setYear(y){st.y=y;render()}
+function build(){
+  $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
+  $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
+  $('all').hidden=true;
+}
+function render(){
+  const y=st.y;$('yl').textContent=y;
+  $('py').disabled=y<=MINY;$('ny').disabled=y>=MAXY;
+  $('lead').textContent=`Sarana tahun ${y}: pos damkar, hydrant, dan kejadian kebakaran yang ditangani tiap pos.`;
+  const hy=H.filter(r=>r[0]===y),nh=hy.reduce((a,r)=>a+r[6],0),rus=hy.filter(r=>r[5]===2).reduce((a,r)=>a+r[6],0);
+  const pa=POS.filter(p=>!p[4]||p[4]<=y);
+  const pr=P?P.rows.filter(r=>r[0]===y&&r[11]>=0):[],pc={};pr.forEach(r=>pc[r[11]]=(pc[r[11]]||0)+1);
+  const topI=Object.keys(pc).sort((a,b)=>pc[b]-pc[a])[0];
+  $('kpis').innerHTML=`
+   <div class="kpi hero"><div class="kl">Pos damkar</div><div class="kv">${fmt(pa.length)}</div><div class="ks">pos aktif tahun ${y}</div></div>
+   <div class="kpi"><div class="kl">Hydrant tercatat</div><div class="kv">${fmt(nh)}</div><div class="ks">di ${new Set(hy.map(r=>r[1])).size} kecamatan</div></div>
+   <div class="kpi"><div class="kl">Hydrant rusak</div><div class="kv ${rus?'bad':'good'}">${fmt(rus)}</div><div class="ks">${hy.some(r=>r[5])?pct(rus,nh)+' dari hydrant tercatat':'Kondisi belum tercatat tahun ini'}</div></div>
+   <div class="kpi"><div class="kl">Pos tersibuk</div><div class="kv t">${topI!=null?'Pos '+esc(POS[topI][0]):'-'}</div><div class="ks">${topI!=null?fmt(pc[topI])+' kejadian, '+pct(pc[topI],pr.length)+' dari kejadian yang tercatat pos-nya':'Pos penanganan tercatat mulai 2025'}</div></div>`;
+  // peta
+  const marks=pa.filter(p=>p[2]!=null).map(p=>({lat:p[2],lon:p[3],cls:'pos',label:'Pos '+p[0]}))
+    .concat(hy.filter(r=>r[3]!=null).map(r=>({lat:r[3],lon:r[4],cls:r[5]===2?'hyd rusak':'hyd',label:'Hydrant: '+r[2]+(r[5]?' ('+KOND[r[5]]+')':'')})));
+  const hk={};hy.forEach(r=>hk[r[1]]=(hk[r[1]]||0)+r[6]);
+  const items=Object.keys(hk).map(n=>({n,v:hk[n]})).sort((a,b)=>b.v-a.v);
+  window.kecMap&&kecMap($('kecMap'),items,null,null);addMarks($('kecMap'),marks);
+  const tanpa=hy.filter(r=>r[3]==null).length;
+  $('subMap').textContent='Warna kecamatan = jumlah hydrant'+(tanpa?` · ${tanpa} hydrant belum ada koordinat`:'');
+  const mx=Math.max(1,...items.map(i=>i.v));
+  $('subH').textContent=items.length+' kecamatan';
+  $('hydKec').innerHTML=items.map(i=>`<div class="br"><span class="bn">${esc(i.n)}</span><span class="bv">${fmt(i.v)}<em>${pct(i.v,nh)}</em></span><span class="bt"><span class="bf" style="display:block;width:${i.v/mx*100}%;background:${css('--brand')}"></span></span></div>`).join('');
+  // pos x kejadian
+  $('subP').textContent=pr.length?fmt(pr.length)+' kejadian kebakaran tahun '+y+' tercatat pos-nya':'Pos penanganan tercatat mulai 2025';
+  $('tblP').innerHTML='<thead><tr><th>Pos</th><th>Kecamatan</th><th>Aktif sejak</th><th class="r">Kejadian ditangani</th><th class="r">Porsi</th><th>Wilayah terbanyak</th></tr></thead><tbody>'+
+    POS.map((p,i)=>{const rs=pr.filter(r=>r[11]===i),kc={};rs.forEach(r=>{const n=P.kec[r[2]];kc[n]=(kc[n]||0)+1});
+      const top=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]).slice(0,3).map(n=>n.charAt(0)+n.slice(1).toLowerCase()+' ('+kc[n]+')').join(', ');
+      return `<tr><td class="nk">Pos ${esc(p[0])}</td><td>${esc(p[1])}</td><td>${p[4]||'-'}</td><td class="r">${pr.length?fmt(rs.length):'-'}</td><td class="r">${pr.length?pct(rs.length,pr.length):'-'}</td><td>${esc(top||'-')}</td></tr>`}).join('')+'</tbody>';
+  $('subL').textContent=fmt(hy.length)+' titik hydrant tahun '+y;
+  $('tbl').innerHTML='<thead><tr><th>Lokasi</th><th>Kecamatan</th><th>Kondisi</th><th>Peta</th></tr></thead><tbody>'+
+    hy.slice().sort((a,b)=>a[1].localeCompare(b[1])||a[2].localeCompare(b[2])).map(r=>`<tr><td class="nk">${esc(r[2])}</td><td>${esc(r[1])}</td><td>${KOND[r[5]]}</td><td>${r[3]!=null?`<a href="https://www.google.com/maps?q=${r[3]},${r[4]}" target="_blank" rel="noopener">Buka</a>`:'-'}</td></tr>`).join('')+'</tbody>';
+}
+build();render();
+return{render:()=>render(),destroy:()=>{}};
+
 }
 };
 (function(){
@@ -1272,7 +1669,7 @@ return{render:()=>render(),destroy:()=>{try{cM&&cM.destroy()}catch(e){}try{cD&&c
     Promise.all([get('datasets?select=key,data'),get('entries?select=key,payload&status=eq.aktif')]).then(([ds,en])=>{
       if(!(ds&&ds.length)&&!(en&&en.length))return;
       const live={};(ds||[]).forEach(r=>{if(MODS[r.key])live[r.key]=r.data});
-      if(live.pemadaman&&live.pemadaman.rows.length&&live.pemadaman.rows[0].length<11)delete live.pemadaman;
+      if(live.pemadaman&&live.pemadaman.rows.length&&live.pemadaman.rows[0].length<12)delete live.pemadaman;
       const L={};
       Object.keys(MODS).forEach(k=>{
         const base=live[k]||(window.__EMB&&window.__EMB[k]);

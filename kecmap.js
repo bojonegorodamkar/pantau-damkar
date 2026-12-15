@@ -57,3 +57,95 @@
     });
   };
 })();
+
+// ---- Peta desa (zoom ke satu kecamatan) + titik pos/hydrant. Geometri dari desa_geo.js (window.DESA_GEO). ----
+(function () {
+  var KALIAS = { sumberrejo: 'sumberejo' };
+  var DALIAS = { cangaan: 'cangakan', dukohlor: 'dukuhlor', trumbrasanom: 'tumbrasanom', pumpungan: 'pungpungan', belimbinggede: 'blimbinggede', sumberjokidul: 'sumberjokidul' };
+  function nk(s) { var k = String(s || '').toLowerCase().replace(/^(kec|kecamatan)\.?\s+/, '').replace(/[^a-z]/g, ''); return KALIAS[k] || k; }
+  function nd(s) {
+    var k = String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+    var k2 = k.replace(/^(kelurahan|desa|kel|ds)/, ''); if (k2.length > 3) k = k2;
+    k = k.replace(/rejo/g, 'rjo').replace(/rr/g, 'r');
+    return DALIAS[k] || k;
+  }
+  window.geoKey = function (kec, desa) { return nk(kec) + '|' + nd(desa); };
+  window.kecKey = nk;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var idx = null;
+  function index() {
+    if (idx || !window.DESA_GEO) return idx;
+    idx = { byKec: {}, byKey: {} };
+    Object.keys(DESA_GEO.d).forEach(function (key) {
+      var p = key.split('|'), k = nk(p[0]), n = p[1], d = DESA_GEO.d[key];
+      var nums = d.match(/-?\d+(\.\d+)?/g).map(Number), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (var i = 0; i < nums.length; i += 2) { x0 = Math.min(x0, nums[i]); x1 = Math.max(x1, nums[i]); y0 = Math.min(y0, nums[i + 1]); y1 = Math.max(y1, nums[i + 1]); }
+      var o = { key: k + '|' + nd(n), n: n, d: d, lab: DESA_GEO.lab[key], bb: [x0, y0, x1, y1] };
+      (idx.byKec[k] = idx.byKec[k] || []).push(o); idx.byKey[o.key] = o;
+    });
+    return idx;
+  }
+  window.geoXY = function (lon, lat) { var p = window.DESA_GEO && DESA_GEO.proj; if (!p) return null; return [(lon - p[0]) * p[2] * p[3], (p[1] - lat) * p[3]]; };
+  window.desaCount = function (kec) { var I = index(); return I && I.byKec[nk(kec)] ? I.byKec[nk(kec)].length : 0; };
+  window.desaAll = function () { var I = index(); return I ? I.byKey : {}; };
+  var STEPS = [14, 32, 52, 74, 100];
+  function col(p) { return p === 0 ? 'var(--soft)' : 'color-mix(in srgb, var(--brand) ' + p + '%, var(--panel))'; }
+  function marksSvg(marks, r) {
+    return (marks || []).map(function (m) {
+      var xy = window.geoXY(m.lon, m.lat); if (!xy) return '';
+      return '<g class="mk ' + (m.cls || '') + '" data-t="' + esc(m.label || '') + '"><circle cx="' + xy[0].toFixed(2) + '" cy="' + xy[1].toFixed(2) + '" r="' + r + '"></circle></g>';
+    }).join('');
+  }
+  var CSS2 = '.kmap .mk circle{stroke:#fff;stroke-width:.35;cursor:default}.kmap .mk.pos circle{fill:#C2410C;stroke-width:.6}.kmap .mk.hyd circle{fill:#2563EB}.kmap .mk.hyd.rusak circle{fill:#9CA3AF}' +
+    '.kmap .back{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}' +
+    '.kmap .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}.kmap .hd{font:600 12px Figtree,sans-serif;color:var(--brand)}' +
+    '.kmap .mlg{display:flex;gap:12px;font:500 11px Figtree,sans-serif;color:var(--mute);margin-top:4px;flex-wrap:wrap}.kmap .mlg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}';
+  var inj = false;
+  function inject() { if (inj) return; var s = document.createElement('style'); s.textContent = CSS2; document.head.appendChild(s); inj = true; }
+  function tips(el, fmtItem) {
+    var tip = el.querySelector('.tip'), svg = el.querySelector('svg');
+    function show(e, html) { var r = el.getBoundingClientRect(); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.innerHTML = html; tip.style.display = 'block'; }
+    el.querySelectorAll('[data-tip]').forEach(function (p) { p.addEventListener('mousemove', function (e) { show(e, p.getAttribute('data-tip')); }); p.addEventListener('mouseleave', function () { tip.style.display = 'none'; }); });
+    el.querySelectorAll('.mk').forEach(function (p) { p.addEventListener('mousemove', function (e) { show(e, esc(p.getAttribute('data-t'))); }); p.addEventListener('mouseleave', function () { tip.style.display = 'none'; }); });
+  }
+  window.legendMarks = function (marks) {
+    var c = {}; (marks || []).forEach(function (m) { c[m.cls] = 1; });
+    var h = ''; if (c.pos) h += '<span><i style="background:#C2410C"></i>Pos damkar</span>';
+    if (c.hyd || c['hyd rusak']) h += '<span><i style="background:#2563EB"></i>Hydrant</span>';
+    if (c['hyd rusak']) h += '<span><i style="background:#9CA3AF"></i>Hydrant rusak</span>';
+    return h ? '<div class="mlg">' + h + '</div>' : '';
+  };
+  // Tambah titik ke peta kecamatan yang sudah digambar kecMap.
+  window.addMarks = function (el, marks) {
+    inject(); var svg = el && el.querySelector('svg'); if (!svg || !marks || !marks.length) return;
+    svg.insertAdjacentHTML('beforeend', marksSvg(marks, 3.4));
+    el.insertAdjacentHTML('beforeend', window.legendMarks(marks)); tips(el);
+  };
+  // items: [{n:'Nama desa', v:angka, i:indeks}], unit: 'kejadian'
+  window.desaMap = function (el, kec, items, onClick, activeFn, opt) {
+    var I = index(); opt = opt || {}; if (!el || !I) return;
+    inject(); if (!window.__kmcss && window.kecMap) { window.kecMap(document.createElement('div'), []); window.__kmcss = 1; }
+    var list = I.byKec[nk(kec)] || [];
+    var by = {}, max = 0, unit = opt.unit || 'kejadian';
+    (items || []).forEach(function (it) { var k = nk(kec) + '|' + nd(it.n); by[k] = it; if (it.v > max) max = it.v; });
+    function step(v) { if (!v || !max) return 0; return STEPS[Math.min(STEPS.length - 1, Math.floor((v / max) * STEPS.length - 1e-9))]; }
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    list.forEach(function (o) { x0 = Math.min(x0, o.bb[0]); y0 = Math.min(y0, o.bb[1]); x1 = Math.max(x1, o.bb[2]); y1 = Math.max(y1, o.bb[3]); });
+    var pad = Math.max(x1 - x0, y1 - y0) * 0.04, W = x1 - x0 + 2 * pad, H = y1 - y0 + 2 * pad, fs = Math.max(W, H) / 48, sw = Math.max(W, H) / 400;
+    var h = '<div class="bar"><button class="back" type="button">&larr; Semua kecamatan</button>' + (opt.hd ? '<a class="hd" href="' + opt.hd + '" target="_blank" rel="noopener">Peta resmi Kec. ' + esc(opt.title || kec) + ' (HD) &#8599;</a>' : '') + '</div>';
+    h += '<svg viewBox="' + (x0 - pad).toFixed(2) + ' ' + (y0 - pad).toFixed(2) + ' ' + W.toFixed(2) + ' ' + H.toFixed(2) + '" role="img" aria-label="Peta desa Kecamatan ' + esc(kec) + '">';
+    list.forEach(function (o) {
+      var it = by[o.key], v = it ? it.v : 0, c = col(step(v)), on = it && activeFn && activeFn(it);
+      h += '<path class="k' + (onClick && it ? ' cl' : '') + (on ? ' on' : '') + '" data-k="' + o.key + '" d="' + o.d + '" fill="' + c + '" stroke="var(--panel)" style="stroke-width:' + sw.toFixed(3) + '" data-tip="<b>' + esc(o.n) + '</b>: ' + (v ? v.toLocaleString('id-ID') : 0) + ' ' + unit + '"></path>';
+    });
+    list.forEach(function (o) { h += '<text class="lb" x="' + o.lab[0] + '" y="' + o.lab[1] + '" style="font-size:' + fs.toFixed(2) + 'px;stroke-width:' + (fs / 4).toFixed(2) + 'px">' + esc(o.n) + '</text>'; });
+    h += marksSvg(opt.marks, (fs / 2.2).toFixed(2)) + '</svg><div class="tip"></div>';
+    var lg = '<div class="lg"><span>Sedikit</span>'; STEPS.forEach(function (p) { lg += '<i style="background:' + col(p) + '"></i>'; });
+    lg += '<span>Banyak</span><span style="margin-left:auto">' + (onClick ? 'Klik desa untuk memfilter' : '') + '</span></div>';
+    el.innerHTML = h + lg + window.legendMarks(opt.marks);
+    var a = el.querySelector('.k.on'); if (a) a.parentNode.insertBefore(a, el.querySelector('.lb'));
+    el.querySelector('.back').onclick = function () { opt.onBack && opt.onBack(); };
+    el.querySelectorAll('.k').forEach(function (p) { var it = by[p.getAttribute('data-k')]; if (onClick && it) p.addEventListener('click', function () { el.querySelector('.tip').style.display = 'none'; onClick(it); }); });
+    tips(el);
+  };
+})();
