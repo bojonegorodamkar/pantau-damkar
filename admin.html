@@ -319,6 +319,7 @@ async function handleFile(key, file){
     const stats={nopol:0,nik:0,hp:0}, warn=[];
     const seed=await getSeed(key);
     const out=BUILDERS[key]({rows,headers,seed,stats,warn});
+    out.kosong=cekKosong(key,rows,headers);
     out.modeMsg='';
     const base=baseOf(key), fileRows=out.data.rows;
     if(base){
@@ -342,12 +343,27 @@ async function handleFile(key, file){
     const prev=base?base.rows.length:0;
     out.entryInfo=entryMatches(key,out.data,fileRows,d.year);
     if(prev && out.data.rows.length < prev*0.9) warn.push(`Jumlah baris turun dari ${fmt(prev)} menjadi ${fmt(out.data.rows.length)} (lebih dari 10%). Pastikan tidak ada baris yang terhapus tanpa sengaja.`);
-    pending[key]={data:out.data,file:file.name,blocked:leaks.length>0};
+    pending[key]={data:out.data,file:file.name,blocked:leaks.length>0||out.kosong.length>0};
     pending[key].soft=soft.length;
     renderResult(key,out,stats,warn,leaks,file.name,soft);
   }catch(e){
     res.innerHTML=`<div class="msg bad"><b>Gagal membaca file.</b> ${esc(e.message||e)}. Pastikan file yang dipilih adalah Excel yang benar (nama sheet dan kolom tidak diubah).</div>`;
   }
+}
+
+// Kolom wajib per modul (nama kolom di Excel). Data lama (sebelum WAJIB_DARI) tidak diblokir karena memang tidak lengkap sejak awal.
+const WAJIB_DARI=2025;
+const WAJIB={inspeksi:['Tanggal','Kategori Bangunan','Nama Gedung','Kecamatan','Keterangan'],
+  pemberdayaan:['Tanggal','Jenis Kegiatan','Klasifikasi Kelompok','Nama Lembaga','Kecamatan','Jumlah Peserta','Laki-laki','Perempuan']};
+function cekKosong(key,rows,headers){
+  const w=WAJIB[key]; if(!w) return [];
+  const C=colFinder(headers), th=C('Tahun'), cs=w.map(n=>[n,C(n)]), out=[];
+  rows.forEach((r,i)=>{
+    if(blank(r[th])||intYear(r[th])<WAJIB_DARI) return;
+    const miss=cs.filter(([n,c])=>c==null||blank(r[c])).map(([n])=>n);
+    if(miss.length) out.push(`Baris ${i+2}${r['No']!=null?' (No '+r['No']+')':''}: ${miss.join(', ')} kosong`);
+  });
+  return out;
 }
 
 function yearTable(key,newRows){
@@ -370,6 +386,7 @@ function renderResult(key,out,stats,warn,leaks,fname,soft=[]){
     (ei.match.length?`<br>${ei.match.length} di antaranya tampaknya sudah ada di file ini (tanggal &amp; kecamatan sama):<ul style="margin:6px 0 6px 18px;padding:0">${ei.match.slice(0,15).map(e=>`<li>${esc(entrySummary(e))}</li>`).join('')}</ul><button id="mark-${key}">Tandai ${ei.match.length} inputan itu “sudah masuk Excel”</button>`
       :'<br>Tidak ada yang cocok otomatis. Cek di tab Input satuan.')+`</div>`;
   if(stats.nopol||stats.nik||stats.hp) h+=`<div class="msg info">Penyamaran otomatis: ${fmt(stats.nopol)} plat nomor, ${fmt(stats.nik)} NIK, ${fmt(stats.hp)} nomor HP diganti penanda.</div>`;
+  if(out.kosong.length) h+=`<div class="msg bad"><b>Ada ${fmt(out.kosong.length)} baris (tahun ${WAJIB_DARI} ke atas) dengan kolom kosong, jadi belum boleh diterbitkan.</b> Semua kolom wajib diisi. Lengkapi di Excel lalu unggah ulang:<ul style="margin:6px 0 0 18px;padding:0">${out.kosong.slice(0,15).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${out.kosong.length>15?'…dan '+fmt(out.kosong.length-15)+' baris lain.':''}</div>`;
   if(leaks.length) h+=`<div class="msg bad"><b>Data pribadi masih terdeteksi (${leaks.length}) di hasil akhir, jadi tidak boleh diterbitkan.</b> Contoh: ${esc(leaks.slice(0,3).join(' | '))}. Bersihkan di Excel lalu unggah ulang.</div>`;
   warn.forEach(w=>h+=`<div class="msg warn">⚠ ${esc(w)}</div>`);
   if(soft.length) h+=`<div class="msg warn"><b>Ada teks yang mirip plat nomor.</b> Biasanya nama tempat atau kode, tapi periksa dulu:<ul style="margin:6px 0 6px 18px;padding:0">${soft.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
@@ -381,7 +398,7 @@ function renderResult(key,out,stats,warn,leaks,fname,soft=[]){
   }
   h+=`<details open><summary>Jumlah baris per tahun</summary>${yearTable(key,out.data.rows)}</details>`;
   h+=`<div class="row" style="margin-top:12px"><input type="text" id="note-${key}" placeholder="Catatan versi (mis. “Data Januari 2027”)" maxlength="120">
-      <button class="primary" id="pub-${key}" ${(leaks.length||soft.length)?'disabled':''}>Terbitkan ke dashboard</button></div><div id="pubmsg-${key}"></div>`;
+      <button class="primary" id="pub-${key}" ${(leaks.length||soft.length||out.kosong.length)?'disabled':''}>Terbitkan ke dashboard</button></div><div id="pubmsg-${key}"></div>`;
   $('res-'+key).innerHTML=h;
   $('pub-'+key).addEventListener('click',()=>publish(key));
   if(ei&&ei.match.length) $('mark-'+key).addEventListener('click',async ev=>{
@@ -390,7 +407,7 @@ function renderResult(key,out,stats,warn,leaks,fname,soft=[]){
     if(error){ b.disabled=false; b.insertAdjacentHTML('afterend',` <span class="down">Gagal: ${esc(friendly(error))}</span>`); return; }
     await loadEntries(); b.outerHTML='<b>✓ Ditandai sudah masuk Excel.</b>';
   });
-  if(soft.length&&!leaks.length){ const c=$('chk-'+key); c.addEventListener('change',()=>{ $('pub-'+key).disabled=!c.checked; }); }
+  if(soft.length&&!leaks.length&&!out.kosong.length){ const c=$('chk-'+key); c.addEventListener('change',()=>{ $('pub-'+key).disabled=!c.checked; }); }
 }
 
 async function publish(key){
@@ -484,7 +501,7 @@ const FIELDS={
     {id:'kec',label:'Kecamatan',type:'select',opts:()=>kecOptions('inspeksi'),req:1},
     {id:'ket',label:'Hasil',type:'radio',opts:['sesuai','tidak sesuai','belum'],show:{'sesuai':'Sesuai','tidak sesuai':'Tidak sesuai','belum':'Belum dinilai'},req:1},
     {sect:'Hanya untuk Excel — tidak tampil di dashboard'},
-    {id:'nama_gedung',label:'Nama gedung',type:'text',x:1,wide:1}],
+    {id:'nama_gedung',label:'Nama gedung',type:'text',x:1,wide:1,req:1}],
   pemberdayaan:[
     {id:'tanggal',label:'Tanggal kegiatan',type:'date',req:1},
     {id:'jenis',label:'Jenis kegiatan',type:'select',opts:()=>dictOpts('pemberdayaan','jenis'),req:1},
@@ -492,8 +509,8 @@ const FIELDS={
     {id:'nama',label:'Nama lembaga',type:'text',req:1,wide:1,ph:'mis. SDN 1 Kapas',hint:'Tampil di dashboard.'},
     {id:'kec',label:'Kecamatan',type:'select',opts:()=>kecOptions('pemberdayaan'),req:1},
     {id:'peserta',label:'Jumlah peserta',type:'number',min:0,req:1},
-    {id:'laki',label:'Laki-laki',type:'number',min:0},
-    {id:'perempuan',label:'Perempuan',type:'number',min:0}]
+    {id:'laki',label:'Laki-laki',type:'number',min:0,req:1},
+    {id:'perempuan',label:'Perempuan',type:'number',min:0,req:1}]
 };
 
 function renderInKeys(){
