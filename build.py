@@ -303,6 +303,10 @@ def main():
     chart = '<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>'
     assert chart in html, "tag Chart.js tidak ditemukan di template"
     html = html.replace(chart, chart + '\n<link rel="stylesheet" href="soft.css">\n<script src="soft.js"></script>', 1)
+    # Penanda versi supaya browser tidak memakai JS/CSS lama dari cache setelah terbit.
+    ver = datetime.now().strftime("%Y%m%d%H%M")
+    for fn in ("config.js", "embedded.js", "entries.js", "kecmap_geo.js", "kecmap.js", "desa_geo.js", "wilayah.js", "icons.js", "soft.css", "soft.js"):
+        html = html.replace('"%s"' % fn, '"%s?v=%s"' % (fn, ver))
     with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     print("Selesai -> index.html + embedded.js")

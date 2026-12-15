@@ -103,7 +103,6 @@ html.soft .tab b{font-size:15px}
 html.soft .tab small{font-size:12px;opacity:.9}
 html.soft .kmap .lb{font-size:9.5px;font-weight:700}
 html.soft .kmap .lg,html.soft .kmap .mlg{font-size:12.5px;color:var(--mute)}
-html.soft .kmap .k{stroke:#fff}
 html.soft .kmap .tip{font-size:13.5px;padding:7px 11px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
 /* judul bagian (halaman Pos & Hydrant) */
 html.soft #mod .sect{display:flex;align-items:center;gap:10px;font:800 20px Figtree,sans-serif;color:var(--ink);margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
