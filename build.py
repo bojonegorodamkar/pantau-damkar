@@ -23,7 +23,7 @@ F_KEBAKARAN = r"E:\python project\sumber data inti\DATA-KEBAKARAN_FINAL_2018-202
 # Kalau namanya berganti (mis. v3), ubah dua baris ini.
 P_PENYELAMATAN = r"E:\python project\sumber data inti\Penyelamatan_2019-2026_v2.xlsx"
 SHEET_PENYELAMATAN = "Kejadian"
-F_INSPEKSI = "data-Inspeksi_Lengkap_2019-2026_v3.xlsx"
+F_INSPEKSI = r"E:\python project\sumber data inti\Inspeksi_2019-2026_v4.xlsx"
 F_PEMBERDAYAAN = "data-Pemberdayaan_Lengkap_2022-2026-b.xlsx"
 
 # Penyelamatan: jenis kegiatan di Excel -> kategori di dashboard
