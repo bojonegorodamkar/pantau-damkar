@@ -8,6 +8,7 @@
     activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
     timer: '<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
     timerOff: '<path d="M10 2h4"/><circle cx="12" cy="14" r="8"/><path d="m9 11 6 6M15 11l-6 6"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
     wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
     heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
     pin: '<path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
@@ -51,7 +52,7 @@
   window.PANTAU_ICON = ic;
   // urutan penting: aturan yang lebih khusus di atas
   var RULES = [
-    [/respontime:\s*tidak/i, 'timerOff'], [/respontime/i, 'timer'], [/kerugian/i, 'wallet'], [/korban/i, 'heart'],
+    [/respontime:\s*tidak/i, 'timerOff'], [/respontime/i, 'timer'], [/kerugian/i, 'wallet'], [/terselamatkan/i, 'shield'], [/korban/i, 'heart'],
     [/kecamatan terbanyak/i, 'pin'], [/^kecamatan/i, 'map'], [/rata-rata per hari/i, 'calendar'], [/per bulan/i, 'chart'],
     [/sebaran/i, 'pie'], [/^daftar/i, 'list'], [/tidak sesuai/i, 'x'], [/^sesuai/i, 'check'], [/laki/i, 'male'], [/perempuan/i, 'female'],
     [/peserta|kelompok/i, 'users'], [/penyebab|objek|jenis|giat/i, 'tag'], [/inspeksi|bangunan/i, 'building'], [/total/i, 'activity']

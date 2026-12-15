@@ -131,6 +131,7 @@ def build_pemadaman(seed):
         th=col(df, "Tahun"), tgl=col(df, "Tanggal"), kec=col(df, "Kecamatan"), desa=col(df, "Desa_Kelurahan"),
         obj=col(df, "kategori"), peny=col(df, "penyebab kebakaran"), giat=col(df, "Giat Kejadian"),
         rugi=col(df, "Jumlah Kerugian"), korban=col(df, "Jumlah Korban"), rt=col(df, "respontime (ya"),
+        sel=col(df, "Nilai Aset yang Terselamatkan"),
     )
     rows = []
     for _, r in df.iterrows():
@@ -142,6 +143,7 @@ def build_pemadaman(seed):
             kec.get(clean(r[c["kec"]]).upper()), desa.get(clean(r[c["desa"]])),
             obj.get(clean(r[c["obj"]])), peny.get(clean(r[c["peny"]])), giat.get(clean(r[c["giat"]])),
             num(r[c["rugi"]]), num(r[c["korban"]]), 1 if rt == "ya" else 2 if rt == "tidak" else 0,
+            round(num(r[c["sel"]])),
         ])
     return dict(kec=kec.items, desa=desa.items, obj=obj.items, peny=peny.items, giat=giat.items, rows=rows)
 

@@ -193,7 +193,7 @@ const BUILDERS = {
   pemadaman({rows,headers,seed}){
     const C=colFinder(headers);
     const c={th:C('Tahun'),tgl:C('Tanggal'),kec:C('Kecamatan'),desa:C('Desa_Kelurahan'),obj:C('kategori'),peny:C('penyebab kebakaran'),
-             giat:C('Giat Kejadian'),rugi:C('Jumlah Kerugian'),korban:C('Jumlah Korban'),rt:C('respontime (ya')};
+             giat:C('Giat Kejadian'),rugi:C('Jumlah Kerugian'),korban:C('Jumlah Korban'),rt:C('respontime (ya'),sel:C('Nilai Aset yang Terselamatkan')};
     const kec=new Dict(seed.kec),desa=new Dict(seed.desa),obj=new Dict(seed.obj),peny=new Dict(seed.peny),giat=new Dict(seed.giat);
     const out=[]; let skip=0;
     for(const r of rows){
@@ -201,7 +201,7 @@ const BUILDERS = {
       const rt=clean(r[c.rt]).toLowerCase();
       out.push([intYear(r[c.th]),ymd(r[c.tgl]),kec.get(clean(r[c.kec]).toUpperCase()),desa.get(clean(r[c.desa])),
         obj.get(clean(r[c.obj])),peny.get(clean(r[c.peny])),giat.get(clean(r[c.giat])),num(r[c.rugi]),num(r[c.korban]),
-        rt==='ya'?1:rt==='tidak'?2:0]);
+        rt==='ya'?1:rt==='tidak'?2:0,Math.round(num(r[c.sel]))]);
     }
     return {data:{kec:kec.items,desa:desa.items,obj:obj.items,peny:peny.items,giat:giat.items,rows:out},skip,added:{Kecamatan:kec.added,Desa:desa.added,Objek:obj.added,Penyebab:peny.added}};
   },
@@ -456,6 +456,7 @@ const FIELDS={
     {id:'giat',label:'Uraian kejadian',type:'text',req:1,wide:1,ph:'mis. Pemadaman kebakaran rumah tinggal',hint:NOPRIV},
     {id:'rt',label:'Respontime tercapai?',type:'radio',opts:['ya','tidak'],show:{ya:'Ya',tidak:'Tidak'},req:1,hid:'rtHint'},
     {id:'kerugian',label:'Kerugian (Rp)',type:'number',min:0,def:0},
+    {id:'selamat',label:'Nilai aset terselamatkan (Rp)',type:'number',min:0,def:0},
     {id:'korban',label:'Jumlah korban',type:'number',min:0,def:0},
     ...JAM,
     {id:'alamat',label:'Alamat kejadian',type:'text',x:1,wide:1},
@@ -614,7 +615,7 @@ function exportRow(e){
   if(e.key==='pemadaman') return {'Tahun':y,'Giat Kejadian':p.giat,'Tanggal':dt,'Jam Menerima Laporan':x.jam_lapor||'','Jam Menuju Lokasi':x.jam_berangkat||'',
     'Jam Pelaksanaan':x.jam_tiba||'','Jam Selesai':x.jam_selesai||'','Durasi (menit)':dur??'','Respontime':resp??'','Jarak Tempuh (KM)':jarak,
     'respontime (ya/tidak)':p.rt==='ya'?'Ya':p.rt==='tidak'?'Tidak':'','Alamat Kejadian (Jalan/RT/Dusun)':x.alamat||'','Kecamatan':p.kec,'Desa_Kelurahan':p.desa,
-    'Penyebab Kebakaran':p.peny,'Jumlah Korban':p.korban,'Jumlah Kerugian (Total Rupiah)':p.kerugian,'Catatan':x.catatan||'','kategori':p.obj,'penyebab kebakaran':p.peny,'sumber baris':src};
+    'Penyebab Kebakaran':p.peny,'Jumlah Korban':p.korban,'Jumlah Kerugian (Total Rupiah)':p.kerugian,'Nilai Aset yang Terselamatkan':p.selamat||0,'Catatan':x.catatan||'','kategori':p.obj,'penyebab kebakaran':p.peny,'sumber baris':src};
   if(e.key==='penyelamatan') return {'DESA/KELURAHAN':p.desa,'kecamatan':p.kec,'alamat':x.alamat||'','tanggal':dt,'jam laporan':x.jam_lapor||'','jam menuju lokasi':x.jam_berangkat||'',
     'jam pelaksanaan':x.jam_tiba||'','jam selesai':x.jam_selesai||'','jarak tempuh km':jarak,'nama kegiatan':p.nama,'ket':x.catatan||'','jenis kegiatan':p.jenis,'tahun':y,'sumber data':src};
   if(e.key==='inspeksi') return {'Tahun':y,'Tanggal':dt,'Kategori Bangunan':p.kat,'Nama Gedung':x.nama_gedung||'','Kecamatan':p.kec,'Keterangan':p.ket==='sesuai'?'Sesuai':p.ket==='tidak sesuai'?'Tidak Sesuai':''};

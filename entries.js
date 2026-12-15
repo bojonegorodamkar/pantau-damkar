@@ -12,7 +12,8 @@ window.PANTAU_ENTRIES = (function () {
     var t = ymdOf(p.tanggal), y = Math.floor(t / 10000);
     if (key === 'pemadaman')
       return [y, t, get('kec', p.kec), get('desa', p.desa), get('obj', p.obj), get('peny', p.peny), get('giat', p.giat),
-              numOr(p.kerugian, 0), numOr(p.korban, 0), p.rt === 'ya' ? 1 : p.rt === 'tidak' ? 2 : 0];
+              numOr(p.kerugian, 0), numOr(p.korban, 0), p.rt === 'ya' ? 1 : p.rt === 'tidak' ? 2 : 0,
+              numOr(p.selamat, 0)];
     if (key === 'penyelamatan')
       return [t, get('kats', p.kat), get('kecs', p.kec), get('desas', p.desa), get('names', p.nama)];
     if (key === 'inspeksi')
