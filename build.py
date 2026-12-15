@@ -236,7 +236,7 @@ def build_odod(seed):
         c = dict(tgl=col(df, "Tanggal"), kec=col(df, "Kecamatan"), desa=col(df, "Desa"))
         for _, r in df.iterrows():
             t = pd.to_datetime(r[c["tgl"]], dayfirst=True, errors="coerce")
-            if pd.isna(t) or blank(r[c["kec"]]):
+            if pd.isna(t) or blank(r[c["kec"]]) or t > pd.Timestamp.today():  # tanggal di masa depan = salah ketik
                 continue
             rows.append([t.year, t.year * 10000 + t.month * 100 + t.day,
                          kec.get(clean(r[c["kec"]]).title()), desa.get(clean(r[c["desa"]]).title())])
