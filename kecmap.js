@@ -18,7 +18,13 @@
     '.kmap .lg i{display:inline-block;width:22px;height:10px;border-radius:2px}' +
     '@media (max-width:560px){.kmap .lb{display:none}}';
   var injected = false;
-  function col(p) { return p === 0 ? 'var(--soft)' : 'color-mix(in srgb, var(--brand) ' + p + '%, var(--panel))'; }
+  // Pemadaman: skala hijau (sedikit) -> merah (banyak) supaya kontras; modul lain pakai warna modul.
+  var GR = { 18: '#4CAF63', 38: '#A8C64A', 58: '#F2C443', 78: '#EE8A3A', 100: '#D9362C' };
+  function col(p) {
+    if (p === 0) return 'var(--soft)';
+    if (document.documentElement.dataset.mod === 'pemadaman') return GR[p];
+    return 'color-mix(in srgb, var(--brand) ' + p + '%, var(--panel))';
+  }
 
   window.kecMap = function (el, items, onClick, activeFn, opt) {
     opt = opt || {};
@@ -96,7 +102,13 @@
     hyd: 'M9.5 3.5h5v1.8h-5zM8.3 6h7.4v2H8.3zM9.2 8.6h5.6v9.6H9.2zM6 11h3v3.2H6zM15 11h3v3.2h-3zM7.5 18.8h9v1.9h-9z'
   };
   window.iconSvg = function (k, c) { return '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-3px;margin-right:5px"><path fill="' + (c || 'currentColor') + '" d="' + ICON[k] + '"/></svg>'; };
-  function col(p) { return p === 0 ? 'var(--soft)' : 'color-mix(in srgb, var(--brand) ' + p + '%, var(--panel))'; }
+  // Pemadaman: skala hijau (sedikit) -> merah (banyak) supaya kontras; modul lain pakai warna modul.
+  var GR = { 18: '#4CAF63', 38: '#A8C64A', 58: '#F2C443', 78: '#EE8A3A', 100: '#D9362C' };
+  function col(p) {
+    if (p === 0) return 'var(--soft)';
+    if (document.documentElement.dataset.mod === 'pemadaman') return GR[p];
+    return 'color-mix(in srgb, var(--brand) ' + p + '%, var(--panel))';
+  }
   function marksSvg(marks, r) {
     return (marks || []).map(function (m) {
       var xy = window.geoXY(m.lon, m.lat); if (!xy) return '';
