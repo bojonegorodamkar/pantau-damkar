@@ -17,18 +17,23 @@ import pandas as pd
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data")
 
+# Folder master data (privat). Salinan cloud: Google Drive akun bojonegorodamkar,
+# folder "Pantau Damkar - master data (PRIVAT)". Kalau build dijalankan di tempat lain
+# (mis. sesi cloud), unduh isi folder itu lalu set PANTAU_MASTER=<folder unduhan>.
+MASTER = os.environ.get("PANTAU_MASTER") or r"E:\python project\sumber data inti"
+
 # Kebakaran dibaca langsung dari folder "sumber data inti" (data bersih, 9 Des 2026).
-F_KEBAKARAN = r"E:\python project\sumber data inti\DATA-KEBAKARAN_FINAL_2018-2026.xlsx"
+F_KEBAKARAN = os.path.join(MASTER, r"DATA-KEBAKARAN_FINAL_2018-2026.xlsx")
 # Penyelamatan dibaca langsung dari Excel pusat (sheet "Kejadian").
 # Kalau namanya berganti (mis. v3), ubah dua baris ini.
-P_PENYELAMATAN = r"E:\python project\sumber data inti\Penyelamatan_2019-2026_v2.xlsx"
+P_PENYELAMATAN = os.path.join(MASTER, r"Penyelamatan_2019-2026_v2.xlsx")
 SHEET_PENYELAMATAN = "Kejadian"
-F_INSPEKSI = r"E:\python project\sumber data inti\Inspeksi_2019-2026_v4.xlsx"
-F_PEMBERDAYAAN = r"E:\python project\sumber data inti\Pemberdayaan_2022-2026_v2.xlsx"
+F_INSPEKSI = os.path.join(MASTER, r"Inspeksi_2019-2026_v4.xlsx")
+F_PEMBERDAYAAN = os.path.join(MASTER, r"Pemberdayaan_2022-2026_v2.xlsx")
 # ODOD: ekspor SADAM (satu-satunya sumber), satu sheet per tahun. Kolom Petugas/Deskripsi/Lokasi/Gambar TIDAK dibaca.
-F_ODOD = r"E:\python project\sumber data inti\ODOD_SADAM_2023-2026.xlsx"
-F_HYDRANT = r"E:\python project\sumber data inti\Hydrant_2021-2026.xlsx"
-F_POS = r"E:\python project\sumber data inti\Pos_Damkar_koordinat.csv"
+F_ODOD = os.path.join(MASTER, r"ODOD_SADAM_2023-2026.xlsx")
+F_HYDRANT = os.path.join(MASTER, r"Hydrant_2021-2026.xlsx")
+F_POS = os.path.join(MASTER, r"Pos_Damkar_koordinat.csv")
 # Nama pos baku (urutan tetap). Isian kolom "Pos" di Excel kebakaran dicocokkan ke sini.
 POS = ["Kota", "Baureno", "Padangan", "Kedungadem", "Sekar", "Ngambon", "Temayang", "Ngraho", "Ngasem", "Sumberrejo"]
 POS_KEC = {"Kota": "Bojonegoro"}
