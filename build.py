@@ -310,7 +310,7 @@ def build_siaga(out):
     desa, cen, nama = {}, {}, {}
     for key, (x, y) in G["lab"].items():
         kc, d = key.split("|")
-        k = _nk(kc); nama[k] = kc
+        k = _nk(kc); nama[k] = {"Sumberejo": "Sumberrejo"}.get(kc, kc)
         desa.setdefault(k, set()).add(_nd(d)); cen.setdefault(k, []).append((x, y))
     cen = {k: (sum(a for a, _ in v) / len(v), sum(b for _, b in v) / len(v)) for k, v in cen.items()}
     km = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1]) / S * 111.32
