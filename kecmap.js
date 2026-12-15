@@ -97,7 +97,7 @@
     }).join('');
   }
   var CSS2 = '.kmap .mk circle{stroke:#fff;stroke-width:.35;cursor:default}.kmap .mk.pos circle{fill:#C2410C;stroke-width:.6}.kmap .mk.hyd circle{fill:#2563EB}.kmap .mk.hyd.rusak circle{fill:#9CA3AF}' +
-    '.kmap .back{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}' +
+    '.kmap svg{max-height:460px}.kmap .back{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}' +
     '.kmap .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}.kmap .hd{font:600 12px Figtree,sans-serif;color:var(--brand)}' +
     '.kmap .mlg{display:flex;gap:12px;font:500 11px Figtree,sans-serif;color:var(--mute);margin-top:4px;flex-wrap:wrap}.kmap .mlg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}';
   var inj = false;
