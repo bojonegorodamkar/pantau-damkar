@@ -112,3 +112,4 @@ html.soft #mod .sect{display:flex;align-items:center;gap:10px;font:800 20px Figt
 #mod .gm{font-weight:600;color:var(--brand-d);white-space:nowrap}
 #mod .tag{display:inline-block;font:600 12px Figtree,sans-serif;padding:2px 9px;border-radius:99px}
 #mod .tag.good{background:var(--good-bg);color:var(--good)}#mod .tag.bad{background:var(--bad-bg);color:var(--bad)}
+html.soft #mod .bl.scroll{overflow-x:hidden}
