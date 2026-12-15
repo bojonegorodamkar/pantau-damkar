@@ -465,6 +465,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-sarana footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:11px;color:var(--faint);text-align:center}
 /* siaga */
 #mod.m-siaga .wrap{max-width:1280px;margin:0 auto}
+#mod.m-siaga td .dn{color:var(--mute);font-weight:400}
 #mod.m-siaga .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
   margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
 #mod.m-siaga .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
@@ -1882,8 +1883,8 @@ function render(){
     `<p class="note">Kebakaran di ${esc(r[1])} tahun ${y}: <b>${fmt(r[9])}</b> kejadian. ${prio.includes(r)?'Termasuk <b>prioritas</b>: kebakaran banyak tetapi kesiapan belum tinggi.':''}</p>`;
   // tabel
   $('subT').textContent=prio.length?prio.length+' kecamatan prioritas':'';
-  $('tbl').innerHTML='<thead><tr><th>Kecamatan</th><th class="r">Indeks</th><th>Kategori</th><th class="r">Redkar</th><th class="r">ODOD</th><th class="r">Sosialisasi</th><th class="r">Pos</th><th class="r">Sumber air</th><th class="r">Kebakaran '+y+'</th></tr></thead><tbody>'+
-    rs.map(r=>`<tr><td class="nk">${esc(r[1])}${prio.includes(r)?' <span class="tag" style="background:#FBE2DF;color:#B42318">Prioritas</span>':''}</td><td class="r"><b>${r[8]}</b></td><td>${tag(r[8])}</td><td class="r">${r[5]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td><td class="r">${r[6]}</td><td class="r">${r[7]}</td><td class="r">${fmt(r[9])}</td></tr>`).join('')+'</tbody>';
+  $('tbl').innerHTML='<thead><tr><th>Kecamatan</th><th class="r">Indeks</th><th>Kategori</th><th class="r">Desa ber-Redkar</th><th class="r">Desa dikunjungi ODOD</th><th class="r">Sosialisasi</th><th>Pos damkar</th><th class="r">Hydrant</th><th class="r">Kebakaran '+y+'</th></tr></thead><tbody>'+
+    rs.map(r=>`<tr><td class="nk">${esc(r[1])}${prio.includes(r)?' <span class="tag" style="background:#FBE2DF;color:#B42318">Prioritas</span>':''}</td><td class="r"><b>${r[8]}</b></td><td>${tag(r[8])}</td><td class="r" title="skor ${r[5]}">${r[12]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[3]}">${r[10]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[4]}">${r[11]} <span class="dn">giat</span></td><td title="skor ${r[6]}">${r[13]?'<span class="dn">'+Math.round(r[13])+' km ke pos terdekat</span>':'&#10003; Ada'}</td><td class="r" title="skor ${r[7]}">${r[14]||'<span class="dn">&ndash;</span>'}</td><td class="r">${fmt(r[9])}</td></tr>`).join('')+'</tbody>';
 }
 build();render();
 return{render:()=>render(),destroy:()=>{}};
