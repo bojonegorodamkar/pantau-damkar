@@ -183,7 +183,7 @@ def build_inspeksi(seed):
             continue
         k = clean(r[c["ket"]]).lower()
         rows.append([int(r[c["th"]]), ymd(r[c["tgl"]]), kats.get(clean(r[c["kat"]])),
-                     kecs.get(clean(r[c["kec"]]).title()), "",
+                     kecs.get(clean(r[c["kec"]]).title() or "Belum diisi"), "",
                      1 if k == "sesuai" else 2 if k == "tidak sesuai" else 0])
     return dict(kats=kats.items, kecs=kecs.items, rows=rows)
 

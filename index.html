@@ -1010,7 +1010,7 @@ function render(){
   const s=cur.filter(r=>r[5]===1).length,t=cur.filter(r=>r[5]===2).length,n=s+t,bn=cur.length-n;
   const bnTxt=bn&&n?'. '+fmt(bn)+' inspeksi belum dinilai (data sebelum 2025 tanpa keterangan)':'';
   const bc={};base.forEach(r=>bc[r[2]]=(bc[r[2]]||0)+1);const tc=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];
-  const kc={};cur.forEach(r=>kc[r[3]]=(kc[r[3]]||0)+1);const tk=Object.entries(kc).sort((a,b)=>b[1]-a[1])[0];
+  const kc={};cur.forEach(r=>{if(KECS[r[3]]!=="Belum diisi")kc[r[3]]=(kc[r[3]]||0)+1});const tk=Object.entries(kc).sort((a,b)=>b[1]-a[1])[0];
   const nd=y===0||y>=2025?'':'';
   $('kpis').innerHTML=`
    <div class="kpi hero"><div class="kl">Total inspeksi</div><div class="kv">${fmt(total)}</div><div class="ks">${dl}</div></div>
