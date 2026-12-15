@@ -7,7 +7,7 @@
     return ALIAS[k] || k;
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var STEPS = [14, 32, 52, 74, 100]; // persen warna modul
+  var STEPS = [18, 38, 58, 78, 100]; // persen warna modul
   var CSS = '.kmap{position:relative;margin:2px 0 12px}.kmap svg{width:100%;height:auto;display:block}' +
     '.kmap .k{stroke-width:.9;transition:filter .15s}.kmap .k.cl{cursor:pointer}.kmap .k:hover{filter:brightness(.88)}' +
     '.kmap .k.on{filter:none;stroke:var(--ink);stroke-width:2}' +
@@ -20,7 +20,8 @@
   var injected = false;
   function col(p) { return p === 0 ? 'var(--soft)' : 'color-mix(in srgb, var(--brand) ' + p + '%, var(--panel))'; }
 
-  window.kecMap = function (el, items, onClick, activeFn) {
+  window.kecMap = function (el, items, onClick, activeFn, opt) {
+    opt = opt || {};
     var G = window.KEC_GEO;
     if (!el || !G) return;
     if (!injected) { var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); injected = true; }
@@ -40,6 +41,7 @@
     var lg = '<div class="lg"><span>Sedikit</span>';
     STEPS.forEach(function (p) { lg += '<i style="background:' + col(p) + '"></i>'; });
     lg += '<span>Banyak</span><span style="margin-left:auto">' + (onClick ? 'Klik kecamatan untuk memfilter' : 'Arahkan kursor untuk melihat angka') + '</span></div>';
+    if (opt.plain) lg = '';
     el.innerHTML = h + lg;
     // dorong kecamatan aktif ke atas supaya garis tepinya terlihat
     var a = el.querySelector('.k.on'); if (a) a.parentNode.insertBefore(a, el.querySelector('.b'));
@@ -49,7 +51,7 @@
       p.addEventListener('mousemove', function (e) {
         var r = el.getBoundingClientRect();
         tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
-        tip.innerHTML = '<b>' + esc(n) + '</b>: ' + (it ? it.v.toLocaleString('id-ID') : 0) + ' kejadian';
+        tip.innerHTML = (opt.icon || '') + '<b>' + esc(n) + '</b>: ' + (it ? it.v.toLocaleString('id-ID') : 0) + ' ' + (opt.unit || 'kejadian');
         tip.style.display = 'block';
       });
       p.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
@@ -88,18 +90,28 @@
   window.geoXY = function (lon, lat) { var p = window.DESA_GEO && DESA_GEO.proj; if (!p) return null; return [(lon - p[0]) * p[2] * p[3], (p[1] - lat) * p[3]]; };
   window.desaCount = function (kec) { var I = index(); return I && I.byKec[nk(kec)] ? I.byKec[nk(kec)].length : 0; };
   window.desaAll = function () { var I = index(); return I ? I.byKey : {}; };
-  var STEPS = [14, 32, 52, 74, 100];
+  var STEPS = [18, 38, 58, 78, 100];
+  var ICON = {
+    pos: 'M12 3.2l7.5 5.6v10.4c0 .6-.4 1-1 1h-4.3v-5.2H9.8v5.2H5.5c-.6 0-1-.4-1-1V8.8z',
+    hyd: 'M9.5 3.5h5v1.8h-5zM8.3 6h7.4v2H8.3zM9.2 8.6h5.6v9.6H9.2zM6 11h3v3.2H6zM15 11h3v3.2h-3zM7.5 18.8h9v1.9h-9z'
+  };
+  window.iconSvg = function (k, c) { return '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-3px;margin-right:5px"><path fill="' + (c || 'currentColor') + '" d="' + ICON[k] + '"/></svg>'; };
   function col(p) { return p === 0 ? 'var(--soft)' : 'color-mix(in srgb, var(--brand) ' + p + '%, var(--panel))'; }
   function marksSvg(marks, r) {
     return (marks || []).map(function (m) {
       var xy = window.geoXY(m.lon, m.lat); if (!xy) return '';
-      return '<g class="mk ' + (m.cls || '') + '" data-t="' + esc(m.label || '') + '"><circle cx="' + xy[0].toFixed(2) + '" cy="' + xy[1].toFixed(2) + '" r="' + r + '"></circle></g>';
+      var ic = /hyd/.test(m.cls) ? 'hyd' : 'pos';
+      var g = '<g class="mk ' + (m.cls || '') + '" data-t="' + esc(m.label || '') + '" transform="translate(' + xy[0].toFixed(2) + ' ' + xy[1].toFixed(2) + ')">' +
+        '<circle r="' + r + '"></circle><path transform="scale(' + (r / 17).toFixed(3) + ') translate(-12 -12)" d="' + ICON[ic] + '" fill="#fff"></path>';
+      if (m.text) g += '<text class="mt" x="' + (r * 1.25).toFixed(2) + '" y="' + (r * 0.4).toFixed(2) + '" style="font-size:' + (r * 1.45).toFixed(2) + 'px">' + esc(m.text) + '</text>';
+      return g + '</g>';
     }).join('');
   }
-  var CSS2 = '.kmap .mk circle{stroke:#fff;stroke-width:.35;cursor:default}.kmap .mk.pos circle{fill:#C2410C;stroke-width:.6}.kmap .mk.hyd circle{fill:#2563EB}.kmap .mk.hyd.rusak circle{fill:#9CA3AF}' +
+  var CSS2 = '.kmap .mk circle{stroke:#fff;stroke-width:.8;cursor:default;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}.kmap .mk.pos circle{fill:#C2410C}.kmap .mk.hyd circle{fill:#2563EB}.kmap .mk.hyd.rusak circle{fill:#8A94A3}' +
+    '.kmap .mt{font-family:Figtree,system-ui,sans-serif;font-weight:700;fill:#7C2D12;paint-order:stroke;stroke:#fff;stroke-width:2.2px;stroke-linejoin:round;pointer-events:none}' +
     '.kmap svg{max-height:460px}.kmap .back{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}' +
     '.kmap .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}.kmap .hd{font:600 12px Figtree,sans-serif;color:var(--brand)}' +
-    '.kmap .mlg{display:flex;gap:12px;font:500 11px Figtree,sans-serif;color:var(--mute);margin-top:4px;flex-wrap:wrap}.kmap .mlg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}';
+    '.kmap .mlg{display:flex;gap:12px;font:500 11px Figtree,sans-serif;color:var(--mute);margin-top:4px;flex-wrap:wrap}.kmap .mlg span{display:inline-flex;align-items:center}';
   var inj = false;
   function inject() { if (inj) return; var s = document.createElement('style'); s.textContent = CSS2; document.head.appendChild(s); inj = true; }
   function tips(el, fmtItem) {
@@ -110,15 +122,15 @@
   }
   window.legendMarks = function (marks) {
     var c = {}; (marks || []).forEach(function (m) { c[m.cls] = 1; });
-    var h = ''; if (c.pos) h += '<span><i style="background:#C2410C"></i>Pos damkar</span>';
-    if (c.hyd || c['hyd rusak']) h += '<span><i style="background:#2563EB"></i>Hydrant</span>';
-    if (c['hyd rusak']) h += '<span><i style="background:#9CA3AF"></i>Hydrant rusak</span>';
+    var h = ''; if (c.pos) h += '<span>' + iconSvg('pos', '#C2410C') + 'Pos damkar</span>';
+    if (c.hyd) h += '<span>' + iconSvg('hyd', '#2563EB') + 'Hydrant</span>';
+    if (c['hyd rusak']) h += '<span>' + iconSvg('hyd', '#8A94A3') + 'Hydrant rusak</span>';
     return h ? '<div class="mlg">' + h + '</div>' : '';
   };
   // Tambah titik ke peta kecamatan yang sudah digambar kecMap.
   window.addMarks = function (el, marks) {
     inject(); var svg = el && el.querySelector('svg'); if (!svg || !marks || !marks.length) return;
-    svg.insertAdjacentHTML('beforeend', marksSvg(marks, 3.4));
+    svg.insertAdjacentHTML('beforeend', marksSvg(marks, 5.2));
     el.insertAdjacentHTML('beforeend', window.legendMarks(marks)); tips(el);
   };
   // items: [{n:'Nama desa', v:angka, i:indeks}], unit: 'kejadian'
@@ -139,7 +151,7 @@
       h += '<path class="k' + (onClick && it ? ' cl' : '') + (on ? ' on' : '') + '" data-k="' + o.key + '" d="' + o.d + '" fill="' + c + '" stroke="var(--panel)" style="stroke-width:' + sw.toFixed(3) + '" data-tip="<b>' + esc(o.n) + '</b>: ' + (v ? v.toLocaleString('id-ID') : 0) + ' ' + unit + '"></path>';
     });
     list.forEach(function (o) { h += '<text class="lb" x="' + o.lab[0] + '" y="' + o.lab[1] + '" style="font-size:' + fs.toFixed(2) + 'px;stroke-width:' + (fs / 4).toFixed(2) + 'px">' + esc(o.n) + '</text>'; });
-    h += marksSvg(opt.marks, (fs / 2.2).toFixed(2)) + '</svg><div class="tip"></div>';
+    h += marksSvg(opt.marks, +(fs / 1.4).toFixed(2)) + '</svg><div class="tip"></div>';
     var lg = '<div class="lg"><span>Sedikit</span>'; STEPS.forEach(function (p) { lg += '<i style="background:' + col(p) + '"></i>'; });
     lg += '<span>Banyak</span><span style="margin-left:auto">' + (onClick ? 'Klik desa untuk memfilter' : '') + '</span></div>';
     el.innerHTML = h + lg + window.legendMarks(opt.marks);

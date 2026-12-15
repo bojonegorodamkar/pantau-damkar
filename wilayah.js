@@ -16,7 +16,7 @@
       if (o.ttl) o.ttl.textContent = 'Kecamatan';
       if (o.sub) o.sub.textContent = items.length + ' kecamatan · klik untuk melihat desa';
       o.bars(o.list, items, tot, () => '--c2', it => o.set(it.i, null), () => false);
-      if (window.kecMap) { kecMap(o.map, items, it => o.set(it.i, null), () => false); window.addMarks && addMarks(o.map, o.marks); }
+      if (window.kecMap) { kecMap(o.map, items, it => o.set(it.i, null), () => false, { unit }); window.addMarks && addMarks(o.map, o.marks); }
       return;
     }
     const sub = o.rows.filter(r => o.kec(r) && kecKey(o.kec(r)) === o.c);

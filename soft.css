@@ -74,3 +74,42 @@ html.soft #mod .bf{transform-origin:left center;animation:softGrow .6s cubic-bez
 /* palet grafik pastel */
 html.soft:root{--c1:#EE7A6E;--c2:#6FA8DC;--c3:#F2B84B;--c4:#5DBB8A;--c5:#9B86D9;--c6:#F29A63;--c7:#8FA7BE;--c8:#D97AB0;--c9:#BCAFB4}
 html.soft #mod .kpi.hero .dl{background:rgba(255,255,255,.28)!important;color:#fff!important;border-radius:99px;padding:1px 8px}
+
+/* ===== 15 Des 2026: modul baru + keterbacaan (huruf lebih besar & gelap, bagian lebih tegas) ===== */
+html.soft:root[data-mod="odod"]{--brand:#D9822B;--brand-d:#A85F12;--brand-l:#FDEBD6;--g2:#F2C26B;--h1:#FBE3C2;--h2:#F5C78F;--h3:#E8A05A;--h4:#D9822B}
+html.soft:root[data-mod="sarana"]{--brand:#1F8A93;--brand-d:#136870;--brand-l:#DCF1F2;--g2:#7FCFD4;--h1:#CDEDEF;--h2:#95D7DB;--h3:#52B3BA;--h4:#1F8A93}
+html.soft:root{--ink:#1F161B;--mute:#4A3D44;--faint:#6A5A62;--line:#EBD5CC;
+  --shadow:0 1px 2px rgba(80,40,30,.08),0 6px 18px rgba(150,70,55,.10),0 18px 40px rgba(150,70,55,.06)}
+html.soft #mod .kpi,html.soft #mod .panel{background:#fff;border:1px solid var(--line)}
+html.soft #mod .panel{border-top:3px solid color-mix(in srgb,var(--brand) 55%,#fff)}
+/* [class] menaikkan spesifisitas di atas aturan per modul di template */
+html.soft #mod[class] .pt h2{font-size:17px;font-weight:700;color:var(--ink)}
+html.soft #mod[class] .pt span,html.soft #mod[class] .sub2{font-size:13px;color:var(--mute)}
+html.soft #mod[class] .kl{font-size:12.5px;color:var(--mute);letter-spacing:.05em}
+html.soft #mod[class] .ks{font-size:13.5px;color:var(--mute);line-height:1.45}
+html.soft #mod[class] .fl{font-size:12px;color:var(--mute)}
+html.soft #mod[class] select,html.soft #mod[class] .all,html.soft #mod[class] input[type=date]{font-size:14px;color:var(--ink)}
+html.soft #mod[class] .yl{font-size:17px}
+html.soft #mod[class] .bn{font-size:14px;color:var(--ink)}
+html.soft #mod[class] .bv{font-size:13.5px;color:var(--ink);font-weight:600}
+html.soft #mod[class] .bv em{color:var(--mute)}
+html.soft #mod[class] table{font-size:14px}
+html.soft #mod[class] table th{font-size:12px;color:var(--mute)}
+html.soft #mod[class] td{color:var(--ink)}
+html.soft #mod[class] .legend,html.soft #mod[class] .note{font-size:13px;color:var(--mute)}
+html.soft #mod[class] footer{font-size:13px;color:var(--mute)}
+html.soft .lead{font-size:16px;color:var(--mute)}
+html.soft .tab b{font-size:15px}
+html.soft .tab small{font-size:12px;opacity:.9}
+html.soft .kmap .lb{font-size:9.5px;font-weight:700}
+html.soft .kmap .lg,html.soft .kmap .mlg{font-size:12.5px;color:var(--mute)}
+html.soft .kmap .k{stroke:#fff}
+html.soft .kmap .tip{font-size:13.5px;padding:7px 11px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+/* judul bagian (halaman Pos & Hydrant) */
+html.soft #mod .sect{display:flex;align-items:center;gap:10px;font:800 20px Figtree,sans-serif;color:var(--ink);margin:26px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+#mod .sect{display:flex;align-items:center;gap:10px;font:800 20px Figtree,sans-serif;margin:26px 0 12px}
+#mod .sect .si{display:inline-flex;width:32px;height:32px;border-radius:10px;align-items:center;justify-content:center;background:var(--brand);box-shadow:0 4px 10px color-mix(in srgb,var(--brand) 35%,transparent)}
+#mod .sect .si svg{width:19px;height:19px;margin:0}
+#mod .gm{font-weight:600;color:var(--brand-d);white-space:nowrap}
+#mod .tag{display:inline-block;font:600 12px Figtree,sans-serif;padding:2px 9px;border-radius:99px}
+#mod .tag.good{background:var(--good-bg);color:var(--good)}#mod .tag.bad{background:var(--bad-bg);color:var(--bad)}
