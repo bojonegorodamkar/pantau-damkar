@@ -1845,10 +1845,10 @@ function build(){
   $('cara').innerHTML=`<p>Indeks Siap Siaga adalah <b>rumus internal Damkar Bojonegoro</b> untuk melihat kesiapan tiap kecamatan menghadapi kebakaran. Belum ditetapkan dalam peraturan bupati. Nilai 0 sampai 100, dihitung dari lima komponen:</p>
   <table class="cara"><thead><tr><th>Komponen</th><th class="r">Bobot</th><th>Cara menilai (nilai 0-100)</th></tr></thead><tbody>
   <tr><td>Redkar (relawan kebakaran)</td><td class="r">${B.redkar}%</td><td>Persentase desa yang punya Redkar</td></tr>
-  <tr><td>ODOD (One Day One Door)</td><td class="r">${B.odod}%</td><td>Persentase desa yang dikunjungi dalam 12 bulan terakhir</td></tr>
-  <tr><td>Sosialisasi</td><td class="r">${B.sos}%</td><td>Jumlah kegiatan dalam 12 bulan dibanding jumlah desa (1 kegiatan per desa = nilai penuh)</td></tr>
-  <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos (Pos Kota atau pos bantu) di kecamatan = 100; pos terdekat ≤10 km = 75; ≤20 km = 50; lebih jauh = 25</td></tr>
-  <tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Sementara baru hidran kondisi baik: 0 unit = 0; 1 = 50; 2-3 = 75; 4 atau lebih = 100. PDAM, embung, sungai dan sumber air lain menyusul.</td></tr>
+  <tr><td>ODOD (One Day One Door)</td><td class="r">${B.odod}%</td><td>Persentase desa yang dikunjungi dalam 12 bulan terakhir (80% desa = nilai penuh)</td></tr>
+  <tr><td>Sosialisasi</td><td class="r">${B.sos}%</td><td>Jumlah kegiatan dalam 12 bulan dibanding jumlah desa (8 kegiatan per 10 desa = nilai penuh)</td></tr>
+  <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos (Pos Kota atau pos bantu) di kecamatan = 100; pos terdekat ≤15 km = 80; ≤25 km = 60; lebih jauh = 40</td></tr>
+  <tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Sementara baru hidran kondisi baik: 0 unit = 20 (data sumber air belum lengkap); 1 = 60; 2-3 = 80; 4 atau lebih = 100. PDAM, embung, sungai dan sumber air lain menyusul.</td></tr>
   </tbody></table>
   <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50. <b>Prioritas</b> = kecamatan yang kebakarannya termasuk sepertiga terbanyak tetapi indeksnya belum Tinggi.</p>`;
 }

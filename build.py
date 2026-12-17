@@ -351,9 +351,10 @@ def build_siaga(out):
             od = len(vis.get(k, set()) & desa[k]); rd = len(red.get(k, set()) & desa[k]); so = sos.get(k, 0)
             dist = min([km(cen[k], c) for _, c in pos] or [99])
             ada = any(pk == k for pk, _ in pos)
-            s1 = min(100, od / n * 100); s2 = min(100, so / n * 100); s3 = min(100, rd / n * 100)
-            s4 = 100 if ada else 75 if dist <= 10 else 50 if dist <= 20 else 25
-            h = hyd.get(k, 0); s5 = 0 if h == 0 else 50 if h == 1 else 75 if h < 4 else 100
+            # syarat dilonggarkan 17 Des 2026: ODOD 80% desa dan 0,8 sosialisasi/desa sudah nilai penuh
+            s1 = min(100, od / n * 100 / 0.8); s2 = min(100, so / n * 100 / 0.8); s3 = min(100, rd / n * 100)
+            s4 = 100 if ada else 80 if dist <= 15 else 60 if dist <= 25 else 40
+            h = hyd.get(k, 0); s5 = 20 if h == 0 else 60 if h == 1 else 80 if h < 4 else 100
             iss = (BOBOT["odod"] * s1 + BOBOT["sos"] * s2 + BOBOT["redkar"] * s3 + BOBOT["pos"] * s4 + BOBOT["air"] * s5) / 100
             rows.append([y, nama[k], n, round(s1), round(s2), round(s3), s4, s5, round(iss),
                          kej.get(k, 0), od, so, rd, 0 if ada else round(dist, 1), h])
