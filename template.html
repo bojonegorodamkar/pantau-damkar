@@ -1847,7 +1847,7 @@ function bar(n,v,tot,mx,col){return `<div class="br"><span class="bn">${esc(n)}<
 function render(){
   const y=st.y;$('yl').textContent=y;
   $('py').disabled=y<=MINY;$('ny').disabled=y>=MAXY;
-  $('lead').textContent=`Tahun ${y}: lokasi pos damkar dan kejadian yang ditangani tiap pos, serta sebaran hydrant.`;
+  $('lead').textContent=document.getElementById('mod').classList.contains('m-hydrant')?`Tahun ${y}: sebaran dan kondisi hydrant per kecamatan.`:`Tahun ${y}: jangkauan wilayah tiap pos (RISPK 2024) dan kejadian yang ditangani tiap pos.`;
   // ---- hydrant tahun terpilih (kalau tahun itu belum ada data, pakai tahun terakhir yang ada)
   const hyY=YEARS.filter(v=>v<=y).pop()||YEARS[0];
   const hy=H.filter(r=>r[0]===hyY),nh=hy.reduce((a,r)=>a+r[6],0),rus=hy.filter(r=>r[5]===2).reduce((a,r)=>a+r[6],0);
