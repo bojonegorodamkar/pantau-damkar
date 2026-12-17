@@ -468,7 +468,8 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-siaga td .dn{color:var(--mute);font-weight:400}
 .jkb button{border:1px solid var(--line,#e5e7eb);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;margin-left:4px}.jkb button.on{background:#C2410C;color:#fff;border-color:#C2410C}
 #jkMap .lg{display:none}
-.jkc{fill:rgba(194,65,12,.13);stroke:#C2410C;stroke-width:.8;stroke-dasharray:3 2;pointer-events:none}.jkx{fill:#B42318;opacity:.75;pointer-events:none}
+.jkc{fill:none;stroke:#C2410C;stroke-width:.9;stroke-dasharray:3 2;pointer-events:none}.jkd{stroke:#fff;stroke-width:.35}.jkd:hover{stroke:#111;stroke-width:.8}.jkd.j1,.jkl .j1{fill:#9BD3B5}.jkd.j2,.jkl .j2{fill:#F6C76B}.jkd.j3,.jkl .j3{fill:#E8705F}
+.jkl{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:6px}.jkl i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
 #mod.m-siaga .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
   margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
 #mod.m-siaga .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
@@ -1045,7 +1046,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <section class="panel">
       <div class="pt"><h2>Peta jangkauan pos</h2><span class="jkb"><button type="button" data-r="10" class="on">10 km (RISPK)</button><button type="button" data-r="7.5">7,5 km (Permen PU)</button></span></div>
       <div class="kmap" id="jkMap"></div>
-      <p class="note">Lingkaran = radius layanan tiap pos (garis lurus, belum memperhitungkan jalan, sungai, dan bukit). Titik merah = pusat desa di luar jangkauan. Sumber: Rencana Induk Sistem Proteksi Kebakaran (RISPK) Kabupaten Bojonegoro 2024.</p>
+      <p class="note">Warna desa = jarak garis lurus dari pusat desa ke pos terdekat (belum memperhitungkan jalan, sungai, dan bukit). Lingkaran = radius layanan yang dipilih. Arahkan kursor ke desa untuk melihat jaraknya. Sumber: Rencana Induk Sistem Proteksi Kebakaran (RISPK) Kabupaten Bojonegoro 2024.</p>
     </section>
     <section class="panel">
       <div class="pt"><h2>Desa terjangkau</h2><span id="subJk"></span></div>
@@ -1808,9 +1809,16 @@ function renderJk(pa){
   kecMap(el,[],null,null,{unit:'kejadian'});
   const pj=DESA_GEO.proj,r=JKR/110.574*pj[3],svg=el.querySelector('svg');
   const ps=JKP.map(p=>geoXY(p[3],p[2]));
-  const ds=Object.values(desaAll()).map(o=>({k:o.key.split('|')[0],n:o.n,x:(o.bb[0]+o.bb[2])/2,y:(o.bb[1]+o.bb[3])/2}));
-  const luar=ds.filter(d=>!ps.some(q=>Math.hypot(d.x-q[0],d.y-q[1])<=r));
-  if(svg)svg.insertAdjacentHTML('beforeend',ps.map(q=>`<circle class="jkc" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r.toFixed(1)}"/>`).join('')+luar.map(d=>`<circle class="jkx" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="1.6"/>`).join(''));
+  const km=u=>u/pj[3]*110.574;
+  const ds=Object.values(desaAll()).map(o=>{const x=(o.bb[0]+o.bb[2])/2,y=(o.bb[1]+o.bb[3])/2;let b=1e9,bi=-1;ps.forEach((q,i)=>{const d=Math.hypot(x-q[0],y-q[1]);if(d<b){b=d;bi=i}});return {k:o.key.split('|')[0],n:o.n,d:o.d,x,y,km:km(b),pos:bi>=0?JKP[bi][0]:'-'}});
+  const luar=ds.filter(d=>d.km>JKR);
+  const cls=d=>d.km<=7.5?'j1':d.km<=10?'j2':'j3';
+  if(svg){
+    const g=ds.map(d=>`<path class="jkd ${cls(d)}" d="${d.d}" data-tip="<b>${esc(d.n)}</b> (${esc(tc(d.k))})<br>${d.km.toFixed(1).replace('.',',')} km ke Pos ${esc(d.pos)}${d.km>JKR?' &middot; <b>di luar jangkauan</b>':''}"/>`).join('');
+    const t=svg.querySelector('text');if(t)t.insertAdjacentHTML('beforebegin',g);else svg.insertAdjacentHTML('beforeend',g);
+    svg.insertAdjacentHTML('beforeend',ps.map(q=>`<circle class="jkc" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r.toFixed(1)}"/>`).join(''));
+  }
+  el.insertAdjacentHTML('beforeend','<div class="jkl"><span><i class="j1"></i>&le; 7,5 km</span><span><i class="j2"></i>7,5&ndash;10 km</span><span><i class="j3"></i>&gt; 10 km</span><span>jarak pusat desa ke pos terdekat</span></div>');
   addMarks(el,JKP.map(p=>({lat:p[2],lon:p[3],cls:'pos',label:'Pos '+p[0],text:p[0]})));
   const n=ds.length,mas=n-luar.length,bk={};luar.forEach(d=>{const k=tc(d.k);bk[k]=(bk[k]||0)+1});
   const top=Object.keys(bk).sort((a,b)=>bk[b]-bk[a]);
