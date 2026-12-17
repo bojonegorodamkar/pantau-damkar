@@ -391,7 +391,7 @@ def main():
         f.write("// Data bawaan dashboard (dibuat build.py dari Excel). Cadangan bila server tidak terjangkau.\n")
         f.write("window.__EMB=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
     # Tema soft gradient (soft.css + soft.js) dipakai sebagai tampilan utama sejak 14 Des 2026.
-    chart = '<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>'
+    chart = '<script src="lib/chart.umd.min.js"></script>'
     assert chart in html, "tag Chart.js tidak ditemukan di template"
     html = html.replace(chart, chart + '\n<link rel="stylesheet" href="soft.css">\n<script src="soft.js"></script>', 1)
     # Penanda versi supaya browser tidak memakai JS/CSS lama dari cache setelah terbit.
