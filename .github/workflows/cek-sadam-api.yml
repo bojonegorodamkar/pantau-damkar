@@ -12,8 +12,13 @@ jobs:
         env:
           SADAM_TOKEN: ${{ secrets.SADAM_TOKEN }}
         run: |
-          curl -sS -m 30 -o /dev/null -w "curl tanpa token: %{http_code}\n" https://sadam.bojonegorokab.go.id/api/v1/pos || echo "curl gagal"
-          curl -sS -m 30 -o /dev/null -w "curl beranda: %{http_code}\n" https://sadam.bojonegorokab.go.id/ || echo "curl beranda gagal"
+          # Server SADAM tidak mengirim sertifikat perantara DigiCert. Unduh dari DigiCert lalu gabung ke daftar CA sistem
+          # (verifikasi SSL tetap penuh, tidak dimatikan).
+          curl -sS -m 30 -o inter.crt http://cacerts.digicert.com/DigiCertGlobalG2TLSRSASHA2562020CA1-1.crt
+          openssl x509 -inform DER -in inter.crt -out inter.pem
+          cat /etc/ssl/certs/ca-certificates.crt inter.pem > ca-sadam.pem
+          export SSL_CERT_FILE="$PWD/ca-sadam.pem"
+          curl -sS -m 30 --cacert ca-sadam.pem -o /dev/null -w "tanpa token (harus 401): %{http_code}\n" https://sadam.bojonegorokab.go.id/api/v1/pos || echo "curl gagal"
           python3 - <<'EOF'
           import json, os, urllib.request
           tok = os.environ.get("SADAM_TOKEN", "")
