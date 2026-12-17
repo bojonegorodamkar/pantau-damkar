@@ -1,0 +1,2 @@
+2.120.1
+xlsx 0.20.3 (cdn.sheetjs.com), Chart.js 4.4.1
