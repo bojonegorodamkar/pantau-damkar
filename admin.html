@@ -200,7 +200,7 @@ const BUILDERS = {
   pemadaman({rows,headers,seed}){
     const C=colFinder(headers);
     const c={th:C('Tahun'),tgl:C('Tanggal'),kec:C('Kecamatan'),desa:C('Desa_Kelurahan'),obj:C('kategori'),peny:C('penyebab kebakaran'),
-             giat:C('Giat Kejadian'),rugi:C('Jumlah Kerugian'),korban:C('Jumlah Korban'),rt:C('respontime (ya'),sel:C('Nilai Aset yang Terselamatkan'),pos:C('Pos')};
+             giat:C('Giat Kejadian'),rugi:C('Jumlah Kerugian'),korban:C('Jumlah Korban'),rt:C('respontime (ya'),sel:C('Nilai Aset yang Terselamatkan'),pos:C('Pos'),luka:C('Korban Luka'),jiwa:C('Korban Jiwa')};
     const kec=new Dict(seed.kec),desa=new Dict(seed.desa),obj=new Dict(seed.obj),peny=new Dict(seed.peny),giat=new Dict(seed.giat);
     const out=[]; let skip=0;
     for(const r of rows){
@@ -208,7 +208,7 @@ const BUILDERS = {
       const rt=clean(r[c.rt]).toLowerCase();
       out.push([intYear(r[c.th]),ymd(r[c.tgl]),kec.get(clean(r[c.kec]).toUpperCase()),desa.get(clean(r[c.desa])),
         obj.get(clean(r[c.obj])),peny.get(clean(r[c.peny])),giat.get(clean(r[c.giat])),num(r[c.rugi]),num(r[c.korban]),
-        rt==='ya'?1:rt==='tidak'?2:0,Math.round(num(r[c.sel])),posIdx(r[c.pos])]);
+        rt==='ya'?1:rt==='tidak'?2:0,Math.round(num(r[c.sel])),posIdx(r[c.pos]),num(r[c.luka]),num(r[c.jiwa])]);
     }
     return {data:{kec:kec.items,desa:desa.items,obj:obj.items,peny:peny.items,giat:giat.items,pos:POS_LIST,rows:out},skip,added:{Kecamatan:kec.added,Desa:desa.added,Objek:obj.added,Penyebab:peny.added}};
   },

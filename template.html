@@ -1100,7 +1100,7 @@ const MODS={
 pemadaman:function(){
 
 /*@@DATA:pemadaman@@*/
-const KEC=D.kec,DESA=D.desa,OBJ=D.obj,PENY=D.peny,GIAT=D.giat,POS=D.pos||[],R=D.rows; // r=[tahun,yyyymmdd(0=tidak tercatat),kec,desa,objek,penyebab,giat,kerugian,korban,respontime(0 kosong,1 Ya,2 Tidak),aset terselamatkan,pos(-1 tidak tercatat)]
+const KEC=D.kec,DESA=D.desa,OBJ=D.obj,PENY=D.peny,GIAT=D.giat,POS=D.pos||[],R=D.rows; // r=[tahun,yyyymmdd(0=tidak tercatat),kec,desa,objek,penyebab,giat,kerugian,korban,respontime(0 kosong,1 Ya,2 Tidak),aset terselamatkan,pos(-1 tidak tercatat),korban luka,korban meninggal]
 const KECN={};KEC.forEach(n=>{KECN[kecKey(n)]=KECN[kecKey(n)]||n});
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
@@ -1159,14 +1159,14 @@ function render(){
     if(pv.length)dl=delta(total,pv.length)+((y===MAXY&&full)?'dibanding periode sama tahun lalu':'dibanding tahun lalu');
   }
   const ya=cur.filter(r=>r[9]===1).length,ti=cur.filter(r=>r[9]===2).length,n=ya+ti;
-  const rugi=sum(cur,r=>r[7]),kor=sum(cur,r=>r[8]),aset=sum(cur,r=>r[10]||0),nsel=cur.filter(r=>r[10]>0).length;
+  const luka=sum(cur,r=>r[12]||0),mati=sum(cur,r=>r[13]||0),kor=sum(cur,r=>Math.max(r[8]||0,(r[12]||0)+(r[13]||0))),blm=kor-luka-mati,rugi=sum(cur,r=>r[7]),aset=sum(cur,r=>r[10]||0),nsel=cur.filter(r=>r[10]>0).length;
   $('kpis').innerHTML=`
    <div class="kpi hero"><div class="kl">Total kejadian</div><div class="kv">${fmt(total)}</div><div class="ks">${dl}</div></div>
    <div class="kpi"><div class="kl">Respontime: Ya</div><div class="kv ${n?'good':'na'}">${n?fmt(ya):'-'}</div><div class="ks">${n?pct(ya,n)+' dari '+fmt(n)+' kejadian yang tercatat':'Belum tercatat'}</div></div>
    <div class="kpi"><div class="kl">Respontime: Tidak</div><div class="kv ${n?'bad':'na'}">${n?fmt(ti):'-'}</div><div class="ks">${n?pct(ti,n)+' dari '+fmt(n)+' kejadian yang tercatat':'Belum tercatat'}</div></div>
    <div class="kpi"><div class="kl">Total kerugian</div><div class="kv t">${rp(rugi)}</div><div class="ks">Rp ${fmt(rugi)}</div></div>
    <div class="kpi"><div class="kl">Aset terselamatkan</div><div class="kv t ${nsel?'good':'na'}">${nsel?rp(aset):'-'}</div><div class="ks">${nsel?'Rp '+fmt(aset)+' dari '+fmt(nsel)+' kejadian':'Belum tercatat (data mulai 2023)'}</div></div>
-   <div class="kpi"><div class="kl">Jumlah korban</div><div class="kv">${fmt(kor)}</div><div class="ks">orang</div></div>`;
+   <div class="kpi"><div class="kl">Jumlah korban</div><div class="kv">${fmt(kor)}</div><div class="ks">Meninggal: <b>${fmt(mati)}</b> &middot; Luka: <b>${fmt(luka)}</b>${blm>0?`<br>${fmt(blm)} belum dirinci`:''}</div></div>`;
   drawMonthly(cur);drawDonut(sel(y,o,-1,c));drawLists();drawList();
 }
 function chartDefaults(){Chart.defaults.font.family='Figtree,system-ui,sans-serif';Chart.defaults.font.size=11;Chart.defaults.color=css('--mute')}
