@@ -466,6 +466,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 /* siaga */
 #mod.m-siaga .wrap{max-width:1280px;margin:0 auto}
 #mod.m-siaga td .dn{color:var(--mute);font-weight:400}
+#mod .only-pos,#mod .only-hyd{display:flex;flex-direction:column;gap:14px}#mod.m-hydrant .only-pos,#mod.m-sarana:not(.m-hydrant) .only-hyd,#mod.m-hydrant .kpi.op,#mod.m-sarana:not(.m-hydrant) .kpi.oh{display:none}
 .jkb button{border:1px solid var(--line,#e5e7eb);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;margin-left:4px}.jkb button.on{background:#C2410C;color:#fff;border-color:#C2410C}
 #jkMap .lg{display:none}
 .jkc{fill:none;stroke:#C2410C;stroke-width:.9;stroke-dasharray:3 2;pointer-events:none}.jkd{stroke:#fff;stroke-width:.35}.jkd:hover{stroke:#111;stroke-width:.8}.jkd.j1,.jkl .j1{fill:#9BD3B5}.jkd.j2,.jkl .j2{fill:#F6C76B}.jkd.j3,.jkl .j3{fill:#E8705F}
@@ -676,7 +677,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <div class="eyebrow">PANTAU DAMKAR &middot; Kabupaten Bojonegoro</div>
   <h1 id="h1"></h1>
   <p class="lead" id="lead"></p>
-  <nav class="tabs" role="tablist" aria-label="Pilih modul"><button class="tab" role="tab" id="tab-pemadaman" data-m="pemadaman" aria-selected="false"><b>Pemadaman</b><small>Kebakaran</small></button><button class="tab" role="tab" id="tab-penyelamatan" data-m="penyelamatan" aria-selected="false"><b>Penyelamatan</b><small>Non kebakaran</small></button><button class="tab" role="tab" id="tab-inspeksi" data-m="inspeksi" aria-selected="false"><b>Inspeksi</b><small>Proteksi bangunan</small></button><button class="tab" role="tab" id="tab-pemberdayaan" data-m="pemberdayaan" aria-selected="false"><b>Pemberdayaan</b><small>Edukasi dan sosialisasi</small></button><button class="tab" role="tab" id="tab-odod" data-m="odod" aria-selected="false"><b>ODOD</b><small>One Day One Door</small></button><button class="tab" role="tab" id="tab-sarana" data-m="sarana" aria-selected="false"><b>Pos &amp; Hydrant</b><small>Sarana</small></button><button class="tab" role="tab" id="tab-siaga" data-m="siaga" aria-selected="false"><b>Siap Siaga</b><small>Indeks kecamatan</small></button></nav>
+  <nav class="tabs" role="tablist" aria-label="Pilih modul"><button class="tab" role="tab" id="tab-pemadaman" data-m="pemadaman" aria-selected="false"><b>Pemadaman</b><small>Kebakaran</small></button><button class="tab" role="tab" id="tab-penyelamatan" data-m="penyelamatan" aria-selected="false"><b>Penyelamatan</b><small>Non kebakaran</small></button><button class="tab" role="tab" id="tab-inspeksi" data-m="inspeksi" aria-selected="false"><b>Inspeksi</b><small>Proteksi bangunan</small></button><button class="tab" role="tab" id="tab-pemberdayaan" data-m="pemberdayaan" aria-selected="false"><b>Pemberdayaan</b><small>Edukasi dan sosialisasi</small></button><button class="tab" role="tab" id="tab-odod" data-m="odod" aria-selected="false"><b>ODOD</b><small>One Day One Door</small></button><button class="tab" role="tab" id="tab-sarana" data-m="sarana" aria-selected="false"><b>Pos Damkar</b><small>Jangkauan wilayah</small></button><button class="tab" role="tab" id="tab-hydrant" data-m="hydrant" aria-selected="false"><b>Hydrant</b><small>Sumber air</small></button><button class="tab" role="tab" id="tab-siaga" data-m="siaga" aria-selected="false"><b>Siap Siaga</b><small>Indeks kecamatan</small></button></nav>
 </div></header>
 
 <div id="mod" role="tabpanel"></div>
@@ -696,7 +697,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
       <li><a href="#inspeksi" data-go="inspeksi">Inspeksi bangunan</a></li>
       <li><a href="#pemberdayaan" data-go="pemberdayaan">Pemberdayaan masyarakat</a></li>
       <li><a href="#odod" data-go="odod">ODOD (One Day One Door)</a></li>
-      <li><a href="#sarana" data-go="sarana">Pos &amp; hydrant</a></li>
+      <li><a href="#sarana" data-go="sarana">Pos damkar</a></li><li><a href="#hydrant" data-go="hydrant">Hydrant</a></li>
       <li><a href="#siaga" data-go="siaga">Indeks siap siaga</a></li>
     </ul><button type="button" class="emer" id="fMinta" style="border:0;cursor:pointer;margin-top:10px">Minta data (export)</button></div>
     <div><h3>Tautan</h3><ul id="fLinks"></ul></div>
@@ -1026,7 +1027,31 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 <div class="wrap"><main class="main">
   <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
 
-  <h2 class="sect"><span class="si" id="icPos"></span>Pos damkar</h2>
+<div class="only-pos">
+  <h2 class="sect"><span class="si" id="icPos"></span>Jangkauan wilayah pos (RISPK 2024)</h2>
+  <div class="g g21">
+    <section class="panel">
+      <div class="pt"><h2>Peta jangkauan pos</h2><span class="jkb"><button type="button" data-r="10" class="on">10 km (RISPK)</button><button type="button" data-r="7.5">7,5 km (Permen PU)</button></span></div>
+      <div class="kmap" id="jkMap"></div>
+      <p class="note">Warna desa = jarak garis lurus dari pusat desa ke pos terdekat (belum memperhitungkan jalan, sungai, dan bukit). Lingkaran = radius layanan yang dipilih. Arahkan kursor ke desa untuk melihat jaraknya. Sumber: Rencana Induk Sistem Proteksi Kebakaran (RISPK) Kabupaten Bojonegoro 2024.</p>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Desa terjangkau</h2><span id="subJk"></span></div>
+      <div id="jkSum"></div>
+    </section>
+  </div>
+  <div class="g g11">
+    <section class="panel">
+      <div class="pt"><h2>Cakupan wilayah tiap pos</h2><span>RISPK 2024, Tabel 6.4</span></div>
+      <div class="tw"><table id="tblJk"></table></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Rencana pos baru</h2><span>RISPK 2024, Tabel 6.105</span></div>
+      <div class="tw"><table id="tblJkR"></table></div>
+    </section>
+  </div>
+
+  <h2 class="sect">Pos damkar</h2>
   <div class="g g21">
     <section class="panel">
       <div class="pt"><h2>Peta pos damkar</h2><span>Warna kecamatan = kejadian kebakaran tahun ini</span></div>
@@ -1041,29 +1066,8 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <div class="pt"><h2>Daftar pos damkar</h2><span id="subP"></span></div>
     <div class="tw"><table id="tblP"></table></div>
   </section>
-  <h2 class="sect">Jangkauan pos (RISPK 2024)</h2>
-  <div class="g g21">
-    <section class="panel">
-      <div class="pt"><h2>Peta jangkauan pos</h2><span class="jkb"><button type="button" data-r="10" class="on">10 km (RISPK)</button><button type="button" data-r="7.5">7,5 km (Permen PU)</button></span></div>
-      <div class="kmap" id="jkMap"></div>
-      <p class="note">Warna desa = jarak garis lurus dari pusat desa ke pos terdekat (belum memperhitungkan jalan, sungai, dan bukit). Lingkaran = radius layanan yang dipilih. Arahkan kursor ke desa untuk melihat jaraknya. Sumber: Rencana Induk Sistem Proteksi Kebakaran (RISPK) Kabupaten Bojonegoro 2024.</p>
-    </section>
-    <section class="panel">
-      <div class="pt"><h2>Desa terjangkau</h2><span id="subJk"></span></div>
-      <div id="jkSum"></div>
-    </section>
-  </div>
-  <div class="g g2">
-    <section class="panel">
-      <div class="pt"><h2>Cakupan wilayah tiap pos</h2><span>RISPK 2024, Tabel 6.4</span></div>
-      <div class="tw"><table id="tblJk"></table></div>
-    </section>
-    <section class="panel">
-      <div class="pt"><h2>Rencana pos baru</h2><span>RISPK 2024, Tabel 6.105</span></div>
-      <div class="tw"><table id="tblJkR"></table></div>
-    </section>
-  </div>
-
+</div>
+<div class="only-hyd">
   <h2 class="sect"><span class="si" id="icHyd"></span>Hydrant</h2>
   <div class="g g21">
     <section class="panel">
@@ -1079,6 +1083,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <div class="pt"><h2>Daftar hydrant</h2><span id="subL"></span></div>
     <div class="tw"><table id="tbl"></table></div>
   </section>
+</div>
 </main>
 <footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Data hydrant dari Satu Data; data pos penanganan dari Excel kebakaran.</footer>
 </div>
@@ -1121,8 +1126,9 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 </template>
 
 <script>
-const META={"pemadaman": {"h1": "Pemadaman Kebakaran", "label": "Pemadaman", "sub": "Kebakaran"}, "penyelamatan": {"h1": "Kejadian Non Kebakaran: Penyelamatan", "label": "Penyelamatan", "sub": "Non kebakaran"}, "inspeksi": {"h1": "Inspeksi Sistem Proteksi Kebakaran Bangunan", "label": "Inspeksi", "sub": "Proteksi bangunan"}, "pemberdayaan": {"h1": "Pemberdayaan Masyarakat: Edukasi dan Sosialisasi", "label": "Pemberdayaan", "sub": "Edukasi dan sosialisasi"}, "odod": {"h1": "ODOD: One Day One Door", "label": "ODOD", "sub": "One Day One Door"}, "sarana": {"h1": "Pos Damkar dan Hydrant", "label": "Pos & Hydrant", "sub": "Sarana"}, "siaga": {"h1": "Indeks Daerah Siap Siaga Kebakaran", "label": "Siap Siaga", "sub": "Indeks kecamatan"}};
+const META={"pemadaman": {"h1": "Pemadaman Kebakaran", "label": "Pemadaman", "sub": "Kebakaran"}, "penyelamatan": {"h1": "Kejadian Non Kebakaran: Penyelamatan", "label": "Penyelamatan", "sub": "Non kebakaran"}, "inspeksi": {"h1": "Inspeksi Sistem Proteksi Kebakaran Bangunan", "label": "Inspeksi", "sub": "Proteksi bangunan"}, "pemberdayaan": {"h1": "Pemberdayaan Masyarakat: Edukasi dan Sosialisasi", "label": "Pemberdayaan", "sub": "Edukasi dan sosialisasi"}, "odod": {"h1": "ODOD: One Day One Door", "label": "ODOD", "sub": "One Day One Door"}, "sarana": {"h1": "Pos Damkar dan Jangkauan Wilayah", "label": "Pos Damkar", "sub": "Jangkauan wilayah"}, "hydrant": {"h1": "Hydrant", "label": "Hydrant", "sub": "Sumber air"}, "siaga": {"h1": "Indeks Daerah Siap Siaga Kebakaran", "label": "Siap Siaga", "sub": "Indeks kecamatan"}};
 const MODS={
+hydrant:function(){return MODS.sarana()},
 pemadaman:function(){
 
 /*@@DATA:pemadaman@@*/
@@ -1849,10 +1855,10 @@ function render(){
   const pr=P?P.rows.filter(r=>r[0]===y&&r[11]>=0):[],pc={};pr.forEach(r=>pc[r[11]]=(pc[r[11]]||0)+1);
   const topI=Object.keys(pc).sort((a,b)=>pc[b]-pc[a])[0];
   $('kpis').innerHTML=`
-   <div class="kpi hero"><div class="kl">Pos damkar</div><div class="kv">${fmt(pa.length)}</div><div class="ks">pos aktif tahun ${y}</div></div>
-   <div class="kpi"><div class="kl">Pos tersibuk</div><div class="kv t">${topI!=null?'Pos '+esc(POS[topI][0]):'-'}</div><div class="ks">${topI!=null?fmt(pc[topI])+' kejadian, '+pct(pc[topI],pr.length)+' dari kejadian yang tercatat pos-nya':'Pos penanganan tercatat mulai 2025'}</div></div>
-   <div class="kpi"><div class="kl">Hydrant tercatat</div><div class="kv">${fmt(nh)}</div><div class="ks">di ${new Set(hy.map(r=>r[1])).size} kecamatan${hyY!==y?' (data '+hyY+')':''}</div></div>
-   <div class="kpi"><div class="kl">Hydrant rusak</div><div class="kv ${rus?'bad':'good'}">${fmt(rus)}</div><div class="ks">${hy.some(r=>r[5])?pct(rus,nh)+' dari hydrant tercatat':'Kondisi belum tercatat'}</div></div>`;
+   <div class="kpi hero op"><div class="kl">Pos damkar</div><div class="kv">${fmt(pa.length)}</div><div class="ks">pos aktif tahun ${y}</div></div>
+   <div class="kpi op"><div class="kl">Pos tersibuk</div><div class="kv t">${topI!=null?'Pos '+esc(POS[topI][0]):'-'}</div><div class="ks">${topI!=null?fmt(pc[topI])+' kejadian, '+pct(pc[topI],pr.length)+' dari kejadian yang tercatat pos-nya':'Pos penanganan tercatat mulai 2025'}</div></div>
+   <div class="kpi hero oh"><div class="kl">Hydrant tercatat</div><div class="kv">${fmt(nh)}</div><div class="ks">di ${new Set(hy.map(r=>r[1])).size} kecamatan${hyY!==y?' (data '+hyY+')':''}</div></div>
+   <div class="kpi oh"><div class="kl">Hydrant rusak</div><div class="kv ${rus?'bad':'good'}">${fmt(rus)}</div><div class="ks">${hy.some(r=>r[5])?pct(rus,nh)+' dari hydrant tercatat':'Kondisi belum tercatat'}</div></div>`;
   // ---- peta pos: warna = kejadian kebakaran per kecamatan tahun ini
   const kc={};if(P)P.rows.filter(r=>r[0]===y).forEach(r=>{const n=tc(P.kec[r[2]]);kc[n]=(kc[n]||0)+1});
   kecMap($('posMap'),Object.keys(kc).map(n=>({n,v:kc[n]})),null,null,{unit:'kejadian kebakaran'});
@@ -1952,8 +1958,8 @@ return{render:()=>render(),destroy:()=>{}};
   const host=document.getElementById('mod');let cur=null,name=null;
   function mount(k){
     if(cur){try{cur.destroy()}catch(e){}cur=null}
-    name=k;document.documentElement.dataset.mod=k;host.className='m-'+k;host.innerHTML='';
-    host.appendChild(document.getElementById('t-'+k).content.cloneNode(true));
+    name=k;const kb=k==='hydrant'?'sarana':k;document.documentElement.dataset.mod=kb;host.className='m-'+kb+(kb!==k?' m-'+k:'');host.innerHTML='';
+    host.appendChild(document.getElementById('t-'+kb).content.cloneNode(true));
     document.getElementById('h1').textContent=META[k].h1;
     document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.m===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
     host.setAttribute('aria-labelledby','tab-'+k);

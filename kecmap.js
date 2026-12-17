@@ -99,7 +99,7 @@
   window.desaAll = function () { var I = index(); return I ? I.byKey : {}; };
   var STEPS = [18, 38, 58, 78, 100];
   var ICON = {
-    pos: 'M12 3.2l7.5 5.6v10.4c0 .6-.4 1-1 1h-4.3v-5.2H9.8v5.2H5.5c-.6 0-1-.4-1-1V8.8z',
+    pos: 'M2.5 9h11.5v7.2H2.5zM14.8 10.6h3.6l3.1 3.3v2.3h-6.7zM3 6.4h10.4v1.3H3zM4.2 7.7h1.1v1.3H4.2zM11.2 7.7h1.1v1.3h-1.1zM5.6 17.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0-3.8 0zM15.6 17.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0-3.8 0z',
     hyd: 'M9.5 3.5h5v1.8h-5zM8.3 6h7.4v2H8.3zM9.2 8.6h5.6v9.6H9.2zM6 11h3v3.2H6zM15 11h3v3.2h-3zM7.5 18.8h9v1.9h-9z'
   };
   window.iconSvg = function (k, c) { return '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-3px;margin-right:5px"><path fill="' + (c || 'currentColor') + '" d="' + ICON[k] + '"/></svg>'; };
