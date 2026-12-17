@@ -466,6 +466,8 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 /* siaga */
 #mod.m-siaga .wrap{max-width:1280px;margin:0 auto}
 #mod.m-siaga td .dn{color:var(--mute);font-weight:400}
+.jkb button{border:1px solid var(--line,#e5e7eb);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;margin-left:4px}.jkb button.on{background:#C2410C;color:#fff;border-color:#C2410C}
+.jkc{fill:rgba(194,65,12,.13);stroke:#C2410C;stroke-width:.8;stroke-dasharray:3 2;pointer-events:none}.jkx{fill:#B42318;opacity:.75;pointer-events:none}
 #mod.m-siaga .filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
   margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
 #mod.m-siaga .filters .in{max-width:1280px;margin:0 auto;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
@@ -1037,6 +1039,28 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <div class="pt"><h2>Daftar pos damkar</h2><span id="subP"></span></div>
     <div class="tw"><table id="tblP"></table></div>
   </section>
+  <h2 class="sect">Jangkauan pos (RISPK 2024)</h2>
+  <div class="g g21">
+    <section class="panel">
+      <div class="pt"><h2>Peta jangkauan pos</h2><span class="jkb"><button type="button" data-r="10" class="on">10 km (RISPK)</button><button type="button" data-r="7.5">7,5 km (Permen PU)</button></span></div>
+      <div class="kmap" id="jkMap"></div>
+      <p class="note">Lingkaran = radius layanan tiap pos (garis lurus, belum memperhitungkan jalan, sungai, dan bukit). Titik merah = pusat desa di luar jangkauan. Sumber: Rencana Induk Sistem Proteksi Kebakaran (RISPK) Kabupaten Bojonegoro 2024.</p>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Desa terjangkau</h2><span id="subJk"></span></div>
+      <div id="jkSum"></div>
+    </section>
+  </div>
+  <div class="g g2">
+    <section class="panel">
+      <div class="pt"><h2>Cakupan wilayah tiap pos</h2><span>RISPK 2024, Tabel 6.4</span></div>
+      <div class="tw"><table id="tblJk"></table></div>
+    </section>
+    <section class="panel">
+      <div class="pt"><h2>Rencana pos baru</h2><span>RISPK 2024, Tabel 6.105</span></div>
+      <div class="tw"><table id="tblJkR"></table></div>
+    </section>
+  </div>
 
   <h2 class="sect"><span class="si" id="icHyd"></span>Hydrant</h2>
   <div class="g g21">
@@ -1773,6 +1797,29 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
 const tc=s=>String(s||'').toLowerCase().replace(/(^|[\s\/(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
 const KOND=['-','Baik','Rusak'];
+// Jangkauan pos menurut RISPK Kabupaten Bojonegoro 2024 (Bab VI). Batas layanan 10 km (analisis RISPK); standar Permen PU 20/2009 = 7,5 km.
+const RISPK_CAK={Kota:'Bojonegoro, sebagian Dander, sebagian Kalitidu, Kapas, sebagian Trucuk',Padangan:'Padangan, sebagian Gayam, Kalitidu, Kasiman, Kedewan, Malo, Ngraho, Purwosari, Tambakrejo',Baureno:'Baureno, sebagian Kanor, Kepohbaru, Sumberrejo',Temayang:'Temayang, sebagian Bubulan, Dander, Gondang, Kapas, Sugihwaras, Sukosewu',Ngambon:'Ngambon, sebagian Bubulan, Gayam, Ngasem, Purwosari, Sekar, Tambakrejo',Kedungadem:'Kedungadem, sebagian Kepohbaru, Sumberrejo, Sugihwaras',Sekar:'Sekar, sebagian Bubulan, Gondang, Ngambon, Ngasem',Sumberrejo:'Sumberrejo, sebagian Balen, Baureno, Kapas, Kanor',Ngraho:'Ngraho, sebagian Margomulyo, Padangan, Tambakrejo',Ngasem:'Ngasem, sebagian Bubulan, Dander, Gayam, Purwosari, Tambakrejo'};
+const RISPK_BARU=[['Gondang','Gondang, sebagian Bubulan, Sekar, Temayang'],['Malo','Malo, sebagian Gayam, Kalitidu, Kasiman, Kedewan, Trucuk'],['Tambakrejo','Tambakrejo, sebagian Margomulyo, Ngambon, Ngraho, Purwosari, Sekar'],['Kanor','Kanor, sebagian Baureno, Kepohbaru, Sumberrejo'],['Dander','Dander, sebagian Bubulan, Kalitidu, Kapas, Ngasem, Sukosewu, Temayang'],['Trucuk','Trucuk, sebagian Bojonegoro, Dander, Kalitidu, Malo'],['Sugihwaras','Sugihwaras, sebagian Kedungadem, Temayang'],['Kasiman','Kasiman, sebagian Kedewan, Malo, Padangan'],['Margomulyo','Margomulyo, sebagian Ngraho, Tambakrejo'],['Sukosewu','Sukosewu, sebagian Balen, Dander, Kapas, Kedungadem, Sugihwaras, Sumberrejo, Temayang']];
+let JKR=10,JKP=[];
+function renderJk(pa){
+  if(pa)JKP=pa.filter(p=>p[2]!=null);
+  const el=$('jkMap');if(!el||!window.DESA_GEO)return;
+  kecMap(el,[],null,null,{unit:'kejadian'});
+  const pj=DESA_GEO.proj,r=JKR/110.574*pj[3],svg=el.querySelector('svg');
+  const ps=JKP.map(p=>geoXY(p[3],p[2]));
+  const ds=Object.values(desaAll()).map(o=>({k:o.key.split('|')[0],n:o.n,x:(o.bb[0]+o.bb[2])/2,y:(o.bb[1]+o.bb[3])/2}));
+  const luar=ds.filter(d=>!ps.some(q=>Math.hypot(d.x-q[0],d.y-q[1])<=r));
+  if(svg)svg.insertAdjacentHTML('beforeend',ps.map(q=>`<circle class="jkc" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r.toFixed(1)}"/>`).join('')+luar.map(d=>`<circle class="jkx" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="1.6"/>`).join(''));
+  addMarks(el,JKP.map(p=>({lat:p[2],lon:p[3],cls:'pos',label:'Pos '+p[0],text:p[0]})));
+  const n=ds.length,mas=n-luar.length,bk={};luar.forEach(d=>{const k=tc(d.k);bk[k]=(bk[k]||0)+1});
+  const top=Object.keys(bk).sort((a,b)=>bk[b]-bk[a]);
+  $('subJk').textContent='radius '+String(JKR).replace('.',',')+' km';
+  $('jkSum').innerHTML=`<div class="kpi"><div class="kl">Desa dalam jangkauan</div><div class="kv">${fmt(mas)} <small style="font-size:.5em;font-weight:500">dari ${fmt(n)}</small></div><div class="ks">${pct(mas,n)} desa berada &le; ${String(JKR).replace('.',',')} km dari pos terdekat</div></div>`+
+   (top.length?'<p class="note" style="margin-top:10px"><b>Kecamatan dengan desa di luar jangkauan terbanyak:</b></p>'+top.slice(0,8).map(k=>bar(k,bk[k],luar.length,bk[top[0]],'#B42318')).join(''):'');
+  $('tblJk').innerHTML='<thead><tr><th>Pos</th><th>Cakupan wilayah kecamatan</th></tr></thead><tbody>'+JKP.map(p=>`<tr><td class="nk">Pos ${esc(p[0])}</td><td>${esc(RISPK_CAK[p[0]]||'-')}</td></tr>`).join('')+'</tbody>';
+  $('tblJkR').innerHTML='<thead><tr><th>WMK / pos rencana</th><th>Cakupan wilayah kecamatan</th></tr></thead><tbody>'+RISPK_BARU.map(x=>`<tr><td class="nk">${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')+'</tbody>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.jkb button');if(!b)return;JKR=+b.dataset.r;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderJk();});
 const gm=(la,lo)=>`<a class="gm" href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">Buka di Google Maps &#8599;</a>`;
 function setYear(y){st.y=y;render()}
 function build(){
@@ -1809,6 +1856,7 @@ function render(){
     pa.map(p=>{const i=POS.indexOf(p),rs=pr.filter(r=>r[11]===i),k={};rs.forEach(r=>{const n=tc(P.kec[r[2]]);k[n]=(k[n]||0)+1});
       const top=Object.keys(k).sort((a,b)=>k[b]-k[a]).slice(0,3).map(n=>n+' ('+k[n]+')').join(', ');
       return `<tr><td class="nk">Pos ${esc(p[0])}</td><td>${esc(p[1])}</td><td>${p[4]||'-'}</td><td class="r">${pr.length?fmt(rs.length):'-'}</td><td class="r">${pr.length?pct(rs.length,pr.length):'-'}</td><td>${esc(top||'-')}</td><td>${/^https:\/\/maps\.app\.goo\.gl\/\w+$/.test(p[5]||'')?`<a class="gm" href="${p[5]}" target="_blank" rel="noopener">Buka di Google Maps &#8599;</a>`:'-'}</td></tr>`}).join('')+'</tbody>';
+  renderJk(pa);
   // ---- peta hydrant
   const hk={};hy.forEach(r=>hk[r[1]]=(hk[r[1]]||0)+r[6]);
   const items=Object.keys(hk).map(n=>({n,v:hk[n]})).sort((a,b)=>b.v-a.v);
