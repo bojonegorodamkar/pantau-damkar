@@ -4,16 +4,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612171311">
-<script src="soft.js?v=202612171311"></script>
-<script src="config.js?v=202612171311"></script>
-<script src="embedded.js?v=202612171311"></script>
-<script src="entries.js?v=202612171311"></script>
-<script src="kecmap_geo.js?v=202612171311"></script>
-<script src="kecmap.js?v=202612171311"></script>
-<script src="desa_geo.js?v=202612171311"></script>
-<script src="wilayah.js?v=202612171311"></script>
-<script src="icons.js?v=202612171311"></script>
+<link rel="stylesheet" href="soft.css?v=202612171356">
+<script src="soft.js?v=202612171356"></script>
+<script src="config.js?v=202612171356"></script>
+<script src="embedded.js?v=202612171356"></script>
+<script src="entries.js?v=202612171356"></script>
+<script src="kecmap_geo.js?v=202612171356"></script>
+<script src="kecmap.js?v=202612171356"></script>
+<script src="desa_geo.js?v=202612171356"></script>
+<script src="wilayah.js?v=202612171356"></script>
+<script src="icons.js?v=202612171356"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -1807,10 +1807,10 @@ function render(){
   $('subPB').textContent=pr.length?fmt(pr.length)+' kejadian tercatat pos-nya':'';
   $('posBars').innerHTML=pr.length?pb.map(x=>bar(x.n,x.v,pr.length,mxp,'#C2410C')).join(''):'<p class="note">Pos yang menangani tercatat mulai 2025. Pilih tahun 2025 atau 2026.</p>';
   $('subP').textContent=pa.length+' pos';
-  $('tblP').innerHTML='<thead><tr><th>Pos</th><th>Kecamatan</th><th>Aktif sejak</th><th class="r">Kejadian ditangani</th><th class="r">Porsi</th><th>Wilayah terbanyak</th></tr></thead><tbody>'+
+  $('tblP').innerHTML='<thead><tr><th>Pos</th><th>Kecamatan</th><th>Aktif sejak</th><th class="r">Kejadian ditangani</th><th class="r">Porsi</th><th>Wilayah terbanyak</th><th>Lokasi</th></tr></thead><tbody>'+
     pa.map(p=>{const i=POS.indexOf(p),rs=pr.filter(r=>r[11]===i),k={};rs.forEach(r=>{const n=tc(P.kec[r[2]]);k[n]=(k[n]||0)+1});
       const top=Object.keys(k).sort((a,b)=>k[b]-k[a]).slice(0,3).map(n=>n+' ('+k[n]+')').join(', ');
-      return `<tr><td class="nk">Pos ${esc(p[0])}</td><td>${esc(p[1])}</td><td>${p[4]||'-'}</td><td class="r">${pr.length?fmt(rs.length):'-'}</td><td class="r">${pr.length?pct(rs.length,pr.length):'-'}</td><td>${esc(top||'-')}</td></tr>`}).join('')+'</tbody>';
+      return `<tr><td class="nk">Pos ${esc(p[0])}</td><td>${esc(p[1])}</td><td>${p[4]||'-'}</td><td class="r">${pr.length?fmt(rs.length):'-'}</td><td class="r">${pr.length?pct(rs.length,pr.length):'-'}</td><td>${esc(top||'-')}</td><td>${/^https:\/\/maps\.app\.goo\.gl\/\w+$/.test(p[5]||'')?`<a class="gm" href="${p[5]}" target="_blank" rel="noopener">Buka di Google Maps &#8599;</a>`:'-'}</td></tr>`}).join('')+'</tbody>';
   // ---- peta hydrant
   const hk={};hy.forEach(r=>hk[r[1]]=(hk[r[1]]||0)+r[6]);
   const items=Object.keys(hk).map(n=>({n,v:hk[n]})).sort((a,b)=>b.v-a.v);

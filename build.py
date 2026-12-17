@@ -262,7 +262,8 @@ def build_sarana(seed):
         m = p[p["pos"].str.strip().str.lower() == n.lower()]
         r = m.iloc[0] if len(m) else None
         pos.append([n, POS_KEC.get(n, n), None if r is None else round(float(r["lat"]), 6),
-                    None if r is None else round(float(r["long"]), 6), None if r is None else int(r["aktif_sejak"])])
+                    None if r is None else round(float(r["long"]), 6), None if r is None else int(r["aktif_sejak"]),
+                    None if r is None or blank(r.get("maps")) else clean(r["maps"])])
     h = pd.read_excel(F_HYDRANT)
     norm = lambda s: re.sub(r"\b(hidran|hydrant|depan|jl|raya)\b|[^a-z ]", " ", str(s).lower()).split()
     known = []
