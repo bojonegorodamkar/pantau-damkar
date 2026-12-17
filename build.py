@@ -173,7 +173,9 @@ def build_pemadaman(seed):
             kec.get(clean(r[c["kec"]]).upper()), desa.get(clean(r[c["desa"]])),
             obj.get(clean(r[c["obj"]])), peny.get(clean(r[c["peny"]])), giat.get(clean(r[c["giat"]])),
             num(r[c["rugi"]]), num(r[c["korban"]]), 1 if rt == "ya" else 2 if rt == "tidak" else 0,
-            round(num(r[c["sel"]])), pos_idx(r[c["pos"]]), num(r[c["luka"]]), num(r[c["jiwa"]]),
+            round(num(r[c["sel"]])), pos_idx(r[c["pos"]]),
+            # aturan user 17 Des 2026: korban yang tidak tercatat meninggal = luka
+            max(num(r[c["luka"]]), num(r[c["korban"]]) - num(r[c["jiwa"]])), num(r[c["jiwa"]]),
         ])
     return dict(kec=kec.items, desa=desa.items, obj=obj.items, peny=peny.items, giat=giat.items, pos=POS, rows=rows)
 
