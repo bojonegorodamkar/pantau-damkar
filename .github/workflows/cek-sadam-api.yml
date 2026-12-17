@@ -12,6 +12,8 @@ jobs:
         env:
           SADAM_TOKEN: ${{ secrets.SADAM_TOKEN }}
         run: |
+          curl -sS -m 30 -o /dev/null -w "curl tanpa token: %{http_code}\n" https://sadam.bojonegorokab.go.id/api/v1/pos || echo "curl gagal"
+          curl -sS -m 30 -o /dev/null -w "curl beranda: %{http_code}\n" https://sadam.bojonegorokab.go.id/ || echo "curl beranda gagal"
           python3 - <<'EOF'
           import json, os, urllib.request
           tok = os.environ.get("SADAM_TOKEN", "")
@@ -24,7 +26,7 @@ jobs:
                   with urllib.request.urlopen(req, timeout=60) as r:
                       j = json.load(r)
               except Exception as e:
-                  print(f"{ep}: GAGAL {type(e).__name__} {getattr(e, 'code', '')}")
+                  print(f"{ep}: GAGAL {type(e).__name__} {getattr(e, 'code', '')} {str(getattr(e, 'reason', e))[:150]}")
                   continue
               meta = {k: (v if isinstance(v, (int, float, bool)) else type(v).__name__) for k, v in j.items()} if isinstance(j, dict) else type(j).__name__
               data = j.get("data") if isinstance(j, dict) else j
