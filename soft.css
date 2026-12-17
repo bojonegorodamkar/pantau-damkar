@@ -28,9 +28,11 @@ html.soft .top{background:linear-gradient(120deg,color-mix(in srgb,var(--brand) 
 html.soft .eyebrow{color:var(--brand-d)}
 html.soft .lead{color:var(--mute)}
 html.soft .hlogo span{color:var(--ink)}
-html.soft .tab{background:rgba(255,255,255,.55);color:var(--mute);border-radius:14px 14px 0 0}
-html.soft .tab:hover{background:rgba(255,255,255,.85);color:var(--ink)}
-html.soft .tab[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 -4px 14px rgba(201,96,78,.08)}
+html.soft .tab{background:rgba(255,255,255,.72);color:#4b4f5c;border:1px solid rgba(60,40,50,.10);border-bottom:0;border-radius:14px 14px 0 0}
+html.soft .tab b{color:#2a2d36}
+html.soft .tab:hover{background:#fff;color:var(--ink)}
+html.soft .tab[aria-selected=true]{background:#fff;color:var(--ink);border-color:color-mix(in srgb,var(--brand) 35%,transparent);box-shadow:inset 0 3px 0 var(--brand),0 -6px 16px rgba(60,30,40,.10)}
+html.soft .tab[aria-selected=true] b{color:var(--brand-d,var(--brand))}
 html.soft .tab:focus-visible{outline-color:var(--brand)}
 
 /* filter */
