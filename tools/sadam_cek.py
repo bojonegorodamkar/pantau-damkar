@@ -33,3 +33,10 @@ for ep, cat in [("kebakaran", ["tahun", "kecamatan", "objek_kebakaran", "penyeba
         if c in D[0]:
             L = [len(str(d.get(c) or "")) for d in D]
             print(f"  [{c}] panjang teks (tidak dicetak): kosong={sum(1 for x in L if x == 0)} median={sorted(L)[len(L)//2]} maks={max(L)}")
+
+# Keterangan penyelamatan yang panjang: cetak id, tanggal, panjang saja (isi tidak dicetak).
+D = get("non-kebakaran", limit=100000)["data"]
+pj = sorted(((len(str(d.get("keterangan") or "")), d.get("id"), d.get("tgl_kejadian")) for d in D), reverse=True)
+print("\n### keterangan non-kebakaran > 150 karakter:", sum(1 for x in pj if x[0] > 150))
+for n, i, t in pj[:25]:
+    if n > 150: print(f"  id={i} tgl={t} panjang={n}")
