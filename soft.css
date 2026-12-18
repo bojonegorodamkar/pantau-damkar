@@ -146,3 +146,9 @@ html.soft:root[data-mod="siaga"]{--brand:#2E7D4F;--brand-d:#1E5C39;--brand-l:#E1
   html.soft #mod.m-pemadaman #tbl td[data-l]{display:contents}
   html.soft #mod.m-pemadaman #tbl td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:11px}
 }
+@media (max-width:640px){
+  html.soft #mod.m-pemadaman #tbl{min-width:0!important;table-layout:auto}
+  html.soft #mod.m-pemadaman #tbl tr{grid-template-columns:72px minmax(0,1fr)}
+  html.soft #mod.m-pemadaman #tbl td,html.soft #mod.m-pemadaman #tbl td *{white-space:normal!important;overflow-wrap:anywhere;max-width:none}
+  html.soft #mod.m-pemadaman #tbl .chip{display:inline-flex;align-items:center;justify-self:start}
+}
