@@ -27,6 +27,10 @@ PENYELAMATAN_KAT = {  # sama dengan build.py
     "Penanganan Korban Tersengat Listrik": "Evakuasi Korban", "Evakuasi Korban Bunuh Diri": "Evakuasi Korban",
 }
 
+# Id jenis di data SADAM yang tidak ada di daftar /jenis-penyelamatan (dicatat untuk diperbaiki di SADAM, 18 Des 2026).
+# Sementara ditebak dari kecocokan dengan data Excel lama: 16, 17 = Tawon; 5 = Hewan Lain; 11 = Evakuasi Korban; lainnya Lain-lain.
+JENIS_TANPA_NAMA = {"16": "Tawon", "17": "Tawon", "5": "Hewan Lain", "11": "Evakuasi Korban"}
+
 PLAT = re.compile(r"(?:(?i:no\s?pol|no)\.?\s*:?\s*)?(?<![A-Za-z0-9])[A-Z]{1,2}\s?\d{1,4}\s?[A-Z]{1,3}(?![A-Za-z0-9])")
 PLAT_KATA = re.compile(r"(?i:no\s?pol|no)\.?\s*:?\s*(?=\[nopol\])")
 NIK = re.compile(r"(?<!\d)\d{16}(?!\d)")
@@ -150,7 +154,7 @@ def tarik_penyelamatan(old):
     DATA = get("non-kebakaran")
     for d in DATA:
         j = jenis.get(str(d.get("jenis")), "")
-        kat = PENYELAMATAN_KAT.get(j)
+        kat = PENYELAMATAN_KAT.get(j) or JENIS_TANPA_NAMA.get(str(d.get("jenis")))
         if not kat:
             tak_dikenal.add(j or "(id %s tanpa nama)" % d.get("jenis"))
             kat = "Lain-lain"
@@ -174,6 +178,13 @@ def tarik_penyelamatan(old):
                    kats_desa.get(nama(d.get("desa"), "desa", "nama_desa", "desa_nama").title(), -1))
             for k in lama.get(key, ["?"]):
                 tebak.setdefault(j, {}); tebak[j][k] = tebak[j].get(k, 0) + 1
+        ids = {}
+        for d in DATA:
+            j = str(d.get("jenis"))
+            if not (j in jenis and jenis[j] in PENYELAMATAN_KAT):
+                ids.setdefault(j, []).append(f'{d.get("id")}:{ymd(d.get("tgl_kejadian"))}')
+        for j, v in sorted(ids.items()):
+            print(f"   ID_JENIS {j}: " + " ".join(sorted(v, key=lambda x: x.split(":")[1])))
         for j, c in sorted(tebak.items()):
             print(f"   jenis id {j} ({jenis.get(j) or 'tanpa nama'}): cocok ke data lama {dict(sorted(c.items(), key=lambda x: -x[1])[:4])}")
     rows.sort(key=lambda x: x[0])
