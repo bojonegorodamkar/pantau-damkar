@@ -116,3 +116,22 @@ html.soft #mod .sect{display:flex;align-items:center;gap:10px;font:800 20px Figt
 #mod .tag.good{background:var(--good-bg);color:var(--good)}#mod .tag.bad{background:var(--bad-bg);color:var(--bad)}
 html.soft #mod .bl.scroll{overflow-x:hidden}
 html.soft:root[data-mod="siaga"]{--brand:#2E7D4F;--brand-d:#1E5C39;--brand-l:#E1F2E7;--g2:#93D0A8;--h1:#CDEBD8;--h2:#93D0A8;--h3:#4FA873;--h4:#2E7D4F}
+
+/* ---- Tampilan HP (18 Des 2026) ---- */
+@media (max-width:640px){
+  html.soft #mod .filters{position:static;padding:10px 0}
+  html.soft #mod .filters .in{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:0 12px}
+  html.soft #mod .filters .fg{flex-direction:column;align-items:stretch;gap:3px;min-width:0}
+  html.soft #mod .filters .fg:first-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}
+  html.soft #mod .filters select{width:100%;max-width:none}
+  html.soft #mod .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  html.soft #mod .kpi{padding:10px 12px}
+  html.soft #mod .kpi.hero{grid-column:1/-1}
+  html.soft #mod .kv{font-size:24px}
+  html.soft #mod .kv.t{font-size:17px}
+  html.soft #mod .ks{font-size:11px}
+  html.soft #mod .wrap{padding-left:10px;padding-right:10px}
+  html.soft #mod .panel{padding:12px}
+  html.soft #mod .pt{flex-wrap:wrap;gap:4px 8px}
+  html.soft #mod table{font-size:12px}
+}
