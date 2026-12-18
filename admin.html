@@ -101,14 +101,16 @@ td.act{white-space:nowrap}td.act button{padding:4px 9px;font-size:13px}
         Habis input atau edit di SADAM dan ingin langsung tampil? Tekan tombol di bawah.</div>
       <div id="sdInfo" class="small">Memuat status…</div>
       <div class="row" style="margin-top:12px">
-        <a class="btn" id="btnSync" style="background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;text-decoration:none" href="https://github.com/bojonegorodamkar/pantau-damkar/actions/workflows/tarik-sadam.yml" target="_blank" rel="noopener">Sinkronkan sekarang ↗</a>
+        <select id="sdModul" aria-label="Modul yang disinkronkan">
+          <option value="odod kebakaran penyelamatan">ODOD, kebakaran, penyelamatan</option>
+          <option value="inspeksi">Inspeksi</option>
+          <option value="odod kebakaran penyelamatan inspeksi">Semua (termasuk inspeksi)</option>
+        </select>
+        <button id="btnSync" class="primary" type="button">Sinkronkan sekarang</button>
         <button id="btnSdCek" type="button">Cek status</button>
       </div>
-      <ol class="small" style="margin:10px 0 0 18px;padding:0">
-        <li>Halaman GitHub terbuka (masuk sebagai <b>bojonegorodamkar</b>).</li>
-        <li>Klik <b>Run workflow</b> di kanan, pilih modul, lalu klik tombol hijau <b>Run workflow</b>.</li>
-        <li>Tunggu ±1–2 menit, lalu tekan <b>Cek status</b> di sini. Dashboard berubah setelah status "berhasil".</li>
-      </ol>
+      <div id="sdMsg" class="small" style="margin-top:8px"></div>
+      <div class="small" style="margin-top:8px;color:var(--mute)">Kalau tombol gagal: buka <a href="https://github.com/bojonegorodamkar/pantau-damkar/actions/workflows/tarik-sadam.yml" target="_blank" rel="noopener">halaman tarik di GitHub</a> lalu klik <b>Run workflow</b>.</div>
     </div>
     <div id="cards"></div>
   </div>
@@ -726,6 +728,22 @@ async function backup(){
 }
 $('btnBackup').addEventListener('click',backup);
 $('btnSdCek').addEventListener('click',sadamStatus);
+// Sinkron sekali klik: fungsi Supabase "sync-sadam" (khusus admin) menjalankan workflow GitHub "Tarik data SADAM".
+$('btnSync').addEventListener('click',async()=>{
+  const b=$('btnSync'),m=$('sdMsg'); b.disabled=true; m.innerHTML='Mengirim perintah…';
+  try{
+    const {data,error}=await sb.functions.invoke('sync-sadam',{body:{modul:$('sdModul').value}});
+    if(error||!data||!data.ok){
+      let p=(data&&data.pesan)||''; try{ if(!p&&error&&error.context) p=(await error.context.json()).pesan||''; }catch(e){}
+      m.innerHTML='<span style="color:var(--bad)">Gagal: '+esc(p||(error&&error.message)||'tidak diketahui')+'</span>'; b.disabled=false; return;
+    }
+    m.innerHTML='✅ Tarikan dimulai. Tunggu ±1–2 menit; status diperbarui otomatis.';
+    let n=0; const t=setInterval(async()=>{ n++; await sadamStatus(); const tx=$('sdInfo').textContent;
+      if(n>=12||(n>=2&&/berhasil|gagal/.test(tx))){ clearInterval(t); b.disabled=false;
+        m.innerHTML=/berhasil/.test(tx)?'✅ Selesai. Dashboard sudah memakai data terbaru (muat ulang dashboard).':/gagal/.test(tx)?'<span style="color:var(--bad)">Tarikan gagal. Coba lagi atau kabari pengelola.</span>':'Masih berjalan, tekan Cek status sebentar lagi.'; }
+    },15000);
+  }catch(e){ m.innerHTML='<span style="color:var(--bad)">Gagal: '+esc(e.message)+'</span>'; b.disabled=false; }
+});
 
 /* ============ Login ============ */
 function show(v){ ['vLogin','vApp'].forEach(x=>$(x).classList.toggle('hide',x!==v)); $('btnOut').classList.toggle('hide',v!=='vApp'); }
