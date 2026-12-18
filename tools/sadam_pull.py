@@ -146,7 +146,9 @@ def tarik_penyelamatan(old):
     jenis = {str(j.get("mdl_id")): clean(j.get("mdl_nama")) for j in get("jenis-penyelamatan")}
     kats, kecs, desas, names = Daftar(old["kats"]), Daftar(old["kecs"], "title"), Daftar(old["desas"], "title"), Daftar(old["names"])
     tak_dikenal, rows = set(), []
-    for d in get("non-kebakaran"):
+    kats_desa = {v: i for i, v in enumerate(old["desas"])}
+    DATA = get("non-kebakaran")
+    for d in DATA:
         j = jenis.get(str(d.get("jenis")), "")
         kat = PENYELAMATAN_KAT.get(j)
         if not kat:
@@ -159,6 +161,21 @@ def tarik_penyelamatan(old):
                      kecs.get(nama(d.get("kecamatan"), "kecamatan").title(), -1),
                      desas.get(nama(d.get("desa"), "desa", "nama_desa", "desa_nama").title(), -1),
                      names.get(judul)])
+    if "--coba" in sys.argv:  # tebak nama jenis tanpa nama: cocokkan tanggal+kecamatan+desa ke data lama
+        lama = {}
+        for r in old["rows"]:
+            lama.setdefault((r[0], r[2], r[3]), []).append(old["kats"][r[1]])
+        tebak = {}
+        for d in DATA:
+            j = str(d.get("jenis"))
+            if j in jenis and jenis[j] in PENYELAMATAN_KAT:
+                continue
+            key = (ymd(d.get("tgl_kejadian")), old["kecs"].index(nama(d.get("kecamatan"), "kecamatan").title()) if nama(d.get("kecamatan"), "kecamatan").title() in old["kecs"] else -1,
+                   kats_desa.get(nama(d.get("desa"), "desa", "nama_desa", "desa_nama").title(), -1))
+            for k in lama.get(key, ["?"]):
+                tebak.setdefault(j, {}); tebak[j][k] = tebak[j].get(k, 0) + 1
+        for j, c in sorted(tebak.items()):
+            print(f"   jenis id {j} ({jenis.get(j) or 'tanpa nama'}): cocok ke data lama {dict(sorted(c.items(), key=lambda x: -x[1])[:4])}")
     rows.sort(key=lambda x: x[0])
     return dict(kats=kats.items, kecs=kecs.items, desas=desas.items, names=names.items, rows=rows), \
         {"jenis tidak dikenal (masuk Lain-lain)": sorted(tak_dikenal), "kecamatan": kecs.baru}
