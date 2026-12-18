@@ -161,9 +161,9 @@ def build_pemadaman(seed):
         obj=col(df, "kategori"), peny=col(df, "penyebab kebakaran"), giat=col(df, "Giat Kejadian"),
         rugi=col(df, "Jumlah Kerugian"), korban=col(df, "Jumlah Korban"), rt=col(df, "respontime (ya"),
         sel=col(df, "Nilai Aset yang Terselamatkan"), pos=col(df, "Pos"),
-        luka=col(df, "Korban Luka"), jiwa=col(df, "Korban Jiwa"),
+        luka=col(df, "Korban Luka"), jiwa=col(df, "Korban Jiwa"), sid=col(df, "id SADAM"),
     )
-    rows = []
+    rows, korban = [], {}
     for _, r in df.iterrows():
         if blank(r[c["th"]]):
             continue
@@ -177,6 +177,11 @@ def build_pemadaman(seed):
             # aturan user 17 Des 2026: korban yang tidak tercatat meninggal = luka
             max(num(r[c["luka"]]), num(r[c["korban"]]) - num(r[c["jiwa"]])), num(r[c["jiwa"]]),
         ])
+        # SADAM belum punya isian korban: angka korban tetap dari Excel, dicocokkan lewat id SADAM (dipakai tools/sadam_pull.py).
+        if not blank(r[c["sid"]]) and (num(r[c["korban"]]) or num(r[c["luka"]]) or num(r[c["jiwa"]])):
+            korban[str(int(num(r[c["sid"]])))] = [num(r[c["korban"]]), num(r[c["luka"]]), num(r[c["jiwa"]])]
+    with open(os.path.join(BASE, "tools", "korban_sadam.json"), "w", encoding="utf-8") as f:
+        json.dump(korban, f, sort_keys=True)
     return dict(kec=kec.items, desa=desa.items, obj=obj.items, peny=peny.items, giat=giat.items, pos=POS, rows=rows)
 
 
@@ -376,6 +381,16 @@ BUILDERS = dict(pemadaman=build_pemadaman, penyelamatan=build_penyelamatan,
 def build_all():
     seed = json.load(open(os.path.join(BASE, "tools", "seed.json"), encoding="utf-8"))
     out = {k: fn(seed.get(k, {})) for k, fn in BUILDERS.items()}
+    # Modul yang sudah ditarik dari API SADAM (tools/sadam_pull.py) tidak ditimpa Excel,
+    # kecuali dipaksa: set PANTAU_EXCEL=1.
+    p = os.path.join(BASE, "embedded.js")
+    if os.path.exists(p) and not os.environ.get("PANTAU_EXCEL"):
+        s = open(p, encoding="utf-8").read()
+        old = json.loads(s[s.index("{"):s.rindex("}") + 1])
+        for k, d in old.items():
+            if isinstance(d, dict) and d.get("sumber") == "SADAM":
+                out[k] = d
+                print("%-13s dari SADAM (ditarik %s)" % (k, d.get("ditarik")))
     out["siaga"] = build_siaga(out)
     return out
 

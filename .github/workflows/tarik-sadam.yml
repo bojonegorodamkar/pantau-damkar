@@ -1,0 +1,59 @@
+# Tarik data dari API SADAM ke dashboard Pantau Damkar.
+# - Kebakaran + penyelamatan: otomatis Senin-Jumat jam 00.30 WIB.
+# - Inspeksi: otomatis tiap Minggu jam 00.30 WIB.
+# - Manual: tab Actions > "Tarik data SADAM" > Run workflow (pilih modul).
+# Log repo publik: hanya jumlah baris dan nama kategori baru yang dicetak, tidak ada isi laporan.
+name: Tarik data SADAM
+on:
+  schedule:
+    - cron: "30 17 * * 0-4"   # 17.30 UTC Minggu-Kamis = 00.30 WIB Senin-Jumat
+    - cron: "30 17 * * 6"     # 17.30 UTC Sabtu = 00.30 WIB Minggu
+  workflow_dispatch:
+    inputs:
+      modul:
+        description: "Modul yang ditarik"
+        type: choice
+        default: "kebakaran penyelamatan"
+        options:
+          - "kebakaran penyelamatan"
+          - "inspeksi"
+          - "kebakaran penyelamatan inspeksi"
+      coba:
+        description: "Mode coba (hanya bandingkan, tidak menyimpan)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency: tarik-sadam
+jobs:
+  tarik:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tarik dan perbarui embedded.js
+        env:
+          SADAM_TOKEN: ${{ secrets.SADAM_TOKEN }}
+          MODUL: ${{ github.event_name == 'workflow_dispatch' && inputs.modul || (github.event.schedule == '30 17 * * 6' && 'inspeksi' || 'kebakaran penyelamatan') }}
+          COBA: ${{ inputs.coba && '--coba' || '' }}
+        run: |
+          # Server SADAM tidak mengirim sertifikat perantara DigiCert; tambahkan ke daftar CA (verifikasi SSL tetap penuh).
+          curl -sS -m 30 -o inter.crt http://cacerts.digicert.com/DigiCertGlobalG2TLSRSASHA2562020CA1-1.crt
+          openssl x509 -inform DER -in inter.crt -out inter.pem
+          cat /etc/ssl/certs/ca-certificates.crt inter.pem > "$RUNNER_TEMP/ca-sadam.pem"
+          rm -f inter.crt inter.pem
+          export SSL_CERT_FILE="$RUNNER_TEMP/ca-sadam.pem"
+          python3 tools/sadam_pull.py $MODUL $COBA
+      - name: Simpan dan terbitkan
+        if: ${{ !inputs.coba }}
+        env:
+          MODUL: ${{ github.event_name == 'workflow_dispatch' && inputs.modul || (github.event.schedule == '30 17 * * 6' && 'inspeksi' || 'kebakaran penyelamatan') }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- embedded.js; then echo "Tidak ada perubahan data."; exit 0; fi
+          git config user.name "Tarik SADAM"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add embedded.js index.html
+          git commit -m "Data SADAM: $MODUL ($(TZ=Asia/Jakarta date '+%d %b %Y %H.%M') WIB)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Pages akan terbit sendiri."
