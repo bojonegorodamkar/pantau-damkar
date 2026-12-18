@@ -467,6 +467,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 /* siaga */
 #mod.m-siaga .wrap{max-width:1280px;margin:0 auto}
 #mod.m-siaga td .dn{color:var(--mute);font-weight:400}
+#mod .lpos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px}#mod .lpl{font-size:12px;color:var(--mute);margin-right:2px}#mod .pchip{font:600 12px Figtree,sans-serif;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--soft,#fff);color:var(--ink);cursor:pointer}#mod .pchip b{font-weight:500;color:var(--mute);margin-left:2px}#mod .pchip.on{background:var(--brand);border-color:var(--brand);color:#fff}#mod .pchip.on b{color:rgba(255,255,255,.85)}
 #mod .only-pos,#mod .only-hyd{display:flex;flex-direction:column;gap:14px}#mod.m-hydrant .only-pos,#mod.m-sarana:not(.m-hydrant) .only-hyd,#mod.m-hydrant .kpi.op,#mod.m-sarana:not(.m-hydrant) .kpi.oh{display:none}
 .jkb button{border:1px solid var(--line,#e5e7eb);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;margin-left:4px}.jkb button.on{background:#C2410C;color:#fff;border-color:#C2410C}
 #jkMap .lg{display:none}
@@ -834,6 +835,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 
   <section class="panel">
     <div class="pt"><h2>Daftar kejadian</h2><span id="subL"></span></div>
+    <div class="lpos" id="lpos" role="group" aria-label="Pilih pos yang menangani"></div>
     <div class="tw"><table id="tbl"></table></div>
     <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
   </section>
@@ -1263,11 +1265,17 @@ function drawDonut(base){
 }
 const PER=20;
 function drawList(){
-  const cur=sel(st.y,st.o,st.p,st.c).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  const all=sel(st.y,st.o,st.p,st.c).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  st.lp=st.lp||new Set();
+  const pc={};all.forEach(r=>{const k=r[11]>=0?r[11]:-1;pc[k]=(pc[k]||0)+1});
+  const ks=Object.keys(pc).map(Number).sort((a,b)=>a<0?1:b<0?-1:pc[b]-pc[a]);
+  $('lpos').innerHTML=ks.length>1||st.lp.size?'<span class="lpl">Pos yang menangani:</span><button type="button" class="pchip'+(st.lp.size?'':' on')+'" data-k="all">Semua</button>'+ks.map(k=>`<button type="button" class="pchip${st.lp.has(k)?' on':''}" data-k="${k}">${k<0?'Tidak tercatat':esc(POS[k])} <b>${fmt(pc[k])}</b></button>`).join(''):'';
+  $('lpos').onclick=e=>{const b=e.target.closest('.pchip');if(!b)return;const k=b.dataset.k;if(k==='all')st.lp.clear();else{const n=+k;st.lp.has(n)?st.lp.delete(n):st.lp.add(n)}st.page=0;drawList();};
+  const cur=st.lp.size?all.filter(r=>st.lp.has(r[11]>=0?r[11]:-1)):all;
   const pages=Math.max(1,Math.ceil(cur.length/PER));
   st.page=Math.min(st.page,pages-1);const sl=cur.slice(st.page*PER,st.page*PER+PER);
   $('subL').textContent=fmt(cur.length)+' kejadian, terbaru di atas';
-  $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Giat kejadian</th><th>Kecamatan</th><th>Desa / Kelurahan</th><th>Pos</th><th>Objek</th><th>Penyebab</th></tr></thead><tbody>'+
+  $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Giat kejadian</th><th>Kecamatan</th><th>Desa / Kelurahan</th><th>Pos yang menangani</th><th>Objek</th><th>Penyebab</th></tr></thead><tbody>'+
    sl.map(r=>`<tr><td class="d">${r[1]?fmtD(r[1]):'Tahun '+r[0]}</td><td class="nk">${esc(GIAT[r[6]])}</td><td>${esc(tc(KEC[r[2]]))}</td><td>${esc(tc(DESA[r[3]]))}</td><td>${r[11]>=0?esc(POS[r[11]]):'-'}</td><td>${esc(OBJ[r[4]])}</td><td><span class="chip"><i style="background:${css(catCol(r[5]))}"></i>${esc(PENY[r[5]])}</span></td></tr>`).join('')+'</tbody>';
   $('pgi').textContent=cur.length?`Halaman ${st.page+1} dari ${fmt(pages)}`:'Tidak ada data pada filter ini';
   $('pp').disabled=st.page===0;$('pn').disabled=st.page>=pages-1;
