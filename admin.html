@@ -10,7 +10,7 @@
 <script src="lib/supabase.min.js"></script>
 <script src="lib/xlsx.full.min.js"></script>
 <script src="config.js"></script>
-<script src="embedded.js"></script>
+<script>/* data terbaru (tanpa cache) supaya status SADAM selalu baru */document.write('<script src="embedded.js?t='+Date.now()+'"><\/script>');</script>
 <script src="entries.js"></script>
 <script src="desa_resmi.js"></script>
 <script src="icons.js"></script>
@@ -96,6 +96,20 @@ td.act{white-space:nowrap}td.act button{padding:4px 9px;font-size:13px}
 
   <div id="pUp">
     <div class="msg info">Excel dibaca dan disamarkan <b>di browser ini</b>. File Excel-nya tidak pernah dikirim ke server; yang tayang hanya data bersih untuk grafik (plat nomor, NIK, dan nomor HP otomatis dibuang).</div>
+    <div class="card" id="cSadam"><h2>Sinkron dengan SADAM</h2>
+      <div class="meta">ODOD, kebakaran, dan penyelamatan ditarik otomatis dari SADAM tiap hari jam 00.30 WIB; inspeksi tiap tanggal 1.
+        Habis input atau edit di SADAM dan ingin langsung tampil? Tekan tombol di bawah.</div>
+      <div id="sdInfo" class="small">Memuat status…</div>
+      <div class="row" style="margin-top:12px">
+        <a class="btn" id="btnSync" style="background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;text-decoration:none" href="https://github.com/bojonegorodamkar/pantau-damkar/actions/workflows/tarik-sadam.yml" target="_blank" rel="noopener">Sinkronkan sekarang ↗</a>
+        <button id="btnSdCek" type="button">Cek status</button>
+      </div>
+      <ol class="small" style="margin:10px 0 0 18px;padding:0">
+        <li>Halaman GitHub terbuka (masuk sebagai <b>bojonegorodamkar</b>).</li>
+        <li>Klik <b>Run workflow</b> di kanan, pilih modul, lalu klik tombol hijau <b>Run workflow</b>.</li>
+        <li>Tunggu ±1–2 menit, lalu tekan <b>Cek status</b> di sini. Dashboard berubah setelah status "berhasil".</li>
+      </ol>
+    </div>
     <div id="cards"></div>
   </div>
 
@@ -283,9 +297,32 @@ function baseOf(key){ return (live[key]&&live[key].data)||(window.__EMB&&window.
 async function getSeed(key){ const b=baseOf(key); if(!b) return {}; const {rows,...dicts}=b; return dicts; }
 
 /* ============ Tampilan ============ */
+/* Status tarikan SADAM: waktu tarik dari embedded.js terbaru + jalannya workflow dari API publik GitHub. */
+async function sadamStatus(){
+  const el=$('sdInfo'); el.textContent='Memuat status…';
+  const nm={odod:'ODOD',pemadaman:'Kebakaran',penyelamatan:'Penyelamatan',inspeksi:'Inspeksi'};
+  let tx='';
+  try{
+    const s=await (await fetch('embedded.js?t='+Date.now(),{cache:'no-store'})).text();
+    const E=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));
+    tx=Object.keys(nm).map(k=>E[k]&&E[k].sumber==='SADAM'?`${nm[k]}: <b>${esc(E[k].ditarik||'-')}</b> (${fmt(E[k].rows.length)} baris)`:`${nm[k]}: belum dari SADAM`).join('<br>');
+  }catch(e){ tx='Waktu tarik tidak terbaca.'; }
+  let run='';
+  try{
+    const j=await (await fetch('https://api.github.com/repos/bojonegorodamkar/pantau-damkar/actions/workflows/tarik-sadam.yml/runs?per_page=1',{cache:'no-store'})).json();
+    const r=(j.workflow_runs||[])[0];
+    if(r){
+      const st=r.status!=='completed'?'⏳ sedang berjalan':r.conclusion==='success'?'✅ berhasil':'❌ gagal ('+esc(r.conclusion||'')+')';
+      run=`<br>Tarikan terakhir: ${st} · ${new Date(r.created_at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}${r.event==='schedule'?' (otomatis)':' (manual)'}`;
+    }
+  }catch(e){}
+  el.innerHTML=tx+run;
+}
 function renderCards(){
   $('cards').innerHTML = Object.entries(DATASETS).map(([k,d])=>{
     const l=live[k];
+    if(window.__EMB&&__EMB[k]&&__EMB[k].sumber==='SADAM')
+      return `<div class="card" id="c-${k}"><h2>${d.label}</h2><div class="meta">Data ini otomatis dari <b>SADAM</b>. Ubah atau tambah datanya di SADAM, lalu sinkronkan. Unggah Excel untuk data ini dimatikan supaya tidak menimpa data SADAM.</div></div>`;
     const info = l ? `Tayang: versi ${l.version} · ${tgl(l.updated_at)} · ${fmt(l.data.rows.length)} baris${l.note?` · “${esc(l.note)}”`:''}`
                    : 'Belum ada data di server. Dashboard sementara memakai data bawaan.';
     return `<div class="card" id="c-${k}"><h2>${d.label}</h2><div class="meta">${info}</div>
@@ -688,6 +725,7 @@ async function backup(){
   msg.textContent='Selesai: '+(a.data.length)+' data tayang di server, '+b.data.length+' inputan form.';
 }
 $('btnBackup').addEventListener('click',backup);
+$('btnSdCek').addEventListener('click',sadamStatus);
 
 /* ============ Login ============ */
 function show(v){ ['vLogin','vApp'].forEach(x=>$(x).classList.toggle('hide',x!==v)); $('btnOut').classList.toggle('hide',v!=='vApp'); }
@@ -698,6 +736,7 @@ async function enter(){
   if(error||!adm||!adm.length){ await sb.auth.signOut(); show('vLogin'); $('loginMsg').innerHTML='<div class="msg bad">Akun ini bukan admin.</div>'; return; }
   $('who').textContent=session.user.email;
   show('vApp');
+  sadamStatus();
   try{ await loadLive(); }catch(e){ console.error(e); }
   await loadEntries();
   renderCards();
