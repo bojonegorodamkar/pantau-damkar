@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612180915">
-<script src="soft.js?v=202612180915"></script>
-<script src="config.js?v=202612180915"></script>
-<script src="embedded.js?v=202612180915"></script>
-<script src="entries.js?v=202612180915"></script>
-<script src="kecmap_geo.js?v=202612180915"></script>
-<script src="kecmap.js?v=202612180915"></script>
-<script src="desa_geo.js?v=202612180915"></script>
-<script src="wilayah.js?v=202612180915"></script>
-<script src="icons.js?v=202612180915"></script>
+<link rel="stylesheet" href="soft.css?v=202612180932">
+<script src="soft.js?v=202612180932"></script>
+<script src="config.js?v=202612180932"></script>
+<script src="embedded.js?v=202612180932"></script>
+<script src="entries.js?v=202612180932"></script>
+<script src="kecmap_geo.js?v=202612180932"></script>
+<script src="kecmap.js?v=202612180932"></script>
+<script src="desa_geo.js?v=202612180932"></script>
+<script src="wilayah.js?v=202612180932"></script>
+<script src="icons.js?v=202612180932"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -656,6 +656,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-mod="inspeksi"]{--brand:#6BA6EA;--brand-d:#94C0F2;--brand-l:#14263A}}
 :root[data-mod="odod"]{--brand:#C27803;--brand-d:#8F5902;--brand-l:#FDF0D5;--h1:#FBE3B0;--h2:#F5C66B;--h3:#E39E2A;--h4:#C27803}
 :root[data-mod="sarana"]{--brand:#0E7C86;--brand-d:#0A5C63;--brand-l:#DDF3F4;--h1:#C6EBED;--h2:#8DD3D8;--h3:#45AEB6;--h4:#0E7C86}
+:root[data-mod="hydrant"]{--brand:#2E86C9;--brand-d:#1F669E;--brand-l:#DDEDF9;--h1:#CFE4F6;--h2:#9DC8EC;--h3:#5FA6DE;--h4:#2E86C9}
 :root[data-mod="siaga"]{--brand:#2E7D4F;--brand-d:#1E5C39;--brand-l:#E1F2E7;--h1:#CDEBD8;--h2:#93D0A8;--h3:#4FA873;--h4:#2E7D4F}
 :root[data-mod="pemberdayaan"]{--brand:#C7337A;--brand-d:#9C2560;--brand-l:#FBE4EF;--h1:#F5CDE0;--h2:#EA9BC1;--h3:#D9609A;--h4:#C7337A}
 :root[data-theme="dark"][data-mod="pemberdayaan"]{--brand:#EE7FB2;--brand-d:#F4A6CB;--brand-l:#3A1A2A}
@@ -1867,6 +1868,7 @@ function render(){
   const topI=Object.keys(pc).sort((a,b)=>pc[b]-pc[a])[0];
   $('kpis').innerHTML=`
    <div class="kpi hero op"><div class="kl">Pos damkar</div><div class="kv">${fmt(pa.length)}</div><div class="ks">pos aktif tahun ${y}</div></div>
+   <div class="kpi op"><div class="kl">Jumlah petugas</div><div class="kv">${fmt(pa.reduce((t,p)=>t+(p[6]||0),0))}</div><div class="ks">orang di ${pa.length} pos (data Des 2026), ${pa.every(p=>p[7]===3)?'3 regu per pos':'beberapa regu per pos'}</div></div>
    <div class="kpi op"><div class="kl">Pos tersibuk</div><div class="kv t">${topI!=null?'Pos '+esc(POS[topI][0]):'-'}</div><div class="ks">${topI!=null?fmt(pc[topI])+' kejadian, '+pct(pc[topI],pr.length)+' dari kejadian yang tercatat pos-nya':'Pos penanganan tercatat mulai 2025'}</div></div>
    <div class="kpi hero oh"><div class="kl">Hydrant tercatat</div><div class="kv">${fmt(nh)}</div><div class="ks">di ${new Set(hy.map(r=>r[1])).size} kecamatan${hyY!==y?' (data '+hyY+')':''}</div></div>
    <div class="kpi oh"><div class="kl">Hydrant rusak</div><div class="kv ${rus?'bad':'good'}">${fmt(rus)}</div><div class="ks">${hy.some(r=>r[5])?pct(rus,nh)+' dari hydrant tercatat':'Kondisi belum tercatat'}</div></div>`;
@@ -1878,10 +1880,10 @@ function render(){
   $('subPB').textContent=pr.length?fmt(pr.length)+' kejadian tercatat pos-nya':'';
   $('posBars').innerHTML=pr.length?pb.map(x=>bar(x.n,x.v,pr.length,mxp,'#C2410C')).join(''):'<p class="note">Pos yang menangani tercatat mulai 2025. Pilih tahun 2025 atau 2026.</p>';
   $('subP').textContent=pa.length+' pos';
-  $('tblP').innerHTML='<thead><tr><th>Pos</th><th>Kecamatan</th><th>Aktif sejak</th><th class="r">Kejadian ditangani</th><th class="r">Porsi</th><th>Wilayah terbanyak</th><th>Lokasi</th></tr></thead><tbody>'+
+  $('tblP').innerHTML='<thead><tr><th>Pos</th><th>Kecamatan</th><th>Aktif sejak</th><th class="r">Kejadian ditangani</th><th class="r">Petugas</th><th class="r">Regu</th><th class="r">Per regu</th><th class="r">Kejadian ditangani</th><th class="r">Porsi</th><th>Wilayah terbanyak</th><th>Lokasi</th></tr></thead><tbody>'+
     pa.map(p=>{const i=POS.indexOf(p),rs=pr.filter(r=>r[11]===i),k={};rs.forEach(r=>{const n=tc(P.kec[r[2]]);k[n]=(k[n]||0)+1});
       const top=Object.keys(k).sort((a,b)=>k[b]-k[a]).slice(0,3).map(n=>n+' ('+k[n]+')').join(', ');
-      return `<tr><td class="nk">Pos ${esc(p[0])}</td><td>${esc(p[1])}</td><td>${p[4]||'-'}</td><td class="r">${pr.length?fmt(rs.length):'-'}</td><td class="r">${pr.length?pct(rs.length,pr.length):'-'}</td><td>${esc(top||'-')}</td><td>${/^https:\/\/maps\.app\.goo\.gl\/\w+$/.test(p[5]||'')?`<a class="gm" href="${p[5]}" target="_blank" rel="noopener">Buka di Google Maps &#8599;</a>`:'-'}</td></tr>`}).join('')+'</tbody>';
+      return `<tr><td class="nk">Pos ${esc(p[0])}</td><td>${esc(p[1])}</td><td>${p[4]||'-'}</td><td class="r">${p[6]!=null?fmt(p[6]):'-'}</td><td class="r">${p[7]!=null?fmt(p[7]):'-'}</td><td class="r">${p[8]?esc(p[8])+' orang':'-'}</td><td class="r">${pr.length?fmt(rs.length):'-'}</td><td class="r">${pr.length?pct(rs.length,pr.length):'-'}</td><td>${esc(top||'-')}</td><td>${/^https:\/\/maps\.app\.goo\.gl\/\w+$/.test(p[5]||'')?`<a class="gm" href="${p[5]}" target="_blank" rel="noopener">Buka di Google Maps &#8599;</a>`:'-'}</td></tr>`}).join('')+'</tbody>';
   renderJk(pa);
   // ---- peta hydrant
   const hk={};hy.forEach(r=>hk[r[1]]=(hk[r[1]]||0)+r[6]);
@@ -1969,7 +1971,7 @@ return{render:()=>render(),destroy:()=>{}};
   const host=document.getElementById('mod');let cur=null,name=null;
   function mount(k){
     if(cur){try{cur.destroy()}catch(e){}cur=null}
-    name=k;const kb=k==='hydrant'?'sarana':k;document.documentElement.dataset.mod=kb;host.className='m-'+kb+(kb!==k?' m-'+k:'');host.innerHTML='';
+    name=k;const kb=k==='hydrant'?'sarana':k;document.documentElement.dataset.mod=k;host.className='m-'+kb+(kb!==k?' m-'+k:'');host.innerHTML='';
     host.appendChild(document.getElementById('t-'+kb).content.cloneNode(true));
     document.getElementById('h1').textContent=META[k].h1;
     document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.m===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
