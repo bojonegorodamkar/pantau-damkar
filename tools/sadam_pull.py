@@ -205,7 +205,22 @@ def tarik_inspeksi(old):
     return dict(kats=kats.items, kecs=kecs.items, rows=rows), {"kategori": kats.baru, "kecamatan": kecs.baru}
 
 
-MODUL = {"kebakaran": ("pemadaman", tarik_kebakaran), "penyelamatan": ("penyelamatan", tarik_penyelamatan),
+def tarik_odod(old):
+    # Hanya tanggal, kecamatan, desa. Nama petugas, deskripsi, foto, koordinat TIDAK diambil.
+    kec, desa = Daftar(old["kec"], "title"), Daftar(old["desa"], "title")
+    hari_ini = int(datetime.now(WIB).strftime("%Y%m%d"))
+    rows = []
+    for d in get("odod"):
+        t = ymd(d.get("odod_date"))
+        k = nama(d.get("kecamatan"), "kecamatan")
+        if d.get("deleted_at") or not t or t > hari_ini or not k:  # terhapus / tanggal masa depan = salah ketik
+            continue
+        rows.append([t // 10000, t, kec.get(k.title()), desa.get(nama(d.get("desa"), "desa", "nama_desa", "desa_nama").title())])
+    rows.sort(key=lambda r: r[1])
+    return dict(kec=kec.items, desa=desa.items, rows=rows), {"kecamatan": kec.baru}
+
+
+MODUL = {"odod": ("odod", tarik_odod), "kebakaran": ("pemadaman", tarik_kebakaran), "penyelamatan": ("penyelamatan", tarik_penyelamatan),
          "inspeksi": ("inspeksi", tarik_inspeksi)}
 
 
@@ -230,7 +245,7 @@ def main():
         beda = {y: f"{th0.get(y, 0)}->{th1.get(y, 0)}" for y in sorted(set(th0) | set(th1)) if th0.get(y, 0) != th1.get(y, 0)}
         print(f"{a}: {n0} -> {n1} baris. Beda per tahun: {beda or 'tidak ada'}")
         if coba:  # sebaran kategori lama -> baru (angka saja)
-            ci = {"pemadaman": (4, "obj"), "penyelamatan": (1, "kats"), "inspeksi": (2, "kats")}[key]
+            ci = {"odod": (2, "kec"), "pemadaman": (4, "obj"), "penyelamatan": (1, "kats"), "inspeksi": (2, "kats")}[key]
             def sebar(D):
                 c = {}
                 for r in D["rows"]:
