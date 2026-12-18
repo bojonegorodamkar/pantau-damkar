@@ -150,7 +150,7 @@ def tarik_penyelamatan(old):
         j = jenis.get(str(d.get("jenis")), "")
         kat = PENYELAMATAN_KAT.get(j)
         if not kat:
-            tak_dikenal.add(j or "(kosong)")
+            tak_dikenal.add(j or "(id %s tanpa nama)" % d.get("jenis"))
             kat = "Lain-lain"
         ket = clean(d.get("keterangan"))
         # judul kegiatan: keterangan pendek saja; yang panjang/berisi data orang diganti nama jenisnya
@@ -201,6 +201,18 @@ def main():
             y = r[0] if key != "penyelamatan" else r[0] // 10000; th1[y] = th1.get(y, 0) + 1
         beda = {y: f"{th0.get(y, 0)}->{th1.get(y, 0)}" for y in sorted(set(th0) | set(th1)) if th0.get(y, 0) != th1.get(y, 0)}
         print(f"{a}: {n0} -> {n1} baris. Beda per tahun: {beda or 'tidak ada'}")
+        if coba:  # sebaran kategori lama -> baru (angka saja)
+            ci = {"pemadaman": (4, "obj"), "penyelamatan": (1, "kats"), "inspeksi": (2, "kats")}[key]
+            def sebar(D):
+                c = {}
+                for r in D["rows"]:
+                    n = D[ci[1]][r[ci[0]]] if r[ci[0]] is not None else "-"; c[n] = c.get(n, 0) + 1
+                return c
+            a0, a1 = sebar(old), sebar(new)
+            print("   kategori:", {n: f"{a0.get(n, 0)}->{a1.get(n, 0)}" for n in sorted(set(a0) | set(a1)) if a0.get(n, 0) != a1.get(n, 0)})
+            kc = 2 if key != "penyelamatan" else 2
+            print("   tanpa kecamatan:", sum(1 for r in old["rows"] if r[kc] in (None, -1)), "->", sum(1 for r in new["rows"] if r[kc] in (None, -1)),
+                  "| desa baru:", len(new.get("desa", new.get("desas", []))) - len(old.get("desa", old.get("desas", []))) if key != "inspeksi" else "-")
         for k, v in baru.items():
             if v:
                 print(f"   nilai baru {k}: {v}")
