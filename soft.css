@@ -135,3 +135,14 @@ html.soft:root[data-mod="siaga"]{--brand:#2E7D4F;--brand-d:#1E5C39;--brand-l:#E1
   html.soft #mod .pt{flex-wrap:wrap;gap:4px 8px}
   html.soft #mod table{font-size:12px}
 }
+@media (max-width:640px){
+  /* daftar kejadian kebakaran jadi kartu */
+  html.soft #mod.m-pemadaman #tbl thead{display:none}
+  html.soft #mod.m-pemadaman #tbl,html.soft #mod.m-pemadaman #tbl tbody{display:block;width:100%}
+  html.soft #mod.m-pemadaman #tbl tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+  html.soft #mod.m-pemadaman #tbl td{display:block;padding:0;border:0;white-space:normal}
+  html.soft #mod.m-pemadaman #tbl td.d{grid-column:1/-1;font-size:11px;color:var(--mute)}
+  html.soft #mod.m-pemadaman #tbl td.nk{grid-column:1/-1;font-weight:700;margin-bottom:3px}
+  html.soft #mod.m-pemadaman #tbl td[data-l]{display:contents}
+  html.soft #mod.m-pemadaman #tbl td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:11px}
+}

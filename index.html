@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612180912">
-<script src="soft.js?v=202612180912"></script>
-<script src="config.js?v=202612180912"></script>
-<script src="embedded.js?v=202612180912"></script>
-<script src="entries.js?v=202612180912"></script>
-<script src="kecmap_geo.js?v=202612180912"></script>
-<script src="kecmap.js?v=202612180912"></script>
-<script src="desa_geo.js?v=202612180912"></script>
-<script src="wilayah.js?v=202612180912"></script>
-<script src="icons.js?v=202612180912"></script>
+<link rel="stylesheet" href="soft.css?v=202612180914">
+<script src="soft.js?v=202612180914"></script>
+<script src="config.js?v=202612180914"></script>
+<script src="embedded.js?v=202612180914"></script>
+<script src="entries.js?v=202612180914"></script>
+<script src="kecmap_geo.js?v=202612180914"></script>
+<script src="kecmap.js?v=202612180914"></script>
+<script src="desa_geo.js?v=202612180914"></script>
+<script src="wilayah.js?v=202612180914"></script>
+<script src="icons.js?v=202612180914"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -1278,7 +1278,7 @@ function drawList(){
   st.page=Math.min(st.page,pages-1);const sl=cur.slice(st.page*PER,st.page*PER+PER);
   $('subL').textContent=fmt(cur.length)+' kejadian, terbaru di atas';
   $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Giat kejadian</th><th>Kecamatan</th><th>Desa / Kelurahan</th><th>Pos yang menangani</th><th>Objek</th><th>Penyebab</th></tr></thead><tbody>'+
-   sl.map(r=>`<tr><td class="d">${r[1]?fmtD(r[1]):'Tahun '+r[0]}</td><td class="nk">${esc(GIAT[r[6]])}</td><td>${esc(tc(KEC[r[2]]))}</td><td>${esc(tc(DESA[r[3]]))}</td><td>${r[11]>=0?esc(POS[r[11]]):'-'}</td><td>${esc(OBJ[r[4]])}</td><td><span class="chip"><i style="background:${css(catCol(r[5]))}"></i>${esc(PENY[r[5]])}</span></td></tr>`).join('')+'</tbody>';
+   sl.map(r=>`<tr><td class="d">${r[1]?fmtD(r[1]):'Tahun '+r[0]}</td><td class="nk">${esc(GIAT[r[6]])}</td><td data-l="Kecamatan">${esc(tc(KEC[r[2]]))}</td><td data-l="Desa">${esc(tc(DESA[r[3]]))}</td><td data-l="Pos">${r[11]>=0?esc(POS[r[11]]):'-'}</td><td data-l="Objek">${esc(OBJ[r[4]])}</td><td data-l="Penyebab"><span class="chip"><i style="background:${css(catCol(r[5]))}"></i>${esc(PENY[r[5]])}</span></td></tr>`).join('')+'</tbody>';
   $('pgi').textContent=cur.length?`Halaman ${st.page+1} dari ${fmt(pages)}`:'Tidak ada data pada filter ini';
   $('pp').disabled=st.page===0;$('pn').disabled=st.page>=pages-1;
 }

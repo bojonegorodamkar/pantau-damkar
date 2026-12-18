@@ -1276,7 +1276,7 @@ function drawList(){
   st.page=Math.min(st.page,pages-1);const sl=cur.slice(st.page*PER,st.page*PER+PER);
   $('subL').textContent=fmt(cur.length)+' kejadian, terbaru di atas';
   $('tbl').innerHTML='<thead><tr><th>Tanggal</th><th>Giat kejadian</th><th>Kecamatan</th><th>Desa / Kelurahan</th><th>Pos yang menangani</th><th>Objek</th><th>Penyebab</th></tr></thead><tbody>'+
-   sl.map(r=>`<tr><td class="d">${r[1]?fmtD(r[1]):'Tahun '+r[0]}</td><td class="nk">${esc(GIAT[r[6]])}</td><td>${esc(tc(KEC[r[2]]))}</td><td>${esc(tc(DESA[r[3]]))}</td><td>${r[11]>=0?esc(POS[r[11]]):'-'}</td><td>${esc(OBJ[r[4]])}</td><td><span class="chip"><i style="background:${css(catCol(r[5]))}"></i>${esc(PENY[r[5]])}</span></td></tr>`).join('')+'</tbody>';
+   sl.map(r=>`<tr><td class="d">${r[1]?fmtD(r[1]):'Tahun '+r[0]}</td><td class="nk">${esc(GIAT[r[6]])}</td><td data-l="Kecamatan">${esc(tc(KEC[r[2]]))}</td><td data-l="Desa">${esc(tc(DESA[r[3]]))}</td><td data-l="Pos">${r[11]>=0?esc(POS[r[11]]):'-'}</td><td data-l="Objek">${esc(OBJ[r[4]])}</td><td data-l="Penyebab"><span class="chip"><i style="background:${css(catCol(r[5]))}"></i>${esc(PENY[r[5]])}</span></td></tr>`).join('')+'</tbody>';
   $('pgi').textContent=cur.length?`Halaman ${st.page+1} dari ${fmt(pages)}`:'Tidak ada data pada filter ini';
   $('pp').disabled=st.page===0;$('pn').disabled=st.page>=pages-1;
 }
