@@ -65,6 +65,57 @@ details{margin:8px 0;font-size:13.5px}summary{cursor:pointer;color:var(--mute)}
 .sect{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 2px;border-top:1px solid var(--line);padding-top:10px}
 td.act{white-space:nowrap}td.act button{padding:4px 9px;font-size:13px}
 .st-aktif{background:#e8f6ee;color:var(--ok)}.st-sudah_excel{background:#eef1f4;color:var(--mute)}
+
+/* ===== Restyle 18 Des 2026: gradien pastel + kartu kaca (sama dengan dashboard), rapi di HP ===== */
+:root{--brand:#D8432C;--g2:#F59A6B;--line:rgba(20,32,43,.10);--panel:rgba(255,255,255,.62)}
+body{background:#F8F2F4;min-height:100vh;position:relative}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;filter:blur(30px);
+  background:radial-gradient(38% 34% at 12% 8%,#FAD3C6 0,transparent 70%),radial-gradient(34% 30% at 88% 12%,#CDBEF5 0,transparent 70%),
+  radial-gradient(40% 36% at 78% 78%,#BFD9F6 0,transparent 72%),radial-gradient(32% 30% at 15% 85%,#FFE1C9 0,transparent 70%),
+  radial-gradient(30% 26% at 50% 45%,rgba(216,67,44,.10) 0,transparent 70%)}
+header{background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(255,255,255,.45));color:var(--ink);
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 6px 24px -14px rgba(216,67,44,.35);position:sticky;top:0;z-index:5}
+header .eyebrow{color:var(--brand);font-weight:700}
+header h1{font-weight:800}
+header span.who{color:var(--mute)}
+header a{color:var(--brand)!important;font-weight:600}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.75);border-radius:22px;padding:20px;
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 10px 30px -18px rgba(216,67,44,.35),0 1px 0 rgba(255,255,255,.8) inset}
+.card h2{font-weight:800}
+#cSadam{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(250,211,198,.55))}
+button,.btn{border-radius:999px;background:rgba(255,255,255,.8);border-color:rgba(20,32,43,.12);transition:transform .12s,box-shadow .12s}
+button:hover:not(:disabled){box-shadow:0 4px 14px -6px rgba(216,67,44,.45)}
+button:active:not(:disabled){transform:scale(.97)}
+button.primary,.seg button[aria-pressed=true]{background:linear-gradient(120deg,var(--brand),var(--g2));border-color:transparent;color:#fff;
+  box-shadow:0 6px 18px -8px rgba(216,67,44,.6)}
+.tabs{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);padding:5px;border-radius:999px;width:max-content;max-width:100%;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{background:linear-gradient(120deg,var(--brand),var(--g2));color:#fff}
+input[type=email],input[type=password],input[type=text],select,.grid input,.grid select{border-radius:12px;background:rgba(255,255,255,.85);border:1px solid rgba(20,32,43,.12)}
+select{font:inherit;padding:8px 12px}
+.drop{border-radius:16px;background:rgba(255,255,255,.5)}
+.msg{border-radius:12px}
+.card table{display:block;overflow-x:auto}
+@media (max-width:640px){
+  body{font-size:15px}
+  header{padding:10px 14px;gap:8px}
+  header h1{font-size:16px}
+  main{padding:12px}
+  .card{padding:16px;border-radius:18px}
+  .login{margin:24px auto}
+  .tabs{width:100%}
+  /* kartu sinkron: pilihan modul dan tombol selebar layar, gampang dipencet jempol */
+  #cSadam .row{flex-direction:column;align-items:stretch}
+  #cSadam .row select,#cSadam .row button{width:100%;min-height:46px;font-size:16px}
+  #btnSync{font-size:17px!important;min-height:52px!important}
+  input,select,textarea{font-size:16px!important} /* cegah HP memperbesar layar saat mengetik */
+  .grid{grid-template-columns:1fr}
+  .row input[type=text]{min-width:0}
+}
 </style>
 </head>
 <body>
