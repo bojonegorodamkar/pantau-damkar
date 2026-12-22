@@ -2566,7 +2566,7 @@ function render(){
 build();render();
 return{render:()=>render(),destroy:()=>{}};
 
-,sop:function(){
+},sop:function(){
 document.getElementById('lead').textContent='Langkah pemadaman, penyelamatan, dan pencegahan dalam bahasa sederhana, lengkap dengan PDF resmi SOP 2026.';
 document.querySelectorAll('#mod .chips button').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.s);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 return{render:()=>{},destroy:()=>{}};
