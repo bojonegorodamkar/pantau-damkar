@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221534">
-<script src="soft.js?v=202612221534"></script>
-<script src="config.js?v=202612221534"></script>
-<script src="embedded.js?v=202612221534"></script>
-<script src="entries.js?v=202612221534"></script>
-<script src="kecmap_geo.js?v=202612221534"></script>
-<script src="kecmap.js?v=202612221534"></script>
-<script src="desa_geo.js?v=202612221534"></script>
-<script src="wilayah.js?v=202612221534"></script>
-<script src="icons.js?v=202612221534"></script>
+<link rel="stylesheet" href="soft.css?v=202612221536">
+<script src="soft.js?v=202612221536"></script>
+<script src="config.js?v=202612221536"></script>
+<script src="embedded.js?v=202612221536"></script>
+<script src="entries.js?v=202612221536"></script>
+<script src="kecmap_geo.js?v=202612221536"></script>
+<script src="kecmap.js?v=202612221536"></script>
+<script src="desa_geo.js?v=202612221536"></script>
+<script src="wilayah.js?v=202612221536"></script>
+<script src="icons.js?v=202612221536"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -677,7 +677,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod .filters select{max-width:calc(100vw - 110px)}
 /* siaga: periode + tren triwulan */
 #mod.m-siaga .pseg{display:inline-flex;flex-wrap:wrap;gap:4px}
-#mod.m-siaga .pseg button{font:600 12px Figtree,sans-serif;min-height:32px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;transition:transform .15s ease}
+#mod.m-siaga .pseg button{white-space:nowrap;font:600 12px Figtree,sans-serif;min-height:32px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;transition:transform .15s ease}
 #mod.m-siaga .pseg button:active{transform:scale(.95)}
 #mod.m-siaga .pseg button.on{background:#2F9E6E;border-color:#2F9E6E;color:#fff}
 #mod.m-siaga .pseg button:disabled{opacity:.4;cursor:default}
@@ -691,7 +691,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-siaga .trn button:hover i{filter:brightness(1.08)}#mod.m-siaga .trn button:active i{transform:scaleY(.97)}
 #mod.m-siaga .trn button b{font-size:13px;font-variant-numeric:tabular-nums}
 #mod.m-siaga .trn button.on i{outline:2px solid #14202B;outline-offset:2px}
-@media (max-width:520px){#mod.m-siaga .pseg{flex-wrap:nowrap;gap:3px}#mod.m-siaga .pseg button{padding:5px 8px;font-size:11.5px;min-height:36px}#mod.m-siaga .trn{gap:6px}}
+@media (max-width:520px){#mod.m-siaga .pseg{flex-wrap:nowrap;gap:3px}#mod.m-siaga .pseg button{padding:5px 9px;font-size:12px;min-height:36px;white-space:nowrap;flex:0 0 auto}#mod.m-siaga .trn{gap:6px}}
 @media (prefers-reduced-motion:reduce){#mod.m-siaga .trn button i,#mod.m-siaga .pseg button{transition:none}}
 /* beranda (landing page) — ikut aturan styling README pusat: kartu kaca 22px, elemen dalam 14px, tombol pill, 3 animasi */
 #mod.m-beranda{--grad:linear-gradient(135deg,#D8432C 0%,#E5603F 55%,#F59A6B 100%)}
