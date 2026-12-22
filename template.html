@@ -679,17 +679,17 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-siaga .pseg button:active{transform:scale(.95)}
 #mod.m-siaga .pseg button.on{background:#2F9E6E;border-color:#2F9E6E;color:#fff}
 #mod.m-siaga .pseg button:disabled{opacity:.4;cursor:default}
-#mod.m-siaga .trn{display:flex;align-items:flex-end;gap:14px;overflow-x:auto;padding:4px 2px 2px}
-#mod.m-siaga .trn .ty{display:flex;flex-direction:column;gap:6px;min-width:150px;flex:1}
-#mod.m-siaga .trn .tb{display:flex;align-items:flex-end;gap:5px;height:130px;border-bottom:1px solid var(--line)}
-#mod.m-siaga .trn button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink)}
-#mod.m-siaga .trn button i{display:block;width:100%;max-width:30px;border-radius:5px 5px 0 0;transition:filter .2s ease,transform .15s ease}
+#mod.m-siaga .trn{display:flex;align-items:flex-end;gap:12px;height:170px;padding:4px 2px 0;max-width:620px}
+#mod.m-siaga .trn .tc{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;min-width:0}
+#mod.m-siaga .trn .tc>span{font-size:12px;color:var(--mute);white-space:nowrap}
+#mod.m-siaga .trn .tsep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
+#mod.m-siaga .trn button{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;font:inherit;color:var(--ink)}
+#mod.m-siaga .trn button:disabled{cursor:default;color:var(--mute)}
+#mod.m-siaga .trn button i{display:block;width:100%;max-width:56px;border-radius:6px 6px 0 0;transition:filter .2s ease,transform .15s ease}
 #mod.m-siaga .trn button:hover i{filter:brightness(1.08)}#mod.m-siaga .trn button:active i{transform:scaleY(.97)}
-#mod.m-siaga .trn button b{font-size:12px;font-variant-numeric:tabular-nums}
+#mod.m-siaga .trn button b{font-size:13px;font-variant-numeric:tabular-nums}
 #mod.m-siaga .trn button.on i{outline:2px solid #14202B;outline-offset:2px}
-#mod.m-siaga .trn .tl{display:flex;gap:5px}#mod.m-siaga .trn .tl span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
-#mod.m-siaga .trn .tt{font-size:12px;color:var(--mute);text-align:center}#mod.m-siaga .trn .tt b{color:var(--ink)}
-@media (max-width:520px){#mod.m-siaga .pseg{flex-wrap:nowrap;gap:3px}#mod.m-siaga .pseg button{padding:5px 8px;font-size:11.5px;min-height:36px}#mod.m-siaga .trn .ty{min-width:132px}}
+@media (max-width:520px){#mod.m-siaga .pseg{flex-wrap:nowrap;gap:3px}#mod.m-siaga .pseg button{padding:5px 8px;font-size:11.5px;min-height:36px}#mod.m-siaga .trn{gap:6px}}
 @media (prefers-reduced-motion:reduce){#mod.m-siaga .trn button i,#mod.m-siaga .pseg button{transition:none}}
 /* beranda (landing page) — ikut aturan styling README pusat: kartu kaca 22px, elemen dalam 14px, tombol pill, 3 animasi */
 #mod.m-beranda{--grad:linear-gradient(135deg,#D8432C 0%,#E5603F 55%,#F59A6B 100%)}
@@ -1366,7 +1366,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 <div class="wrap"><main class="main">
   <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
   <section class="panel">
-    <div class="pt"><h2>Indeks kabupaten per triwulan</h2><span>Klik batang untuk melihat triwulan itu</span></div>
+    <div class="pt"><h2 id="trnT">Indeks kabupaten per triwulan</h2><span>Klik batang untuk melihat periode itu</span></div>
     <div class="trn" id="trn"></div>
   </section>
   <div class="g g21">
@@ -2289,10 +2289,12 @@ function render(){
   $('pseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.p=+b.dataset.q;render()});
   // tren triwulan semua tahun
   const av=a=>a.length?Math.round(a.reduce((s,r)=>s+r[8],0)/a.length):null;
-  $('trn').innerHTML=YEARS.map(yy=>{const qs=[1,2,3,4].map(q=>av(TW.filter(r=>r[0]===yy*10+q)));const ya=av(R.filter(r=>r[0]===yy));
-    return `<div class="ty"><div class="tb">${qs.map((v,i)=>v==null?'<button disabled aria-hidden="true"></button>':`<button type="button" data-y="${yy}" data-q="${i+1}" class="${yy===y&&st.p===i+1?'on':''}" aria-label="Triwulan ${ROM[i+1]} ${yy}: indeks ${v}"><b>${v}</b><i style="height:${Math.max(4,v)}%;background:${KC[KAT(v)]}"></i></button>`).join('')}</div><div class="tl">${[1,2,3,4].map(q=>`<span>${ROM[q]}</span>`).join('')}</div><div class="tt">${yy} &middot; tahunan <b>${ya??'-'}</b></div></div>`}).join('');
-  $('trn').querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{st.y=+b.dataset.y;st.p=+b.dataset.q;render()});
-  {const t=$('trn'),on=t.querySelector('.on')||t.lastElementChild;if(on)t.scrollLeft=Math.max(0,on.offsetLeft-t.clientWidth+on.offsetWidth+40)}
+  // tren tahun terpilih: TW I-IV + tahunan (ikut tombol tahun)
+  const qv=[1,2,3,4].map(q=>av(TW.filter(r=>r[0]===y*10+q))),ya=av(R.filter(r=>r[0]===y));
+  const bar=(v,lab,q)=>v==null?`<div class="tc"><button disabled aria-label="${lab}: belum ada data"><b>&ndash;</b><i style="height:4%;background:var(--line)"></i></button><span>${lab}</span></div>`:`<div class="tc"><button type="button" data-q="${q}" class="${st.p===q?'on':''}" aria-label="${lab} ${y}: indeks ${v}"><b>${v}</b><i style="height:${Math.max(4,v)}%;background:${KC[KAT(v)]}"></i></button><span>${lab}</span></div>`;
+  $('trnT').textContent='Indeks kabupaten '+y+' per triwulan';
+  $('trn').innerHTML=qv.map((v,i)=>bar(v,'TW '+ROM[i+1],i+1)).join('')+'<div class="tsep" aria-hidden="true"></div>'+bar(ya,'Tahunan',0);
+  $('trn').querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{st.p=+b.dataset.q;render()});
   $('yl').textContent=y;$('py').disabled=y<=MINY;$('ny').disabled=y>=MAXY;
   const now=new Date(),cur=y===now.getFullYear();
   const pn=st.p?`Triwulan ${ROM[st.p]} ${y}`:'Tahun '+y,curQ=cur&&st.p===Math.floor(now.getMonth()/3)+1;
