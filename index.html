@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221449">
-<script src="soft.js?v=202612221449"></script>
-<script src="config.js?v=202612221449"></script>
-<script src="embedded.js?v=202612221449"></script>
-<script src="entries.js?v=202612221449"></script>
-<script src="kecmap_geo.js?v=202612221449"></script>
-<script src="kecmap.js?v=202612221449"></script>
-<script src="desa_geo.js?v=202612221449"></script>
-<script src="wilayah.js?v=202612221449"></script>
-<script src="icons.js?v=202612221449"></script>
+<link rel="stylesheet" href="soft.css?v=202612221453">
+<script src="soft.js?v=202612221453"></script>
+<script src="config.js?v=202612221453"></script>
+<script src="embedded.js?v=202612221453"></script>
+<script src="entries.js?v=202612221453"></script>
+<script src="kecmap_geo.js?v=202612221453"></script>
+<script src="kecmap.js?v=202612221453"></script>
+<script src="desa_geo.js?v=202612221453"></script>
+<script src="wilayah.js?v=202612221453"></script>
+<script src="icons.js?v=202612221453"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -2176,8 +2176,8 @@ const st={y:MAXY,k:null};
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// kategori: angka indeks, atau baris kecamatan (terjangkau pos ≤10 km / punya pos = minimal Tinggi, keputusan 22 Des 2026)
-const KAT=x=>{const a=Array.isArray(x),v=a?x[8]:x;return a&&x[6]>=100?0:v>=70?0:v>=50?1:2}, KN=['Tinggi','Sedang','Rendah'], KC=['#2E8B57','#E0A526','#D2483C'], KBG=['#E3F3EA','#FBF0D6','#FBE2DF'];
+// kategori murni dari angka indeks (22 Des 2026: user batalkan aturan 'dalam 10 km otomatis hijau')
+const KAT=x=>{const v=Array.isArray(x)?x[8]:x;return v>=70?0:v>=50?1:2}, KN=['Tinggi','Sedang','Rendah'], KC=['#2E8B57','#E0A526','#D2483C'], KBG=['#E3F3EA','#FBF0D6','#FBE2DF'];
 const tag=v=>`<span class="tag" style="background:${KBG[KAT(v)]};color:${KC[KAT(v)]==='#E0A526'?'#8A5A00':KC[KAT(v)]}">${KN[KAT(v)]}</span>`;
 const KOMP=[['Redkar',5,'redkar'],['ODOD',3,'odod'],['Sosialisasi',4,'sos'],['Layanan',15,'layanan'],['Pos damkar',6,'pos'],['Sumber air',7,'air']];
 function build(){
@@ -2193,7 +2193,7 @@ function build(){
   <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos di kecamatan atau pos terdekat ≤10 km = 100; ≤15 km = 80; ≤25 km = 60; lebih jauh = 40</td></tr>
   <tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Jumlah hidran kondisi baik: 0 unit = 20; 1 = 60; 2-3 = 80; 4 atau lebih = 100</td></tr>
   </tbody></table>
-  <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50. Kecamatan yang punya pos damkar atau berjarak ≤10 km dari pos terdekat langsung masuk ${tag(80)}.</p>`;
+  <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50.</p>`;
 }
 function pick(k){st.k=st.k===k?null:k;render()}
 function render(){
