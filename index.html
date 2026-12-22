@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221514">
-<script src="soft.js?v=202612221514"></script>
-<script src="config.js?v=202612221514"></script>
-<script src="embedded.js?v=202612221514"></script>
-<script src="entries.js?v=202612221514"></script>
-<script src="kecmap_geo.js?v=202612221514"></script>
-<script src="kecmap.js?v=202612221514"></script>
-<script src="desa_geo.js?v=202612221514"></script>
-<script src="wilayah.js?v=202612221514"></script>
-<script src="icons.js?v=202612221514"></script>
+<link rel="stylesheet" href="soft.css?v=202612221516">
+<script src="soft.js?v=202612221516"></script>
+<script src="config.js?v=202612221516"></script>
+<script src="embedded.js?v=202612221516"></script>
+<script src="entries.js?v=202612221516"></script>
+<script src="kecmap_geo.js?v=202612221516"></script>
+<script src="kecmap.js?v=202612221516"></script>
+<script src="desa_geo.js?v=202612221516"></script>
+<script src="wilayah.js?v=202612221516"></script>
+<script src="icons.js?v=202612221516"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -1446,7 +1446,7 @@ $('kt').innerHTML=`<div style="--tc:#D2483C"><i></i><span><b>Kebakaran</b><small
 // Kejadian terbaru (tanpa data pribadi: jenis, kecamatan, tanggal)
 const KD=P.kec||[],OB=P.obj||[];
 const ev=P.rows.filter(r=>r[1]).map(r=>({d:r[1],m:'pemadaman',ic:'flame',c:'#D2483C',j:'Kebakaran '+String(OB[r[4]]||'').toLowerCase().split(/[\/,(]/)[0].trim(),k:KD[r[2]]}))
- .concat(Y.rows.map(r=>({d:r[0],m:'penyelamatan',ic:'buoy',c:'#2FA67A',j:Y.kats[r[1]]||'Penyelamatan',k:r[2]>=0?Y.kecs[r[2]]:''}))).sort((a,b)=>b.d-a.d).slice(0,5);
+ .concat(Y.rows.map(r=>({d:r[0],m:'penyelamatan',ic:'buoy',c:'#2FA67A',j:NM[Y.kats[r[1]]]||Y.kats[r[1]]||'Penyelamatan',k:r[2]>=0?Y.kecs[r[2]]:''}))).sort((a,b)=>b.d-a.d).slice(0,5);
 const tcs=t=>String(t||'').toLowerCase().replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
 $('kb').innerHTML=ev.map(e=>`<li><a href="#${e.m}" style="--tc:${e.c}"><span class="ic">${I(e.ic)}</span><span class="tx"><b>${esc(e.j.replace(/\s+$/,''))}</b><small>${e.k&&e.k!=='Belum diisi'?'Kec. '+esc(tcs(e.k)):'Kecamatan belum diisi'}</small></span><time>${tgl(e.d)}</time></a></li>`).join('')||'<li class="note">Belum ada data.</li>';
 const L=(m,ic,c,b,t)=>`<a href="#${m}" style="--tc:${c}"><span class="ic">${I(ic)}</span><span><b>${b}</b><span>${t}</span></span></a>`;
