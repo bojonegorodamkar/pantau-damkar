@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221531">
-<script src="soft.js?v=202612221531"></script>
-<script src="config.js?v=202612221531"></script>
-<script src="embedded.js?v=202612221531"></script>
-<script src="entries.js?v=202612221531"></script>
-<script src="kecmap_geo.js?v=202612221531"></script>
-<script src="kecmap.js?v=202612221531"></script>
-<script src="desa_geo.js?v=202612221531"></script>
-<script src="wilayah.js?v=202612221531"></script>
-<script src="icons.js?v=202612221531"></script>
+<link rel="stylesheet" href="soft.css?v=202612221533">
+<script src="soft.js?v=202612221533"></script>
+<script src="config.js?v=202612221533"></script>
+<script src="embedded.js?v=202612221533"></script>
+<script src="entries.js?v=202612221533"></script>
+<script src="kecmap_geo.js?v=202612221533"></script>
+<script src="kecmap.js?v=202612221533"></script>
+<script src="desa_geo.js?v=202612221533"></script>
+<script src="wilayah.js?v=202612221533"></script>
+<script src="icons.js?v=202612221533"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -691,6 +691,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-siaga .trn button.on i{outline:2px solid #14202B;outline-offset:2px}
 #mod.m-siaga .trn .tl{display:flex;gap:5px}#mod.m-siaga .trn .tl span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
 #mod.m-siaga .trn .tt{font-size:12px;color:var(--mute);text-align:center}#mod.m-siaga .trn .tt b{color:var(--ink)}
+@media (max-width:520px){#mod.m-siaga .pseg{flex-wrap:nowrap;gap:3px}#mod.m-siaga .pseg button{padding:5px 8px;font-size:11.5px;min-height:36px}#mod.m-siaga .trn .ty{min-width:132px}}
 @media (prefers-reduced-motion:reduce){#mod.m-siaga .trn button i,#mod.m-siaga .pseg button{transition:none}}
 /* beranda (landing page) — ikut aturan styling README pusat: kartu kaca 22px, elemen dalam 14px, tombol pill, 3 animasi */
 #mod.m-beranda{--grad:linear-gradient(135deg,#D8432C 0%,#E5603F 55%,#F59A6B 100%)}
@@ -2293,6 +2294,7 @@ function render(){
   $('trn').innerHTML=YEARS.map(yy=>{const qs=[1,2,3,4].map(q=>av(TW.filter(r=>r[0]===yy*10+q)));const ya=av(R.filter(r=>r[0]===yy));
     return `<div class="ty"><div class="tb">${qs.map((v,i)=>v==null?'<button disabled aria-hidden="true"></button>':`<button type="button" data-y="${yy}" data-q="${i+1}" class="${yy===y&&st.p===i+1?'on':''}" aria-label="Triwulan ${ROM[i+1]} ${yy}: indeks ${v}"><b>${v}</b><i style="height:${Math.max(4,v)}%;background:${KC[KAT(v)]}"></i></button>`).join('')}</div><div class="tl">${[1,2,3,4].map(q=>`<span>${ROM[q]}</span>`).join('')}</div><div class="tt">${yy} &middot; tahunan <b>${ya??'-'}</b></div></div>`}).join('');
   $('trn').querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{st.y=+b.dataset.y;st.p=+b.dataset.q;render()});
+  {const t=$('trn'),on=t.querySelector('.on')||t.lastElementChild;if(on)t.scrollLeft=Math.max(0,on.offsetLeft-t.clientWidth+on.offsetWidth+40)}
   $('yl').textContent=y;$('py').disabled=y<=MINY;$('ny').disabled=y>=MAXY;
   const now=new Date(),cur=y===now.getFullYear();
   const pn=st.p?`Triwulan ${ROM[st.p]} ${y}`:'Tahun '+y,curQ=cur&&st.p===Math.floor(now.getMonth()/3)+1;
