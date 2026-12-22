@@ -95,7 +95,7 @@
     '#fMinta{display:inline-flex;align-items:center;gap:7px}#fMinta .ico{width:15px;height:15px}';
   function init() {
     var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
-    var TAB = { beranda: 'home', pemadaman: 'flame', penyelamatan: 'buoy', inspeksi: 'building', pemberdayaan: 'users', odod: 'door', sarana: 'truck', hydrant: 'droplet', siaga: 'gauge' };
+    var TAB = { beranda: 'home', pemadaman: 'flame', penyelamatan: 'buoy', inspeksi: 'building', pemberdayaan: 'users', odod: 'door', sarana: 'truck', hydrant: 'droplet', sop: 'list', siaga: 'gauge' };
     document.querySelectorAll('.tab[data-m] b').forEach(function (b) {
       var n = TAB[b.parentNode.getAttribute('data-m')]; if (n && !b.querySelector('.ico')) b.insertAdjacentHTML('afterbegin', ic(n));
     });

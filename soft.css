@@ -185,7 +185,7 @@ html.soft #mod table thead th{background:color-mix(in srgb,var(--brand) 8%,rgba(
 html.soft .tab{position:relative}
 html.soft .tab[data-m="beranda"]{--tc:#D8432C}html.soft .tab[data-m="pemadaman"]{--tc:#E8615A}html.soft .tab[data-m="penyelamatan"]{--tc:#2FA67A}html.soft .tab[data-m="inspeksi"]{--tc:#3B8FD9}
 html.soft .tab[data-m="pemberdayaan"]{--tc:#C960A8}html.soft .tab[data-m="odod"]{--tc:#D9822B}html.soft .tab[data-m="sarana"]{--tc:#7C5CE0}
-html.soft .tab[data-m="hydrant"]{--tc:#2E86C9}html.soft .tab[data-m="siaga"]{--tc:#2F9E6E}
+html.soft .tab[data-m="hydrant"]{--tc:#2E86C9}html.soft .tab[data-m="sop"]{--tc:#D8432C}html.soft .tab[data-m="siaga"]{--tc:#2F9E6E}
 @media (min-width:1100px){
   html.soft body{padding-left:272px}
   html.soft .top{-webkit-backdrop-filter:none;backdrop-filter:none;padding-bottom:18px}
