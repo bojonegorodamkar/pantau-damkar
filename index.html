@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221150">
-<script src="soft.js?v=202612221150"></script>
-<script src="config.js?v=202612221150"></script>
-<script src="embedded.js?v=202612221150"></script>
-<script src="entries.js?v=202612221150"></script>
-<script src="kecmap_geo.js?v=202612221150"></script>
-<script src="kecmap.js?v=202612221150"></script>
-<script src="desa_geo.js?v=202612221150"></script>
-<script src="wilayah.js?v=202612221150"></script>
-<script src="icons.js?v=202612221150"></script>
+<link rel="stylesheet" href="soft.css?v=202612221436">
+<script src="soft.js?v=202612221436"></script>
+<script src="config.js?v=202612221436"></script>
+<script src="embedded.js?v=202612221436"></script>
+<script src="entries.js?v=202612221436"></script>
+<script src="kecmap_geo.js?v=202612221436"></script>
+<script src="kecmap.js?v=202612221436"></script>
+<script src="desa_geo.js?v=202612221436"></script>
+<script src="wilayah.js?v=202612221436"></script>
+<script src="icons.js?v=202612221436"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -686,28 +686,29 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-beranda .pt a,#mod.m-beranda .note a{color:#B5321E;font-weight:700}
 #mod.m-beranda .note{font-size:13px;color:#5E4E55}
 /* hero */
-#mod.m-beranda .hero{position:relative;overflow:hidden;border-radius:22px;padding:26px 28px;color:#fff;background:var(--grad);box-shadow:0 14px 40px rgba(216,67,44,.28)}
-#mod.m-beranda .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
-#mod.m-beranda .hero h2{font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2;text-shadow:0 1px 1px rgba(120,30,10,.3)}
-#mod.m-beranda .hero p{margin-top:6px;font-size:16px;font-weight:600;max-width:60ch;text-shadow:0 1px 1px rgba(120,30,10,.3)}
+#mod.m-beranda .hero{position:relative;overflow:hidden;border-radius:22px;padding:26px 28px 26px 34px;color:#2E2228;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(46,34,40,.08)}
+#mod.m-beranda .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--grad)}
+
+#mod.m-beranda .hero h2{font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2;color:#2E2228}
+#mod.m-beranda .hero p{margin-top:6px;font-size:16px;color:#5E4E55;max-width:62ch;line-height:1.5}
 #mod.m-beranda .ha{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
 #mod.m-beranda .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 20px;border-radius:999px;font:700 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,box-shadow .2s ease,filter .2s ease;touch-action:manipulation}
 #mod.m-beranda .btn .ico{width:19px;height:19px}
-#mod.m-beranda .btn.w{background:#fff;color:#B5321E;box-shadow:0 4px 14px rgba(120,30,10,.18)}
-#mod.m-beranda .btn.o{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.75);text-shadow:0 1px 1px rgba(120,30,10,.3)}
+#mod.m-beranda .btn.w{background:var(--grad);color:#fff;text-shadow:0 1px 1px rgba(120,30,10,.3);box-shadow:0 6px 18px rgba(216,67,44,.25)}
+#mod.m-beranda .btn.o{background:#fff;color:#B5321E;border-color:#EBC9C1}
 #mod.m-beranda .btn:hover{filter:brightness(1.05)}#mod.m-beranda .btn:active{transform:scale(.95)}
 #mod.m-beranda .btn .cv{width:16px;height:16px;transition:transform .2s ease}
 #mod.m-beranda .btn[aria-expanded=true] .cv{transform:rotate(180deg)}
 #mod.m-beranda .rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.55);pointer-events:none;animation:brip .55s ease-out forwards}
-#mod.m-beranda .btn.w .rip{background:rgba(216,67,44,.25)}
+#mod.m-beranda .btn.o .rip{background:rgba(216,67,44,.2)}
 @keyframes brip{to{transform:scale(2.6);opacity:0}}
 /* dropdown 10 pos */
-#mod.m-beranda .pl{position:relative;z-index:1;margin-top:14px;padding:12px;border-radius:18px;background:rgba(255,255,255,.95);color:#2E2228;box-shadow:0 10px 30px rgba(120,30,10,.2)}
+#mod.m-beranda .pl{position:relative;z-index:1;margin-top:16px;padding-top:14px;border-top:1px solid #EFE3E6;color:#2E2228}
 #mod.m-beranda .pl[hidden]{display:none}
 #mod.m-beranda .pm{font-size:13px;color:#5E4E55;padding:2px 4px 10px}
 #mod.m-beranda .pm.err{color:#7A5200;background:#FFF4DA;border-radius:10px;padding:8px 10px;margin-bottom:8px}
 #mod.m-beranda .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-#mod.m-beranda .pi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#FAF5F6;border:1px solid transparent;min-width:0}
+#mod.m-beranda .pi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #F1E6E9;min-width:0}
 #mod.m-beranda .pi.dk{border-color:#D8432C;background:#FDECE8}
 #mod.m-beranda .pi .pn{flex:1;min-width:0}
 #mod.m-beranda .pi b{display:block;font-size:15px}
@@ -975,7 +976,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   </section>
   <section class="panel" aria-labelledby="ppT">
     <div class="pt"><h2 id="ppT">Dokumen publik (PPID)</h2><span>Dokumen dibuka di <a href="https://dindamkar.bojonegorokab.go.id" target="_blank" rel="noopener">web resmi Dindamkar</a></span></div>
-    <div class="dd"><div class="dg"><h3>Perencanaan</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/renstra-pd-2025-2029" target="_blank" rel="noopener">Renstra 2025-2029</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/rencana-kerja-2026" target="_blank" rel="noopener">Rencana Kerja 2026</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/dpa-2026" target="_blank" rel="noopener">DPA 2026</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/renja-perubahan-2025" target="_blank" rel="noopener">Renja Perubahan 2025</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/renaksi-tahun-2025" target="_blank" rel="noopener">Rencana Aksi 2025</a></li></ul></div><div class="dg"><h3>Kinerja</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/perjanjian-kinerja-1" target="_blank" rel="noopener">Perjanjian Kinerja</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/laporan-kinerja" target="_blank" rel="noopener">Laporan Kinerja</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/lkjip-tahun-2024" target="_blank" rel="noopener">LKjIP 2024</a></li></ul></div><div class="dg"><h3>Pelayanan</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/sop-pelayanan" target="_blank" rel="noopener">SOP pelayanan</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/akses-informasi" target="_blank" rel="noopener">Akses informasi</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/aset-inventaris" target="_blank" rel="noopener">Aset dan inventaris</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/produk-hukum" target="_blank" rel="noopener">Produk hukum</a></li></ul></div><div class="dg"><h3>Data</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/kebakaran-tahun-2025" target="_blank" rel="noopener">Kebakaran tahun 2025</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/jumlah-hydrant" target="_blank" rel="noopener">Jumlah hydrant</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/sistem-proteksi-kebakaran" target="_blank" rel="noopener">Sistem proteksi kebakaran</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/data-personil" target="_blank" rel="noopener">Data personil</a></li></ul></div></div>
+    <div class="dd"><div class="dg"><h3>Perencanaan</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/renstra-pd-2025-2029" target="_blank" rel="noopener">Renstra 2025-2029</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/rencana-kerja-2026" target="_blank" rel="noopener">Rencana Kerja 2026</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/dpa-2026" target="_blank" rel="noopener">DPA 2026</a></li></ul></div><div class="dg"><h3>Kinerja</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/perjanjian-kinerja-1" target="_blank" rel="noopener">Perjanjian Kinerja</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/laporan-kinerja" target="_blank" rel="noopener">Laporan Kinerja</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/lkjip-tahun-2024" target="_blank" rel="noopener">LKjIP 2024</a></li></ul></div><div class="dg"><h3>Pelayanan</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/sop-pelayanan" target="_blank" rel="noopener">SOP pelayanan</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/produk-hukum" target="_blank" rel="noopener">Produk hukum</a></li></ul></div><div class="dg"><h3>Data</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/kebakaran-tahun-2025" target="_blank" rel="noopener">Kebakaran tahun 2025</a></li></ul></div></div>
     <p class="note" style="margin-top:10px">Permohonan informasi publik lainnya: <a href="http://ppid.bojonegorokab.go.id/" target="_blank" rel="noopener">PPID Kabupaten Bojonegoro</a>.</p>
   </section>
 </main>
