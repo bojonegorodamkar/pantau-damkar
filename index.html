@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221522">
-<script src="soft.js?v=202612221522"></script>
-<script src="config.js?v=202612221522"></script>
-<script src="embedded.js?v=202612221522"></script>
-<script src="entries.js?v=202612221522"></script>
-<script src="kecmap_geo.js?v=202612221522"></script>
-<script src="kecmap.js?v=202612221522"></script>
-<script src="desa_geo.js?v=202612221522"></script>
-<script src="wilayah.js?v=202612221522"></script>
-<script src="icons.js?v=202612221522"></script>
+<link rel="stylesheet" href="soft.css?v=202612221531">
+<script src="soft.js?v=202612221531"></script>
+<script src="config.js?v=202612221531"></script>
+<script src="embedded.js?v=202612221531"></script>
+<script src="entries.js?v=202612221531"></script>
+<script src="kecmap_geo.js?v=202612221531"></script>
+<script src="kecmap.js?v=202612221531"></script>
+<script src="desa_geo.js?v=202612221531"></script>
+<script src="wilayah.js?v=202612221531"></script>
+<script src="icons.js?v=202612221531"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -675,6 +675,23 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 
 /* pilihan filter jangan melebihi layar HP */
 #mod .filters select{max-width:calc(100vw - 110px)}
+/* siaga: periode + tren triwulan */
+#mod.m-siaga .pseg{display:inline-flex;flex-wrap:wrap;gap:4px}
+#mod.m-siaga .pseg button{font:600 12px Figtree,sans-serif;min-height:32px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--mute);cursor:pointer;transition:transform .15s ease}
+#mod.m-siaga .pseg button:active{transform:scale(.95)}
+#mod.m-siaga .pseg button.on{background:#2F9E6E;border-color:#2F9E6E;color:#fff}
+#mod.m-siaga .pseg button:disabled{opacity:.4;cursor:default}
+#mod.m-siaga .trn{display:flex;align-items:flex-end;gap:14px;overflow-x:auto;padding:4px 2px 2px}
+#mod.m-siaga .trn .ty{display:flex;flex-direction:column;gap:6px;min-width:150px;flex:1}
+#mod.m-siaga .trn .tb{display:flex;align-items:flex-end;gap:5px;height:130px;border-bottom:1px solid var(--line)}
+#mod.m-siaga .trn button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink)}
+#mod.m-siaga .trn button i{display:block;width:100%;max-width:30px;border-radius:5px 5px 0 0;transition:filter .2s ease,transform .15s ease}
+#mod.m-siaga .trn button:hover i{filter:brightness(1.08)}#mod.m-siaga .trn button:active i{transform:scaleY(.97)}
+#mod.m-siaga .trn button b{font-size:12px;font-variant-numeric:tabular-nums}
+#mod.m-siaga .trn button.on i{outline:2px solid #14202B;outline-offset:2px}
+#mod.m-siaga .trn .tl{display:flex;gap:5px}#mod.m-siaga .trn .tl span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+#mod.m-siaga .trn .tt{font-size:12px;color:var(--mute);text-align:center}#mod.m-siaga .trn .tt b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){#mod.m-siaga .trn button i,#mod.m-siaga .pseg button{transition:none}}
 /* beranda (landing page) — ikut aturan styling README pusat: kartu kaca 22px, elemen dalam 14px, tombol pill, 3 animasi */
 #mod.m-beranda{--grad:linear-gradient(135deg,#D8432C 0%,#E5603F 55%,#F59A6B 100%)}
 #mod.m-beranda .wrap{max-width:1280px;margin:0 auto}
@@ -965,11 +982,11 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <section class="alur" aria-labelledby="alT">
     <h2 id="alT" class="sr">Alur penanganan laporan</h2>
     <a class="alimg" href="https://dindamkar.bojonegorokab.go.id/ppid/sop-pelayanan" target="_blank" rel="noopener" aria-label="Alur penanganan laporan, sesuai SOP Dinas Pemadam Kebakaran (buka SOP)">
-      <picture><source media="(max-width:640px)" srcset="img/alur-laporan-hp.svg?v=2"><img src="img/alur-laporan.svg?v=2" width="1280" height="468" alt="" decoding="async"></picture>
+      <picture><source media="(max-width:640px)" srcset="img/alur-laporan-hp.svg?v=3"><img src="img/alur-laporan.svg?v=3" width="1280" height="468" alt="" decoding="async"></picture>
     </a>
     <div class="sr"><ol class="al">
       <li><b>Laporan diterima</b><span>Lewat telepon atau WhatsApp, warga datang langsung ke pos, media online, atau dilihat sendiri oleh petugas.</span></li>
-      <li><b>Pos terdekat berangkat</b><span>Target respon time paling lama 15 menit untuk lokasi sampai 8 km dari pos.</span></li>
+      <li><b>Pos terdekat berangkat</b><span>Target respon time paling lama 15 menit untuk lokasi sampai 7,5 km dari pos.</span></li>
       <li><b>Penanganan di lokasi</b><span>Komandan regu menilai kondisi. Penyelamatan jiwa diutamakan, lalu api dilokalisir dan dipadamkan.</span></li>
       <li><b>Dinyatakan selesai</b><span>Api dinyatakan padam bila tidak ada nyala ulang, asap, maupun bara. Kejadian lalu dicatat dan tampil di dashboard ini.</span></li>
     </ol></div>
@@ -1345,9 +1362,14 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <div class="fg"><span class="fl">Tahun</span>
     <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
     <button class="all" id="all" aria-pressed="false">Semua</button></div>
+  <div class="fg"><span class="fl">Periode</span><div class="pseg" id="pseg" role="group" aria-label="Pilih periode"></div></div>
 </div></div>
 <div class="wrap"><main class="main">
   <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+  <section class="panel">
+    <div class="pt"><h2>Indeks kabupaten per triwulan</h2><span>Klik batang untuk melihat triwulan itu</span></div>
+    <div class="trn" id="trn"></div>
+  </section>
   <div class="g g21">
     <section class="panel">
       <div class="pt"><h2>Peta kesiapan per kecamatan</h2><span>Hijau tinggi, kuning sedang, merah rendah</span></div>
@@ -2233,7 +2255,8 @@ const D=(window.__LIVE&&window.__LIVE['siaga'])||window.__EMB['siaga'];
 // rows: [tahun, kecamatan, jml desa, sODOD, sSosialisasi, sRedkar, sPos, sAir, indeks, kebakaran tahun itu, desa dikunjungi ODOD, kegiatan sosialisasi, desa ber-Redkar, jarak pos km (0 = ada pos), hidran baik]
 D.rows.forEach(r=>{if(r.length<17){r[15]=0;r[16]=0}});if(D.bobot.layanan==null)D.bobot.layanan=0;if(D.penuh==null)D.penuh=5;
 const R=D.rows,B=D.bobot,YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
-const st={y:MAXY,k:null};
+const TW=D.tw||[],ROM=['','I','II','III','IV'],QEND=['','31 Mar','30 Jun','30 Sep','31 Des'];
+const st={y:MAXY,k:null,p:0};
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2243,8 +2266,8 @@ const tag=v=>`<span class="tag" style="background:${KBG[KAT(v)]};color:${KC[KAT(
 const JK=String((window.__EMB&&__EMB.siaga&&__EMB.siaga.jangkau)||7.5).replace('.',',');
 const KOMP=[['Redkar',5,'redkar'],['ODOD',3,'odod'],['Sosialisasi',4,'sos'],['Layanan',15,'layanan'],['Pos damkar',6,'pos'],['Sumber air',7,'air']];
 function build(){
-  $('py').onclick=()=>{st.y=Math.max(MINY,st.y-1);render()};
-  $('ny').onclick=()=>{st.y=Math.min(MAXY,st.y+1);render()};
+  $('py').onclick=()=>{st.y=Math.max(MINY,st.y-1);st.p=0;render()};
+  $('ny').onclick=()=>{st.y=Math.min(MAXY,st.y+1);st.p=0;render()};
   $('all').hidden=true;
   $('cara').innerHTML=`<p>Indeks Siap Siaga mengukur kesiapan tiap kecamatan menghadapi kebakaran. Nilai 0 sampai 100, dihitung dari ${KOMP.filter(c=>B[c[2]]>0).length} komponen:</p>
   <table class="cara"><thead><tr><th>Komponen</th><th class="r">Bobot</th><th>Cara menilai (nilai 0-100)</th></tr></thead><tbody>
@@ -2255,17 +2278,28 @@ function build(){
   <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Persentase desa yang pusatnya berjarak ≤ ${JK} km dari pos terdekat (Permendagri 62/2008: daerah layanan WMK paling jauh radius 7,5 km, waktu tanggap 15 menit). Jarak dihitung garis lurus</td></tr>
   ${B.air>0?`<tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Jumlah hidran kondisi baik: 0 unit = 20; 1 = 60; 2-3 = 80; 4 atau lebih = 100</td></tr>`:''}
   </tbody></table>
-  <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50.</p>`;
+  <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50.</p>
+  <p class="note"><b>Tahunan dan triwulan.</b> Indeks triwulan dihitung dengan cara yang sama, memakai data 12 bulan sampai akhir triwulan itu (triwulan berjalan: sampai hari ini). Indeks tahunan = posisi akhir tahun.</p>`;
 }
 function pick(k){st.k=st.k===k?null:k;render()}
 function render(){
-  const y=st.y,rs=R.filter(r=>r[0]===y).sort((a,b)=>b[8]-a[8]);
+  const y=st.y,src=st.p?TW.filter(r=>r[0]===y*10+st.p):R.filter(r=>r[0]===y),rs=src.sort((a,b)=>b[8]-a[8]);
+  // pilihan periode
+  const has=q=>TW.some(r=>r[0]===y*10+q);
+  $('pseg').innerHTML=['Tahunan','TW I','TW II','TW III','TW IV'].map((t,q)=>`<button type="button" data-q="${q}"${q===st.p?' class="on" aria-pressed="true"':' aria-pressed="false"'}${q&&!has(q)?' disabled':''}>${t}</button>`).join('');
+  $('pseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.p=+b.dataset.q;render()});
+  // tren triwulan semua tahun
+  const av=a=>a.length?Math.round(a.reduce((s,r)=>s+r[8],0)/a.length):null;
+  $('trn').innerHTML=YEARS.map(yy=>{const qs=[1,2,3,4].map(q=>av(TW.filter(r=>r[0]===yy*10+q)));const ya=av(R.filter(r=>r[0]===yy));
+    return `<div class="ty"><div class="tb">${qs.map((v,i)=>v==null?'<button disabled aria-hidden="true"></button>':`<button type="button" data-y="${yy}" data-q="${i+1}" class="${yy===y&&st.p===i+1?'on':''}" aria-label="Triwulan ${ROM[i+1]} ${yy}: indeks ${v}"><b>${v}</b><i style="height:${Math.max(4,v)}%;background:${KC[KAT(v)]}"></i></button>`).join('')}</div><div class="tl">${[1,2,3,4].map(q=>`<span>${ROM[q]}</span>`).join('')}</div><div class="tt">${yy} &middot; tahunan <b>${ya??'-'}</b></div></div>`}).join('');
+  $('trn').querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{st.y=+b.dataset.y;st.p=+b.dataset.q;render()});
   $('yl').textContent=y;$('py').disabled=y<=MINY;$('ny').disabled=y>=MAXY;
   const now=new Date(),cur=y===now.getFullYear();
-  $('lead').textContent=`Kesiapan tiap kecamatan menghadapi kebakaran, ${cur?'12 bulan terakhir sampai hari ini':'tahun '+y}.`;
+  const pn=st.p?`Triwulan ${ROM[st.p]} ${y}`:'Tahun '+y,curQ=cur&&st.p===Math.floor(now.getMonth()/3)+1;
+  $('lead').textContent=`Kesiapan tiap kecamatan menghadapi kebakaran. ${pn}: data 12 bulan sampai ${(cur&&(!st.p||curQ))?'hari ini':(st.p?QEND[st.p]:'31 Des')+' '+y}.`;
   const avg=Math.round(rs.reduce((a,r)=>a+r[8],0)/rs.length),by=[[],[],[]];rs.forEach(r=>by[KAT(r)].push(r[1]));
   $('kpis').innerHTML=`
-   <div class="kpi hero"><div class="kl">Indeks kabupaten</div><div class="kv">${avg}<small style="font-size:16px;opacity:.7">/100</small></div><div class="ks">rata-rata ${rs.length} kecamatan</div></div>
+   <div class="kpi hero"><div class="kl">Indeks kabupaten &middot; ${st.p?"TW "+ROM[st.p]:"tahunan"}</div><div class="kv">${avg}<small style="font-size:16px;opacity:.7">/100</small></div><div class="ks">rata-rata ${rs.length} kecamatan</div></div>
    <div class="kpi"><div class="kl">Siaga tinggi</div><div class="kv" style="color:${KC[0]}">${by[0].length}</div><div class="ks">kecamatan</div></div>
    <div class="kpi"><div class="kl">Siaga sedang</div><div class="kv" style="color:#B07D0A">${by[1].length}</div><div class="ks">kecamatan</div></div>
    <div class="kpi"><div class="kl">Siaga rendah</div><div class="kv" style="color:${KC[2]}">${by[2].length}</div><div class="ks">${by[2].length?esc(by[2].join(', ')):'tidak ada'}</div></div>`;
@@ -2283,10 +2317,10 @@ function render(){
   $('subD').innerHTML=`Indeks <b>${r[8]}</b> / 100 ${tag(r)}`;
   const ket=[`${fmt(r[12])} dari ${r[2]} desa punya Redkar`,`${fmt(r[10])} dari ${r[2]} desa dikunjungi`,`${fmt(r[11])} kegiatan, ${r[2]} desa`,`${fmt(r[16])} kejadian dilayani, ${r[2]} desa`,(r[17]!=null?`${r[17]} dari ${r[18]} desa ≤ ${JK} km dari pos. `:'')+(r[13]?`Pos terdekat ±${String(r[13]).replace('.',',')} km dari pusat kecamatan`:'Ada pos di kecamatan ini'),r[14]?`${r[14]} hidran kondisi baik`:'Belum ada hidran tercatat'];
   $('det').innerHTML=KOMP.map((c,i)=>B[c[2]]>0&&`<div class="br"><span class="bn"><b>${c[0]}</b> <em class="note">· bobot ${B[c[2]]}%</em><br><span class="note">${ket[i]}</span></span><span class="bv">${r[c[1]]}</span><span class="bt"><span class="bf" style="display:block;width:${r[c[1]]}%;background:${KC[KAT(r[c[1]])]}"></span></span></div>`).filter(Boolean).join('')+
-    `<p class="note">Kebakaran di ${esc(r[1])} tahun ${y}: <b>${fmt(r[9])}</b> kejadian ditangani.</p>`;
+    `<p class="note">Kebakaran di ${esc(r[1])} ${st.p?'triwulan '+ROM[st.p]+' '+y:'tahun '+y}: <b>${fmt(r[9])}</b> kejadian ditangani.</p>`;
   // tabel
   $('subT').textContent=rs.length+' kecamatan';
-  $('tbl').innerHTML='<thead><tr><th>Kecamatan</th><th class="r">Indeks</th><th>Kategori</th><th class="r">Desa ber-Redkar</th><th class="r">Desa dikunjungi ODOD</th><th class="r">Sosialisasi</th><th class="r">Kejadian dilayani</th><th>Pos damkar</th><th class="r">Hydrant</th><th class="r">Kebakaran '+y+'</th></tr></thead><tbody>'+
+  $('tbl').innerHTML='<thead><tr><th>Kecamatan</th><th class="r">Indeks</th><th>Kategori</th><th class="r">Desa ber-Redkar</th><th class="r">Desa dikunjungi ODOD</th><th class="r">Sosialisasi</th><th class="r">Kejadian dilayani</th><th>Pos damkar</th><th class="r">Hydrant</th><th class="r">Kebakaran '+(st.p?'TW '+ROM[st.p]+' ':'')+y+'</th></tr></thead><tbody>'+
     rs.map(r=>`<tr><td class="nk">${esc(r[1])}</td><td class="r"><b>${r[8]}</b></td><td>${tag(r)}</td><td class="r" title="skor ${r[5]}">${r[12]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[3]}">${r[10]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[4]}">${r[11]} <span class="dn">giat</span></td><td class="r" title="skor ${r[15]}">${fmt(r[16])}</td><td title="skor ${r[6]}">${r[17]!=null?r[17]+'<span class="dn">/'+r[18]+' desa terjangkau</span>':''}${r[13]?'':' <span class="dn">&middot; ada pos</span>'}</td><td class="r" title="skor ${r[7]}">${r[14]||'<span class="dn">&ndash;</span>'}</td><td class="r">${fmt(r[9])}</td></tr>`).join('')+'</tbody>';
 }
 build();render();

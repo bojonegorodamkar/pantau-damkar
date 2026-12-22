@@ -337,9 +337,17 @@ def build_siaga(out):
     rk = rk.dropna(subset=["kec", "desa"])
     today = int(pd.Timestamp.today().strftime("%Y%m%d"))
     years = sorted({r[0] for r in O["rows"]})
-    rows = []
+    # Periode: tahunan (q=0) + triwulan I-IV (q=1..4) yang sudah dimulai.
+    # Tiap periode memakai jendela 12 bulan yang berakhir di akhir periode (atau hari ini).
+    QS, QE = [101, 401, 701, 1001], [331, 630, 930, 1231]
+    per = []
     for y in years:
-        end = min(y * 10000 + 1231, today); start = end - 10000  # 12 bulan terakhir
+        per.append((y, 0))
+        per += [(y, q) for q in range(1, 5) if y * 10000 + QS[q - 1] <= today]
+    rows, tw = [], []
+    for y, q in per:
+        end = min(y * 10000 + QE[(q or 4) - 1], today); start = end - 10000
+        qs = y * 10000 + (QS[q - 1] if q else 101)
         vis = {}
         for r in O["rows"]:
             if start < r[1] <= end and r[2] is not None and r[3] is not None:
@@ -361,7 +369,7 @@ def build_siaga(out):
                 k = _nk(r[1]); hyd[k] = hyd.get(k, 0) + r[6]
         kej = {}
         for r in P["rows"]:
-            if r[0] == y:
+            if (r[0] == y) if not q else (r[1] and qs <= r[1] <= end):
                 k = _nk(P["kec"][r[2]]); kej[k] = kej.get(k, 0) + 1
         lay = {}
         for r in P["rows"]:
@@ -384,9 +392,9 @@ def build_siaga(out):
             h = hyd.get(k, 0); s5 = 20 if h == 0 else 60 if h == 1 else 80 if h < 4 else 100
             ly = lay.get(k, 0); s6 = min(100, ly / n / LAYANAN_PENUH * 100)
             iss = (BOBOT["odod"] * s1 + BOBOT["sos"] * s2 + BOBOT["redkar"] * s3 + BOBOT["pos"] * s4 + BOBOT["air"] * s5 + BOBOT["layanan"] * s6) / 100
-            rows.append([y, nama[k], n, round(s1), round(s2), round(s3), s4, s5, round(iss),
+            (tw if q else rows).append([y * 10 + q if q else y, nama[k], n, round(s1), round(s2), round(s3), s4, s5, round(iss),
                          kej.get(k, 0), od, so, rd, 0 if ada else round(dist, 1), h, round(s6), ly, tj, len(dpt[k])])
-    return dict(bobot=BOBOT, penuh=LAYANAN_PENUH, jangkau=JANGKAU_KM, rows=rows)
+    return dict(bobot=BOBOT, penuh=LAYANAN_PENUH, jangkau=JANGKAU_KM, rows=rows, tw=tw)
 
 
 BUILDERS = dict(pemadaman=build_pemadaman, penyelamatan=build_penyelamatan,

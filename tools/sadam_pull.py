@@ -275,11 +275,18 @@ def main():
             if r[2] is not None:
                 kej[(r[0], nk(P["kec"][r[2]]))] = kej.get((r[0], nk(P["kec"][r[2]])), 0) + 1
         today = int(datetime.now(WIB).strftime("%Y%m%d"))
-        for r in S["rows"]:
-            r[9] = kej.get((r[0], nk(r[1])), 0)
+        QS, QE = [101, 401, 701, 1001], [331, 630, 930, 1231]
+        for r in S["rows"] + S.get("tw", []):
+            tri = r[0] > 9999  # baris triwulan: r[0] = tahun*10 + triwulan
+            y, q = (r[0] // 10, r[0] % 10) if tri else (r[0], 0)
+            end = min(y * 10000 + QE[(q or 4) - 1], today); start = end - 10000; k = nk(r[1])
+            if tri:
+                qs = y * 10000 + QS[q - 1]
+                r[9] = sum(1 for x in P["rows"] if x[1] and qs <= x[1] <= end and x[2] is not None and nk(P["kec"][x[2]]) == k)
+            else:
+                r[9] = kej.get((r[0], k), 0)
             if len(r) < 17 or "layanan" not in B:
                 continue
-            end = min(r[0] * 10000 + 1231, today); start = end - 10000; k = nk(r[1])
             ly = sum(1 for q in P["rows"] if start < q[1] <= end and q[2] is not None and q[2] >= 0 and nk(P["kec"][q[2]]) == k)
             ly += sum(1 for q in Y["rows"] if start < q[0] <= end and q[2] is not None and q[2] >= 0 and nk(Y["kecs"][q[2]]) == k)
             r[16] = ly; r[15] = round(min(100, ly / r[2] / penuh * 100))
