@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221510">
-<script src="soft.js?v=202612221510"></script>
-<script src="config.js?v=202612221510"></script>
-<script src="embedded.js?v=202612221510"></script>
-<script src="entries.js?v=202612221510"></script>
-<script src="kecmap_geo.js?v=202612221510"></script>
-<script src="kecmap.js?v=202612221510"></script>
-<script src="desa_geo.js?v=202612221510"></script>
-<script src="wilayah.js?v=202612221510"></script>
-<script src="icons.js?v=202612221510"></script>
+<link rel="stylesheet" href="soft.css?v=202612221514">
+<script src="soft.js?v=202612221514"></script>
+<script src="config.js?v=202612221514"></script>
+<script src="embedded.js?v=202612221514"></script>
+<script src="entries.js?v=202612221514"></script>
+<script src="kecmap_geo.js?v=202612221514"></script>
+<script src="kecmap.js?v=202612221514"></script>
+<script src="desa_geo.js?v=202612221514"></script>
+<script src="wilayah.js?v=202612221514"></script>
+<script src="icons.js?v=202612221514"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -751,6 +751,29 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-beranda ol.al li::before{content:counter(al);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;margin-bottom:10px;font-weight:800;color:#fff;background:var(--grad)}
 #mod.m-beranda ol.al b{display:block;font-size:15px}
 #mod.m-beranda ol.al span{display:block;font-size:13px;color:#5E4E55;margin-top:4px;line-height:1.5}
+/* kapan telepon */
+#mod.m-beranda .kt{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#mod.m-beranda .kt div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7)}
+#mod.m-beranda .kt i{flex:0 0 10px;height:10px;border-radius:50%;background:var(--tc)}
+#mod.m-beranda .kt b{display:block;font-size:15px}
+#mod.m-beranda .kt small{display:block;font-size:13px;color:#5E4E55}
+/* kejadian terbaru */
+#mod.m-beranda ul.kb{list-style:none;display:flex;flex-direction:column;gap:8px}
+#mod.m-beranda ul.kb a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);color:#2E2228;text-decoration:none;min-height:44px;transition:transform .15s ease,background .2s ease}
+#mod.m-beranda ul.kb a:hover{background:#fff}#mod.m-beranda ul.kb a:active{transform:scale(.98)}
+#mod.m-beranda ul.kb .ic{flex:0 0 36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 14%,#fff);color:var(--tc)}
+#mod.m-beranda ul.kb .ic .ico{width:19px;height:19px}
+#mod.m-beranda ul.kb .tx{flex:1;min-width:0}
+#mod.m-beranda ul.kb b{display:block;font-size:15px}
+#mod.m-beranda ul.kb small{display:block;font-size:13px;color:#5E4E55}
+#mod.m-beranda ul.kb time{font-size:13px;font-weight:700;color:#5E4E55;white-space:nowrap}
+/* tips */
+#mod.m-beranda .tp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#mod.m-beranda .tp div{padding:16px;border-radius:14px;background:rgba(255,255,255,.7);border-top:3px solid #E5603F}
+#mod.m-beranda .tp b{display:block;font-size:15px}
+#mod.m-beranda .tp span{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:#5E4E55}
+@media (max-width:1000px){#mod.m-beranda .tp{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){#mod.m-beranda .tp,#mod.m-beranda .kt{grid-template-columns:1fr}#mod.m-beranda ul.kb a{flex-wrap:wrap}#mod.m-beranda ul.kb time{margin-left:48px}}
 /* tentang */
 #mod.m-beranda .td{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
 #mod.m-beranda .td h3,#mod.m-beranda .dg h3{font-size:13px;font-weight:800;color:#B5321E;margin:16px 0 8px}
@@ -951,13 +974,32 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
       <li><b>Dinyatakan selesai</b><span>Api dinyatakan padam bila tidak ada nyala ulang, asap, maupun bara. Kejadian lalu dicatat dan tampil di dashboard ini.</span></li>
     </ol></div>
   </section>
+  <section class="panel" aria-labelledby="ktT">
+    <div class="pt"><h2 id="ktT">Kapan menghubungi Damkar?</h2><span>Bukan hanya kebakaran. Semua layanan gratis.</span></div>
+    <div class="kt" id="kt"></div>
+  </section>
   <section class="panel" aria-labelledby="bkT">
     <div class="pt"><h2 id="bkT">Ringkasan</h2><span id="bkS"></span></div>
     <div class="bk" id="bk"></div>
   </section>
+  <section class="panel" aria-labelledby="kbT">
+    <div class="pt"><h2 id="kbT">Kejadian terbaru</h2><span>Diperbarui otomatis dari SADAM</span></div>
+    <ul class="kb" id="kb"></ul>
+  </section>
   <section class="panel" aria-labelledby="lyT">
     <div class="pt"><h2 id="lyT">Layanan Damkar</h2><span>Klik untuk melihat datanya</span></div>
     <div class="ly" id="ly"></div>
+  </section>
+  <section class="panel" aria-labelledby="tpT">
+    <div class="pt"><h2 id="tpT">Cegah kebakaran di rumah</h2><span>Kebiasaan kecil yang paling sering jadi penyebab</span></div>
+    <div class="tp">
+      <div><b>Tabung LPG</b><span>Pasang regulator dan selang ber-SNI. Cium bau gas? Jangan nyalakan api atau saklar, buka pintu dan jendela, lepas regulator, bawa tabung ke luar.</span></div>
+      <div><b>Listrik</b><span>Jangan menumpuk banyak steker di satu stop kontak. Ganti kabel yang terkelupas, pakai MCB yang sesuai, cabut alat listrik saat bepergian.</span></div>
+      <div><b>Bakar sampah dan lahan</b><span>Hindari membakar saat angin kencang dan musim kemarau. Jangan tinggalkan api sampai benar-benar padam, sediakan air di dekatnya.</span></div>
+      <div><b>Dapur</b><span>Jangan tinggalkan kompor menyala. Minyak panas terbakar? Tutup wajan dan matikan kompor, jangan disiram air.</span></div>
+      <div><b>Api kecil di rumah</b><span>Obat nyamuk bakar, lilin, dan puntung rokok jauhkan dari kasur, gorden, dan kertas. Padamkan sebelum tidur.</span></div>
+      <div><b>Siapkan diri</b><span>Simpan nomor pos damkar terdekat. Sediakan APAR atau karung basah, dan pastikan semua orang di rumah tahu jalan keluar.</span></div>
+    </div>
   </section>
   <section class="panel" aria-labelledby="tdT">
     <div class="pt"><h2 id="tdT">Tentang Damkar Bojonegoro</h2><span><a href="https://dindamkar.bojonegorokab.go.id/profil/tentang-disdamkar" target="_blank" rel="noopener">Profil lengkap di web resmi</a></span></div>
@@ -1394,8 +1436,19 @@ $('bk').innerHTML=[
  K('pemberdayaan','users','#C960A8','Edukasi dan sosialisasi',fmt(mr.length),fmt(mr.reduce((a,r)=>a+(r[6]>0?r[6]:0),0))+' peserta'),
  K('odod','door','#D9822B','ODOD',fmt(orow.length),'kunjungan rumah ke rumah'),
  idx!=null?K('siaga','gauge','#2F9E6E','Indeks siap siaga',idx+'<small>/100</small>','rata-rata '+sr.length+' kecamatan'):'',
- K('sarana','truck','#7C5CE0','Pos damkar','10','pos siaga 24 jam')
+ K('sarana','truck','#7C5CE0','Pos damkar','10','pos siaga 24 jam'),
+ (window.PANTAU_CFG&&PANTAU_CFG.ikm&&PANTAU_CFG.ikm.nilai)?`<a class="kc" href="https://sukma.jatimprov.go.id" target="_blank" rel="noopener" style="--tc:#2E86C9"><span class="ki">${I('users')}</span><span class="kl" data-ic="1">Kepuasan masyarakat (IKM)</span><span class="kv">${esc(String(PANTAU_CFG.ikm.nilai).replace('.',','))}<small>/100</small></span><span class="ks">${esc(PANTAU_CFG.ikm.ket||'survei eSukma')}</span></a>`:''
 ].join('');
+// Kapan menghubungi Damkar: jenis layanan + jumlah tahun ini
+const NM={'Ular':'Ular masuk rumah','Tawon':'Sarang tawon','Pohon Tumbang':'Pohon tumbang','Hewan Lain':'Hewan liar atau terjebak','Pelepasan Cincin':'Cincin tersangkut di jari','Laka Lantas':'Korban terjepit kecelakaan','Kucing':'Kucing terjebak','Evakuasi Korban':'Evakuasi korban','BBM / Material Tumpah':'BBM atau material tumpah di jalan'};
+const kr=Object.keys(kc).filter(k=>NM[Y.kats[k]]).sort((a,b)=>kc[b]-kc[a]);
+$('kt').innerHTML=`<div style="--tc:#D2483C"><i></i><span><b>Kebakaran</b><small>${fmt(pr.length)} kali tahun ${y}</small></span></div>`+kr.map(k=>`<div style="--tc:#2FA67A"><i></i><span><b>${esc(NM[Y.kats[k]])}</b><small>${fmt(kc[k])} kali tahun ${y}</small></span></div>`).join('')+`<div style="--tc:#E0A526"><i></i><span><b>Bau gas atau kebocoran LPG</b><small>termasuk layanan darurat</small></span></div>`;
+// Kejadian terbaru (tanpa data pribadi: jenis, kecamatan, tanggal)
+const KD=P.kec||[],OB=P.obj||[];
+const ev=P.rows.filter(r=>r[1]).map(r=>({d:r[1],m:'pemadaman',ic:'flame',c:'#D2483C',j:'Kebakaran '+String(OB[r[4]]||'').toLowerCase().split(/[\/,(]/)[0].trim(),k:KD[r[2]]}))
+ .concat(Y.rows.map(r=>({d:r[0],m:'penyelamatan',ic:'buoy',c:'#2FA67A',j:Y.kats[r[1]]||'Penyelamatan',k:r[2]>=0?Y.kecs[r[2]]:''}))).sort((a,b)=>b.d-a.d).slice(0,5);
+const tcs=t=>String(t||'').toLowerCase().replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+$('kb').innerHTML=ev.map(e=>`<li><a href="#${e.m}" style="--tc:${e.c}"><span class="ic">${I(e.ic)}</span><span class="tx"><b>${esc(e.j.replace(/\s+$/,''))}</b><small>${e.k&&e.k!=='Belum diisi'?'Kec. '+esc(tcs(e.k)):'Kecamatan belum diisi'}</small></span><time>${tgl(e.d)}</time></a></li>`).join('')||'<li class="note">Belum ada data.</li>';
 const L=(m,ic,c,b,t)=>`<a href="#${m}" style="--tc:${c}"><span class="ic">${I(ic)}</span><span><b>${b}</b><span>${t}</span></span></a>`;
 $('ly').innerHTML=[
  L('pemadaman','flame','#D2483C','Pemadaman kebakaran','Rumah, lahan, kendaraan, tempat usaha, dan lainnya.'),

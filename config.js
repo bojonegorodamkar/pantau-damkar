@@ -5,7 +5,9 @@ window.PANTAU_CFG = {
   url: "https://exnysfxcmnwxqllywlpa.supabase.co",
   key: "sb_publishable_rDpwYBMTO_ML0DUIkcC7vQ_-uM80A0k",
   // URL Web App Apps Script untuk form "Minta data". Kosong = form menampilkan "belum aktif".
-  exportUrl: ""
+  exportUrl: "",
+  // Indeks Kepuasan Masyarakat dari eSukma (Laporan SKM). Kosongkan nilai = kartu tidak tampil.
+  ikm: { nilai: null, ket: "" }
 };
 
 // ===== Isi footer. Bagian yang kosong tidak ditampilkan. =====
