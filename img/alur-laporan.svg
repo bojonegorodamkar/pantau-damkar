@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 468" width="1280" height="468" role="img" aria-labelledby="d-title d-desc" font-family="Figtree, Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="d-title">Alur penanganan laporan Damkar</title>
+  <desc id="d-desc">Empat langkah sesuai SOP Dinas Pemadam Kebakaran: laporan diterima, pos terdekat berangkat, penanganan di lokasi, dinyatakan selesai.</desc>
+  <defs>
+    <linearGradient id="d-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF7F7"/><stop offset="1" stop-color="#FDECEC"/>
+    </linearGradient>
+    <linearGradient id="d-num" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F77F00"/><stop offset="1" stop-color="#D62828"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .card{animation:fadeUp .7s ease both}
+    .num{animation:pulse 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .phone{animation:ring 1.7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .wave{animation:wave 1.7s ease-out infinite;transform-box:fill-box;transform-origin:center}
+    .floaty{animation:floaty 2.4s ease-in-out infinite}
+    .truck{animation:bounce .55s ease-in-out infinite alternate}
+    .wheel{animation:spin .7s linear infinite;transform-box:fill-box;transform-origin:center}
+    .speed{animation:speed 1s linear infinite}
+    .road{animation:road .8s linear infinite}
+    .flame{animation:flicker .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+    .flame-inner{animation:flicker .5s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 100%}
+    .drop{animation:spray 1.1s linear infinite}
+    .check-badge{animation:pop 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .bar{animation:grow 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+    .spark{animation:twinkle 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+    @keyframes ring{0%,55%,100%{transform:rotate(0)}10%{transform:rotate(-6deg)}20%{transform:rotate(6deg)}30%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}}
+    @keyframes wave{0%{opacity:0;transform:scale(.7)}35%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes speed{0%{opacity:0;transform:translateX(12px)}35%{opacity:1}100%{opacity:0;transform:translateX(-16px)}}
+    @keyframes road{to{stroke-dashoffset:-24}}
+    @keyframes flicker{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(.94,1.07) skewX(3deg)}}
+    @keyframes spray{0%{opacity:0;transform:translate(0,0)}18%{opacity:1}100%{opacity:0;transform:translate(52px,16px)}}
+    @keyframes pop{0%,55%,100%{transform:scale(1)}70%{transform:scale(1.15)}}
+    @keyframes grow{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+    @keyframes twinkle{0%,100%{opacity:.3;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect x="8" y="8" width="1264" height="452" rx="30" fill="url(#d-bg)" stroke="#F3D2D6"/>
+  <text x="40" y="58" font-size="27" font-weight="700" fill="#1F2937">Alur penanganan laporan</text>
+  <text x="1240" y="58" text-anchor="end" font-size="15" fill="#5B6472">Sesuai <tspan fill="#D62828" font-weight="600" text-decoration="underline">SOP Dinas Pemadam Kebakaran</tspan></text>
+
+  <g class="card" style="animation-delay:0.0s">
+    <rect x="36" y="90" width="287" height="340" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="58" y="112" width="243" height="146" rx="18" fill="#FFF1F2"/>
+    <clipPath id="d-clip0"><rect x="58" y="112" width="243" height="146" rx="18"/></clipPath>
+    <g clip-path="url(#d-clip0)">
+    <g transform="translate(179.5 185) scale(0.92)">
+      <ellipse cx="0" cy="54" rx="72" ry="8" fill="#FCE7E9"/>
+      <g class="phone">
+        <rect x="-36" y="-54" width="72" height="108" rx="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="3"/>
+        <rect x="-27" y="-41" width="54" height="74" rx="8" fill="#FFF1F2"/>
+        <line x1="-9" y1="-47" x2="9" y2="-47" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="0" cy="44" r="4" fill="#D1D5DB"/>
+        <g class="floaty">
+          <rect x="-20" y="-31" width="35" height="17" rx="8.5" fill="#F77F00"/>
+          <circle cx="-10" cy="-22.5" r="2.4" fill="#FFFFFF"/><circle cx="-2.5" cy="-22.5" r="2.4" fill="#FFFFFF"/><circle cx="5" cy="-22.5" r="2.4" fill="#FFFFFF"/>
+        </g>
+        <g class="floaty" style="animation-delay:.55s">
+          <rect x="-13" y="-5" width="33" height="17" rx="8.5" fill="#D62828"/>
+          <path d="M-3 3.5 l4 4 l7 -8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+      </g>
+      <path class="wave" d="M58 -52 a24 24 0 0 1 17 17" stroke="#F77F00" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <path class="wave" style="animation-delay:.4s" d="M58 -64 a36 36 0 0 1 26 26" stroke="#F77F00" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".6"/>
+      <g class="floaty" style="animation-delay:.25s">
+        <circle cx="44" cy="-34" r="21" fill="#22C55E"/>
+        <g transform="translate(33.5 -44.5) scale(.875)">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+      </g>
+      <g class="floaty" style="animation-delay:.8s">
+        <circle cx="-58" cy="22" r="16" fill="#FBBF24"/>
+        <path d="M-58 14 c4 6 7 9 7 13 a7 7 0 1 1 -14 0 c0-4 3-7 7-13z" fill="#FFFFFF"/>
+      </g>
+    </g>
+    </g>
+    <g class="num" style="animation-delay:0.0s">
+      <circle cx="78" cy="292" r="17" fill="url(#d-num)"/>
+      <text x="78" y="298" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">1</text>
+    </g>
+    <text x="105" y="299" font-size="18" letter-spacing="-0.2" font-weight="700" fill="#1F2937">Laporan diterima</text>
+    <text x="61" y="334" font-size="15" fill="#5B6472">
+      <tspan x="61" dy="0">Lewat telepon atau WhatsApp,</tspan>
+      <tspan x="61" dy="24">warga datang langsung ke pos,</tspan>
+      <tspan x="61" dy="24">media online, atau dilihat</tspan>
+      <tspan x="61" dy="24">sendiri oleh petugas.</tspan>
+    </text>
+  </g>
+
+  <g class="card" style="animation-delay:0.14s">
+    <rect x="343" y="90" width="287" height="340" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="365" y="112" width="243" height="146" rx="18" fill="#FFF7ED"/>
+    <clipPath id="d-clip1"><rect x="365" y="112" width="243" height="146" rx="18"/></clipPath>
+    <g clip-path="url(#d-clip1)">
+    <g transform="translate(486.5 185) scale(0.92)">
+      <g stroke="#FDBA74" stroke-width="4" stroke-linecap="round">
+        <line class="speed" x1="-94" y1="-24" x2="-70" y2="-24"/>
+        <line class="speed" style="animation-delay:.3s" x1="-98" y1="-2" x2="-72" y2="-2"/>
+        <line class="speed" style="animation-delay:.6s" x1="-92" y1="18" x2="-70" y2="18"/>
+      </g>
+      <line class="road" x1="-96" y1="52" x2="96" y2="52" stroke="#FDBA74" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10"/>
+      <g class="truck">
+        <rect x="-64" y="-48" width="76" height="8" rx="4" fill="#FBBF24"/>
+        <path d="M-52 -48 v8 M-34 -48 v8 M-16 -48 v8 M2 -48 v8" stroke="#F59E0B" stroke-width="3"/>
+        <rect x="-72" y="-36" width="94" height="60" rx="8" fill="#D62828"/>
+        <rect x="-72" y="4" width="94" height="10" fill="#FFFFFF" opacity=".92"/>
+        <rect x="-60" y="-26" width="30" height="22" rx="4" fill="#FDE68A"/>
+        <circle cx="-6" cy="-14" r="12" fill="#FFFFFF"/>
+        <path d="M-6 -23 c4.5 6.5 8 10 8 15 a8 8 0 1 1 -16 0 c0-5 3.5-8.5 8-15z" fill="#F77F00"/>
+        <path d="M22 -24 h28 l25 25 v23 H22 Z" fill="#E63946"/>
+        <path d="M30 -16 h17 l16 16 H30 Z" fill="#BAE6FD"/>
+        <rect x="72" y="13" width="11" height="11" rx="3" fill="#1F2937"/>
+        
+        <g class="wheel">
+          <circle cx="-42" cy="31" r="15" fill="#1F2937"/>
+          <circle cx="-42" cy="31" r="7" fill="#FFFFFF"/>
+          <path d="M-49 31 H-35 M-42 24 V38" stroke="#9CA3AF" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        
+        <g class="wheel">
+          <circle cx="48" cy="31" r="15" fill="#1F2937"/>
+          <circle cx="48" cy="31" r="7" fill="#FFFFFF"/>
+          <path d="M41 31 H55 M48 24 V38" stroke="#9CA3AF" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g class="floaty">
+        <circle cx="-70" cy="-52" r="19" fill="#F77F00"/>
+        <text x="-70" y="-46" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">15&#8242;</text>
+      </g>
+    </g>
+    </g>
+    <g class="num" style="animation-delay:0.35s">
+      <circle cx="385" cy="292" r="17" fill="url(#d-num)"/>
+      <text x="385" y="298" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">2</text>
+    </g>
+    <text x="412" y="299" font-size="18" letter-spacing="-0.2" font-weight="700" fill="#1F2937">Pos terdekat berangkat</text>
+    <text x="368" y="334" font-size="15" fill="#5B6472">
+      <tspan x="368" dy="0">Target respon time paling</tspan>
+      <tspan x="368" dy="24">lama 15 menit untuk lokasi</tspan>
+      <tspan x="368" dy="24">sampai 8 km dari pos.</tspan>
+    </text>
+  </g>
+
+  <g class="card" style="animation-delay:0.28s">
+    <rect x="650" y="90" width="287" height="340" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="672" y="112" width="243" height="146" rx="18" fill="#FFF1F2"/>
+    <clipPath id="d-clip2"><rect x="672" y="112" width="243" height="146" rx="18"/></clipPath>
+    <g clip-path="url(#d-clip2)">
+    <g transform="translate(793.5 185) scale(0.92)">
+      <ellipse cx="8" cy="56" rx="86" ry="8" fill="#FCE7E9"/>
+      <g class="floaty">
+        <path d="M-88 -34 a25 21 0 0 1 50 0 Z" fill="#FBBF24"/>
+        <rect x="-95" y="-36" width="64" height="10" rx="5" fill="#F59E0B"/>
+        <rect x="-68" y="-54" width="10" height="20" rx="4" fill="#F59E0B"/>
+      </g>
+      <path d="M-90 52 C-64 34 -66 4 -42 -12" stroke="#374151" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M-48 -24 L-14 -13 L-19 3 L-50 -4 Z" fill="#6B7280"/>
+      <path d="M-18 -14 L-8 -11 L-11 1 L-20 2 Z" fill="#1F2937"/>
+      <path class="road" d="M-6 -8 C16 -16 34 -12 52 -2" stroke="#7DD3FC" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 9" fill="none"/>
+      <circle class="drop" style="animation-delay:0s" cx="-6" cy="-16" r="4" fill="#38BDF8"/><circle class="drop" style="animation-delay:0.2s" cx="10" cy="-22" r="3.4" fill="#38BDF8"/><circle class="drop" style="animation-delay:0.4s" cx="24" cy="-18" r="4" fill="#38BDF8"/><circle class="drop" style="animation-delay:0.55s" cx="2" cy="0" r="3.4" fill="#38BDF8"/><circle class="drop" style="animation-delay:0.75s" cx="18" cy="2" r="4" fill="#38BDF8"/><circle class="drop" style="animation-delay:0.9s" cx="32" cy="-4" r="3.2" fill="#38BDF8"/>
+      <path class="flame" d="M64 -54 C80 -29 98 -15 98 13 C98 38 82 55 64 55 C46 55 30 38 30 13 C30 -5 42 -17 50 -31 C54 -21 59 -15 64 -11 C61 -27 62 -41 64 -54 Z" fill="#F77F00"/>
+      <path class="flame-inner" d="M64 -18 C73 -6 80 2 80 16 C80 31 73 41 64 41 C55 41 48 31 48 16 C48 4 55 -5 64 -18 Z" fill="#FBBF24"/>
+      <path class="floaty" style="animation-delay:.4s" d="M44 -58 c-6-8 6-12 0-20" stroke="#D1D5DB" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+    </g>
+    <g class="num" style="animation-delay:0.7s">
+      <circle cx="692" cy="292" r="17" fill="url(#d-num)"/>
+      <text x="692" y="298" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">3</text>
+    </g>
+    <text x="719" y="299" font-size="18" letter-spacing="-0.2" font-weight="700" fill="#1F2937">Penanganan di lokasi</text>
+    <text x="675" y="334" font-size="15" fill="#5B6472">
+      <tspan x="675" dy="0">Komandan regu menilai kondisi.</tspan>
+      <tspan x="675" dy="24">Penyelamatan jiwa diutamakan,</tspan>
+      <tspan x="675" dy="24">lalu api dilokalisir dan</tspan>
+      <tspan x="675" dy="24">dipadamkan.</tspan>
+    </text>
+  </g>
+
+  <g class="card" style="animation-delay:0.42000000000000004s">
+    <rect x="957" y="90" width="287" height="340" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="979" y="112" width="243" height="146" rx="18" fill="#F0FDF4"/>
+    <clipPath id="d-clip3"><rect x="979" y="112" width="243" height="146" rx="18"/></clipPath>
+    <g clip-path="url(#d-clip3)">
+    <g transform="translate(1100.5 185) scale(0.92)">
+      <ellipse cx="0" cy="56" rx="82" ry="8" fill="#DCFCE7"/>
+      <rect x="-80" y="-50" width="160" height="100" rx="14" fill="#FFFFFF" stroke="#1F2937" stroke-width="3"/>
+      <line x1="-80" y1="-28" x2="80" y2="-28" stroke="#E5E7EB" stroke-width="3"/>
+      <circle cx="-64" cy="-39" r="4.5" fill="#EF4444"/><circle cx="-49" cy="-39" r="4.5" fill="#FBBF24"/><circle cx="-34" cy="-39" r="4.5" fill="#22C55E"/>
+      <rect class="bar" x="-58" y="8" width="17" height="28" rx="4" fill="#FDBA74"/>
+      <rect class="bar" style="animation-delay:.3s" x="-32" y="-4" width="17" height="40" rx="4" fill="#F77F00"/>
+      <rect class="bar" style="animation-delay:.6s" x="-6" y="-16" width="17" height="52" rx="4" fill="#D62828"/>
+      <rect class="bar" style="animation-delay:.9s" x="20" y="-8" width="17" height="44" rx="4" fill="#22C55E"/>
+      <line x1="-66" y1="38" x2="52" y2="38" stroke="#E5E7EB" stroke-width="3" stroke-linecap="round"/>
+      <g class="check-badge">
+        <circle cx="64" cy="-38" r="27" fill="#16A34A"/>
+        <path d="M50 -38 l10 10 l19 -21" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+      <path class="spark" style="animation-delay:0s" d="M-92 -67.0 L-89.0 -59.0 L-81.0 -56 L-89.0 -53.0 L-92 -45.0 L-95.0 -53.0 L-103.0 -56 L-95.0 -59.0 Z" fill="#FBBF24"/>
+      <path class="spark" style="animation-delay:0.6s" d="M92 20.65 L94.55 27.45 L101.35 30 L94.55 32.55 L92 39.35 L89.45 32.55 L82.65 30 L89.45 27.45 Z" fill="#FBBF24"/>
+      <path class="spark" style="animation-delay:1.1s" d="M-88 32.3 L-85.9 37.9 L-80.3 40 L-85.9 42.1 L-88 47.7 L-90.1 42.1 L-95.7 40 L-90.1 37.9 Z" fill="#FBBF24"/>
+    </g>
+    </g>
+    <g class="num" style="animation-delay:1.0499999999999998s">
+      <circle cx="999" cy="292" r="17" fill="url(#d-num)"/>
+      <text x="999" y="298" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">4</text>
+    </g>
+    <text x="1026" y="299" font-size="18" letter-spacing="-0.2" font-weight="700" fill="#1F2937">Dinyatakan selesai</text>
+    <text x="982" y="334" font-size="15" fill="#5B6472">
+      <tspan x="982" dy="0">Api dinyatakan padam bila tidak</tspan>
+      <tspan x="982" dy="24">ada nyala ulang, asap, maupun</tspan>
+      <tspan x="982" dy="24">bara. Kejadian lalu dicatat dan</tspan>
+      <tspan x="982" dy="24">tampil di dashboard ini.</tspan>
+    </text>
+  </g>
+</svg>

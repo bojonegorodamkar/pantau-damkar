@@ -738,7 +738,12 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 @media (hover:hover){
   #mod.m-beranda a.kc:hover,#mod.m-beranda .ly a:hover{transform:translateY(-4px);box-shadow:0 18px 44px color-mix(in srgb,var(--tc) 20%,transparent);border-color:color-mix(in srgb,var(--tc) 30%,rgba(255,255,255,.9))}
 }
-/* alur */
+/* alur: ilustrasi animasi SVG (img/alur-laporan*.svg, animasi CSS di dalam file) */
+#mod.m-beranda .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#mod.m-beranda .alimg{display:block;border-radius:30px;transition:transform .22s ease,box-shadow .22s ease}
+#mod.m-beranda .alimg img{display:block;width:100%;height:auto}
+@media (hover:hover){#mod.m-beranda .alimg:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(216,67,44,.14)}}
+/* alur (lama, daftar teks) */
 #mod.m-beranda ol.al{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:al}
 #mod.m-beranda ol.al li{counter-increment:al;padding:16px;border-radius:14px;background:rgba(255,255,255,.7);min-width:0}
 #mod.m-beranda ol.al li::before{content:counter(al);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;margin-bottom:10px;font-weight:800;color:#fff;background:var(--grad)}
@@ -940,14 +945,17 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <div class="pt"><h2 id="lyT">Layanan Damkar</h2><span>Klik untuk melihat datanya</span></div>
     <div class="ly" id="ly"></div>
   </section>
-  <section class="panel" aria-labelledby="alT">
-    <div class="pt"><h2 id="alT">Alur penanganan laporan</h2><span>Sesuai <a href="https://dindamkar.bojonegorokab.go.id/ppid/sop-pelayanan" target="_blank" rel="noopener">SOP Dinas Pemadam Kebakaran</a></span></div>
-    <ol class="al">
+  <section class="alur" aria-labelledby="alT">
+    <h2 id="alT" class="sr">Alur penanganan laporan</h2>
+    <a class="alimg" href="https://dindamkar.bojonegorokab.go.id/ppid/sop-pelayanan" target="_blank" rel="noopener" aria-label="Alur penanganan laporan, sesuai SOP Dinas Pemadam Kebakaran (buka SOP)">
+      <picture><source media="(max-width:640px)" srcset="img/alur-laporan-hp.svg"><img src="img/alur-laporan.svg" width="1280" height="468" alt="" loading="lazy" decoding="async"></picture>
+    </a>
+    <div class="sr"><ol class="al">
       <li><b>Laporan diterima</b><span>Lewat telepon atau WhatsApp, warga datang langsung ke pos, media online, atau dilihat sendiri oleh petugas.</span></li>
       <li><b>Pos terdekat berangkat</b><span>Target respon time paling lama 15 menit untuk lokasi sampai 8 km dari pos.</span></li>
       <li><b>Penanganan di lokasi</b><span>Komandan regu menilai kondisi. Penyelamatan jiwa diutamakan, lalu api dilokalisir dan dipadamkan.</span></li>
       <li><b>Dinyatakan selesai</b><span>Api dinyatakan padam bila tidak ada nyala ulang, asap, maupun bara. Kejadian lalu dicatat dan tampil di dashboard ini.</span></li>
-    </ol>
+    </ol></div>
   </section>
   <section class="panel" aria-labelledby="tdT">
     <div class="pt"><h2 id="tdT">Tentang Damkar Bojonegoro</h2><span><a href="https://dindamkar.bojonegorokab.go.id/profil/tentang-disdamkar" target="_blank" rel="noopener">Profil lengkap di web resmi</a></span></div>
