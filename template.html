@@ -2671,7 +2671,7 @@ function render(){
     if(by[0].length!==pby[0])ch.push([by[0].length>pby[0]?1:-1,`Kecamatan Tinggi ${pby[0]} → ${by[0].length}`]);
     ch.push([Math.sign(avg-pav),`Indeks kabupaten ${pav} → ${avg}`]);
   }
-  $('chT').textContent=prs.length?`Yang berubah dari ${pl} ke ${CUR.pn}`:'Yang berubah';
+  $('chT').textContent=prs.length?`Yang berubah dari ${pl} ke ${lbl(y,st.p)}`:'Yang berubah';
   $('chg').innerHTML=prs.length?ch.map(c=>`<li><span class="ci ${c[0]>0?'up':c[0]<0?'dn':'eq'}" aria-hidden="true">${c[0]>0?'▲':c[0]<0?'▼':'='}</span><span>${c[1]}</span></li>`).join(''):`<li><span class="ci eq" aria-hidden="true">=</span><span>Belum ada periode sebelumnya (${esc(pl)}) untuk dibandingkan.</span></li>`;
   // fokus perbaikan
   const tg=rk[2].length?50:rk[1].length?70:0,foc=(rk[2].length?rk[2]:rk[1]).slice().sort((a,b)=>b[8]-a[8]);

@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221553">
-<script src="soft.js?v=202612221553"></script>
-<script src="config.js?v=202612221553"></script>
-<script src="embedded.js?v=202612221553"></script>
-<script src="entries.js?v=202612221553"></script>
-<script src="kecmap_geo.js?v=202612221553"></script>
-<script src="kecmap.js?v=202612221553"></script>
-<script src="desa_geo.js?v=202612221553"></script>
-<script src="wilayah.js?v=202612221553"></script>
-<script src="icons.js?v=202612221553"></script>
+<link rel="stylesheet" href="soft.css?v=202612221555">
+<script src="soft.js?v=202612221555"></script>
+<script src="config.js?v=202612221555"></script>
+<script src="embedded.js?v=202612221555"></script>
+<script src="entries.js?v=202612221555"></script>
+<script src="kecmap_geo.js?v=202612221555"></script>
+<script src="kecmap.js?v=202612221555"></script>
+<script src="desa_geo.js?v=202612221555"></script>
+<script src="wilayah.js?v=202612221555"></script>
+<script src="icons.js?v=202612221555"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -2673,7 +2673,7 @@ function render(){
     if(by[0].length!==pby[0])ch.push([by[0].length>pby[0]?1:-1,`Kecamatan Tinggi ${pby[0]} → ${by[0].length}`]);
     ch.push([Math.sign(avg-pav),`Indeks kabupaten ${pav} → ${avg}`]);
   }
-  $('chT').textContent=prs.length?`Yang berubah dari ${pl} ke ${CUR.pn}`:'Yang berubah';
+  $('chT').textContent=prs.length?`Yang berubah dari ${pl} ke ${lbl(y,st.p)}`:'Yang berubah';
   $('chg').innerHTML=prs.length?ch.map(c=>`<li><span class="ci ${c[0]>0?'up':c[0]<0?'dn':'eq'}" aria-hidden="true">${c[0]>0?'▲':c[0]<0?'▼':'='}</span><span>${c[1]}</span></li>`).join(''):`<li><span class="ci eq" aria-hidden="true">=</span><span>Belum ada periode sebelumnya (${esc(pl)}) untuk dibandingkan.</span></li>`;
   // fokus perbaikan
   const tg=rk[2].length?50:rk[1].length?70:0,foc=(rk[2].length?rk[2]:rk[1]).slice().sort((a,b)=>b[8]-a[8]);
