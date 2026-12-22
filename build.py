@@ -376,7 +376,7 @@ def build_siaga(out):
             ada = any(pk == k for pk, _ in pos)
             # syarat dilonggarkan 17 Des 2026: ODOD 80% desa dan 0,8 sosialisasi/desa sudah nilai penuh
             s1 = min(100, od / n * 100 / 0.8); s2 = min(100, so / n * 100 / 0.8); s3 = min(100, rd / n * 100)
-            s4 = 100 if ada or dist <= 10 else 80 if dist <= 15 else 60 if dist <= 25 else 40  # 22 Des: dalam 10 km pos = penuh
+            s4 = 100 if ada or dist <= 8 else 80 if dist <= 15 else 60 if dist <= 25 else 40  # 22 Des: dalam 8 km pos (SOP, respon time 15 menit) = penuh
             h = hyd.get(k, 0); s5 = 20 if h == 0 else 60 if h == 1 else 80 if h < 4 else 100
             ly = lay.get(k, 0); s6 = min(100, ly / n / LAYANAN_PENUH * 100)
             iss = (BOBOT["odod"] * s1 + BOBOT["sos"] * s2 + BOBOT["redkar"] * s3 + BOBOT["pos"] * s4 + BOBOT["air"] * s5 + BOBOT["layanan"] * s6) / 100

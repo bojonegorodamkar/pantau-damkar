@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221516">
-<script src="soft.js?v=202612221516"></script>
-<script src="config.js?v=202612221516"></script>
-<script src="embedded.js?v=202612221516"></script>
-<script src="entries.js?v=202612221516"></script>
-<script src="kecmap_geo.js?v=202612221516"></script>
-<script src="kecmap.js?v=202612221516"></script>
-<script src="desa_geo.js?v=202612221516"></script>
-<script src="wilayah.js?v=202612221516"></script>
-<script src="icons.js?v=202612221516"></script>
+<link rel="stylesheet" href="soft.css?v=202612221517">
+<script src="soft.js?v=202612221517"></script>
+<script src="config.js?v=202612221517"></script>
+<script src="embedded.js?v=202612221517"></script>
+<script src="entries.js?v=202612221517"></script>
+<script src="kecmap_geo.js?v=202612221517"></script>
+<script src="kecmap.js?v=202612221517"></script>
+<script src="desa_geo.js?v=202612221517"></script>
+<script src="wilayah.js?v=202612221517"></script>
+<script src="icons.js?v=202612221517"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -1283,9 +1283,9 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <h2 class="sect"><span class="si" id="icPos"></span>Jangkauan wilayah pos (RISPK 2024)</h2>
   <div class="g g21">
     <section class="panel">
-      <div class="pt"><h2>Peta jangkauan pos</h2><span class="jkb"><button type="button" data-r="10" class="on">10 km (RISPK)</button><button type="button" data-r="7.5">7,5 km (Permen PU)</button></span></div>
+      <div class="pt"><h2>Peta jangkauan pos</h2><span class="jkb"><button type="button" data-r="8" class="on">8 km (SOP Damkar)</button><button type="button" data-r="7.5">7,5 km (Permen PU)</button><button type="button" data-r="10">10 km (RISPK)</button></span></div>
       <div class="kmap" id="jkMap"></div>
-      <p class="note">Warna desa = jarak garis lurus dari pusat desa ke pos terdekat (belum memperhitungkan jalan, sungai, dan bukit). Lingkaran = radius layanan yang dipilih. Arahkan kursor ke desa untuk melihat jaraknya. Sumber: Rencana Induk Sistem Proteksi Kebakaran (RISPK) Kabupaten Bojonegoro 2024.</p>
+      <p class="note">Warna desa = jarak garis lurus dari pusat desa ke pos terdekat (belum memperhitungkan jalan, sungai, dan bukit). Jarak lewat jalan biasanya lebih jauh, jadi desa di dekat batas 8 km bisa saja sudah di luar jangkauan. Lingkaran = radius layanan yang dipilih. Arahkan kursor ke desa untuk melihat jaraknya. Dasar: waktu tanggap 15 menit (Permendagri 114/2018); batas 8 km dari SOP Pelayanan Dinas Damkar; 7,5 km jarak tempuh dari Permen PU 20/2009; 10 km dari Rencana Induk Sistem Proteksi Kebakaran (RISPK) Kabupaten Bojonegoro 2024.</p>
     </section>
     <section class="panel">
       <div class="pt"><h2>Desa terjangkau</h2><span id="subJk"></span></div>
@@ -2142,10 +2142,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
 const tc=s=>String(s||'').toLowerCase().replace(/(^|[\s\/(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
 const KOND=['-','Baik','Rusak'];
-// Jangkauan pos menurut RISPK Kabupaten Bojonegoro 2024 (Bab VI). Batas layanan 10 km (analisis RISPK); standar Permen PU 20/2009 = 7,5 km.
+// Jangkauan pos. Batas utama 8 km (SOP Pelayanan Dinas, turunan respon time 15 menit Permendagri 114/2018). Pembanding: Permen PU 20/2009 = 7,5 km jarak tempuh; RISPK 2024 = 10 km.
 const RISPK_CAK={Kota:'Bojonegoro, sebagian Dander, sebagian Kalitidu, Kapas, sebagian Trucuk',Padangan:'Padangan, sebagian Gayam, Kalitidu, Kasiman, Kedewan, Malo, Ngraho, Purwosari, Tambakrejo',Baureno:'Baureno, sebagian Kanor, Kepohbaru, Sumberrejo',Temayang:'Temayang, sebagian Bubulan, Dander, Gondang, Kapas, Sugihwaras, Sukosewu',Ngambon:'Ngambon, sebagian Bubulan, Gayam, Ngasem, Purwosari, Sekar, Tambakrejo',Kedungadem:'Kedungadem, sebagian Kepohbaru, Sumberrejo, Sugihwaras',Sekar:'Sekar, sebagian Bubulan, Gondang, Ngambon, Ngasem',Sumberrejo:'Sumberrejo, sebagian Balen, Baureno, Kapas, Kanor',Ngraho:'Ngraho, sebagian Margomulyo, Padangan, Tambakrejo',Ngasem:'Ngasem, sebagian Bubulan, Dander, Gayam, Purwosari, Tambakrejo'};
 const RISPK_BARU=[['Gondang','Gondang, sebagian Bubulan, Sekar, Temayang'],['Malo','Malo, sebagian Gayam, Kalitidu, Kasiman, Kedewan, Trucuk'],['Tambakrejo','Tambakrejo, sebagian Margomulyo, Ngambon, Ngraho, Purwosari, Sekar'],['Kanor','Kanor, sebagian Baureno, Kepohbaru, Sumberrejo'],['Dander','Dander, sebagian Bubulan, Kalitidu, Kapas, Ngasem, Sukosewu, Temayang'],['Trucuk','Trucuk, sebagian Bojonegoro, Dander, Kalitidu, Malo'],['Sugihwaras','Sugihwaras, sebagian Kedungadem, Temayang'],['Kasiman','Kasiman, sebagian Kedewan, Malo, Padangan'],['Margomulyo','Margomulyo, sebagian Ngraho, Tambakrejo'],['Sukosewu','Sukosewu, sebagian Balen, Dander, Kapas, Kedungadem, Sugihwaras, Sumberrejo, Temayang']];
-let JKR=10,JKP=[];
+let JKR=8,JKP=[];
 function renderJk(pa){
   if(pa)JKP=pa.filter(p=>p[2]!=null);
   const el=$('jkMap');if(!el||!window.DESA_GEO)return;
@@ -2155,13 +2155,13 @@ function renderJk(pa){
   const km=u=>u/pj[3]*110.574;
   const ds=Object.values(desaAll()).map(o=>{const x=(o.bb[0]+o.bb[2])/2,y=(o.bb[1]+o.bb[3])/2;let b=1e9,bi=-1;ps.forEach((q,i)=>{const d=Math.hypot(x-q[0],y-q[1]);if(d<b){b=d;bi=i}});return {k:o.key.split('|')[0],n:o.n,d:o.d,x,y,km:km(b),pos:bi>=0?JKP[bi][0]:'-'}});
   const luar=ds.filter(d=>d.km>JKR);
-  const cls=d=>d.km<=7.5?'j1':d.km<=10?'j2':'j3';
+  const cls=d=>d.km<=JKR?'j1':d.km<=15?'j2':'j3',JS=String(JKR).replace('.',',');
   if(svg){
     const g=ds.map(d=>`<path class="jkd ${cls(d)}" d="${d.d}" data-tip="<b>${esc(d.n)}</b> (${esc(tc(d.k))})<br>${d.km.toFixed(1).replace('.',',')} km ke Pos ${esc(d.pos)}${d.km>JKR?' &middot; <b>di luar jangkauan</b>':''}"/>`).join('');
     const t=svg.querySelector('text');if(t)t.insertAdjacentHTML('beforebegin',g);else svg.insertAdjacentHTML('beforeend',g);
     svg.insertAdjacentHTML('beforeend',ps.map(q=>`<circle class="jkc" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r.toFixed(1)}"/>`).join(''));
   }
-  el.insertAdjacentHTML('beforeend','<div class="jkl"><span><i class="j1"></i>&le; 7,5 km</span><span><i class="j2"></i>7,5&ndash;10 km</span><span><i class="j3"></i>&gt; 10 km</span><span>jarak pusat desa ke pos terdekat</span></div>');
+  el.insertAdjacentHTML('beforeend',`<div class="jkl"><span><i class="j1"></i>&le; ${JS} km (dalam jangkauan)</span><span><i class="j2"></i>${JS}&ndash;15 km</span><span><i class="j3"></i>&gt; 15 km</span><span>jarak pusat desa ke pos terdekat</span></div>`);
   addMarks(el,JKP.map(p=>({lat:p[2],lon:p[3],cls:'pos',label:'Pos '+p[0],text:p[0]})));
   const n=ds.length,mas=n-luar.length,bk={};luar.forEach(d=>{const k=tc(d.k);bk[k]=(bk[k]||0)+1});
   const top=Object.keys(bk).sort((a,b)=>bk[b]-bk[a]);
@@ -2237,7 +2237,7 @@ const st={y:MAXY,k:null};
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// kategori murni dari angka indeks (22 Des 2026: user batalkan aturan 'dalam 10 km otomatis hijau')
+// kategori murni dari angka indeks (22 Des 2026)
 const KAT=x=>{const v=Array.isArray(x)?x[8]:x;return v>=70?0:v>=50?1:2}, KN=['Tinggi','Sedang','Rendah'], KC=['#2E8B57','#E0A526','#D2483C'], KBG=['#E3F3EA','#FBF0D6','#FBE2DF'];
 const tag=v=>`<span class="tag" style="background:${KBG[KAT(v)]};color:${KC[KAT(v)]==='#E0A526'?'#8A5A00':KC[KAT(v)]}">${KN[KAT(v)]}</span>`;
 const KOMP=[['Redkar',5,'redkar'],['ODOD',3,'odod'],['Sosialisasi',4,'sos'],['Layanan',15,'layanan'],['Pos damkar',6,'pos'],['Sumber air',7,'air']];
@@ -2251,7 +2251,7 @@ function build(){
   <tr><td>ODOD (One Day One Door)</td><td class="r">${B.odod}%</td><td>Persentase desa yang dikunjungi dalam 12 bulan terakhir (80% desa = nilai penuh)</td></tr>
   <tr><td>Sosialisasi</td><td class="r">${B.sos}%</td><td>Jumlah kegiatan dalam 12 bulan dibanding jumlah desa (8 kegiatan per 10 desa = nilai penuh)</td></tr>
   <tr><td>Layanan (kejadian dilayani)</td><td class="r">${B.layanan}%</td><td>Kejadian kebakaran dan penyelamatan yang dilayani dalam 12 bulan dibanding jumlah desa (${D.penuh} kejadian per desa = nilai penuh). Makin banyak warga melapor, makin baik: tanda warga tahu dan percaya pada layanan damkar.</td></tr>
-  <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos di kecamatan atau pos terdekat ≤10 km = 100; ≤15 km = 80; ≤25 km = 60; lebih jauh = 40</td></tr>
+  <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos di kecamatan atau pos terdekat ≤8 km (batas SOP respon time 15 menit) = 100; ≤15 km = 80; ≤25 km = 60; lebih jauh = 40</td></tr>
   ${B.air>0?`<tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Jumlah hidran kondisi baik: 0 unit = 20; 1 = 60; 2-3 = 80; 4 atau lebih = 100</td></tr>`:''}
   </tbody></table>
   <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50.</p>`;
