@@ -2174,7 +2174,8 @@ const st={y:MAXY,k:null};
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KAT=v=>v>=70?0:v>=50?1:2, KN=['Tinggi','Sedang','Rendah'], KC=['#2E8B57','#E0A526','#D2483C'], KBG=['#E3F3EA','#FBF0D6','#FBE2DF'];
+// kategori: angka indeks, atau baris kecamatan (terjangkau pos ≤10 km / punya pos = minimal Tinggi, keputusan 22 Des 2026)
+const KAT=x=>{const a=Array.isArray(x),v=a?x[8]:x;return a&&x[6]>=100?0:v>=70?0:v>=50?1:2}, KN=['Tinggi','Sedang','Rendah'], KC=['#2E8B57','#E0A526','#D2483C'], KBG=['#E3F3EA','#FBF0D6','#FBE2DF'];
 const tag=v=>`<span class="tag" style="background:${KBG[KAT(v)]};color:${KC[KAT(v)]==='#E0A526'?'#8A5A00':KC[KAT(v)]}">${KN[KAT(v)]}</span>`;
 const KOMP=[['Redkar',5,'redkar'],['ODOD',3,'odod'],['Sosialisasi',4,'sos'],['Layanan',15,'layanan'],['Pos damkar',6,'pos'],['Sumber air',7,'air']];
 function build(){
@@ -2187,10 +2188,10 @@ function build(){
   <tr><td>ODOD (One Day One Door)</td><td class="r">${B.odod}%</td><td>Persentase desa yang dikunjungi dalam 12 bulan terakhir (80% desa = nilai penuh)</td></tr>
   <tr><td>Sosialisasi</td><td class="r">${B.sos}%</td><td>Jumlah kegiatan dalam 12 bulan dibanding jumlah desa (8 kegiatan per 10 desa = nilai penuh)</td></tr>
   <tr><td>Layanan (kejadian dilayani)</td><td class="r">${B.layanan}%</td><td>Kejadian kebakaran dan penyelamatan yang dilayani dalam 12 bulan dibanding jumlah desa (${D.penuh} kejadian per desa = nilai penuh). Makin banyak warga melapor, makin baik: tanda warga tahu dan percaya pada layanan damkar.</td></tr>
-  <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos (Pos Kota atau pos bantu) di kecamatan = 100; pos terdekat ≤15 km = 80; ≤25 km = 60; lebih jauh = 40</td></tr>
+  <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos di kecamatan atau pos terdekat ≤10 km = 100; ≤15 km = 80; ≤25 km = 60; lebih jauh = 40</td></tr>
   <tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Jumlah hidran kondisi baik: 0 unit = 20; 1 = 60; 2-3 = 80; 4 atau lebih = 100</td></tr>
   </tbody></table>
-  <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50.</p>`;
+  <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50. Kecamatan yang punya pos damkar atau berjarak ≤10 km dari pos terdekat langsung masuk ${tag(80)}.</p>`;
 }
 function pick(k){st.k=st.k===k?null:k;render()}
 function render(){
@@ -2198,7 +2199,7 @@ function render(){
   $('yl').textContent=y;$('py').disabled=y<=MINY;$('ny').disabled=y>=MAXY;
   const now=new Date(),cur=y===now.getFullYear();
   $('lead').textContent=`Kesiapan tiap kecamatan menghadapi kebakaran, ${cur?'12 bulan terakhir sampai hari ini':'tahun '+y}.`;
-  const avg=Math.round(rs.reduce((a,r)=>a+r[8],0)/rs.length),by=[[],[],[]];rs.forEach(r=>by[KAT(r[8])].push(r[1]));
+  const avg=Math.round(rs.reduce((a,r)=>a+r[8],0)/rs.length),by=[[],[],[]];rs.forEach(r=>by[KAT(r)].push(r[1]));
   $('kpis').innerHTML=`
    <div class="kpi hero"><div class="kl">Indeks kabupaten</div><div class="kv">${avg}<small style="font-size:16px;opacity:.7">/100</small></div><div class="ks">rata-rata ${rs.length} kecamatan</div></div>
    <div class="kpi"><div class="kl">Siaga tinggi</div><div class="kv" style="color:${KC[0]}">${by[0].length}</div><div class="ks">kecamatan</div></div>
@@ -2206,23 +2207,23 @@ function render(){
    <div class="kpi"><div class="kl">Siaga rendah</div><div class="kv" style="color:${KC[2]}">${by[2].length}</div><div class="ks">${by[2].length?esc(by[2].join(', ')):'tidak ada'}</div></div>`;
   const items=rs.map(r=>({n:r[1],v:r[8],r}));
   kecMap($('map'),items,it=>pick(it.n),it=>it.n===st.k,{
-    color:it=>it?KC[KAT(it.v)]:'var(--soft)',
-    tip:(n,it)=>`<b>${esc(n)}</b>: ${it?it.v+' / 100 · Siaga '+KN[KAT(it.v)]:'-'}`,
+    color:it=>it?KC[KAT(it.r)]:'var(--soft)',
+    tip:(n,it)=>`<b>${esc(n)}</b>: ${it?it.v+' / 100 · Siaga '+KN[KAT(it.r)]:'-'}`,
     legend:`<div class="lg">${KN.map((k,i)=>`<i style="background:${KC[i]}"></i><span>${k}</span>`).join(' ')}<span style="margin-left:auto">Klik kecamatan untuk melihat rinciannya</span></div>`});
   $('subR').textContent='urut dari indeks tertinggi';
-  $('rank').innerHTML=rs.map(r=>`<button class="br${st.k===r[1]?' on':''}" data-k="${esc(r[1])}"><span class="bn">${esc(r[1])}</span><span class="bv">${r[8]}</span><span class="bt"><span class="bf" style="display:block;width:${r[8]}%;background:${KC[KAT(r[8])]}"></span></span></button>`).join('');
+  $('rank').innerHTML=rs.map(r=>`<button class="br${st.k===r[1]?' on':''}" data-k="${esc(r[1])}"><span class="bn">${esc(r[1])}</span><span class="bv">${r[8]}</span><span class="bt"><span class="bf" style="display:block;width:${r[8]}%;background:${KC[KAT(r)]}"></span></span></button>`).join('');
   $('rank').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
   // rincian
   const r=rs.find(x=>x[1]===st.k)||rs[0];
   $('ttlD').textContent='Rincian: '+r[1];
-  $('subD').innerHTML=`Indeks <b>${r[8]}</b> / 100 ${tag(r[8])}`;
+  $('subD').innerHTML=`Indeks <b>${r[8]}</b> / 100 ${tag(r)}`;
   const ket=[`${fmt(r[12])} dari ${r[2]} desa punya Redkar`,`${fmt(r[10])} dari ${r[2]} desa dikunjungi`,`${fmt(r[11])} kegiatan, ${r[2]} desa`,`${fmt(r[16])} kejadian dilayani, ${r[2]} desa`,r[13]?`Pos terdekat ±${String(r[13]).replace('.',',')} km`:'Ada pos di kecamatan ini',r[14]?`${r[14]} hidran kondisi baik`:'Belum ada hidran tercatat'];
   $('det').innerHTML=KOMP.map((c,i)=>`<div class="br"><span class="bn"><b>${c[0]}</b> <em class="note">· bobot ${B[c[2]]}%</em><br><span class="note">${ket[i]}</span></span><span class="bv">${r[c[1]]}</span><span class="bt"><span class="bf" style="display:block;width:${r[c[1]]}%;background:${KC[KAT(r[c[1]])]}"></span></span></div>`).join('')+
     `<p class="note">Kebakaran di ${esc(r[1])} tahun ${y}: <b>${fmt(r[9])}</b> kejadian ditangani.</p>`;
   // tabel
   $('subT').textContent=rs.length+' kecamatan';
   $('tbl').innerHTML='<thead><tr><th>Kecamatan</th><th class="r">Indeks</th><th>Kategori</th><th class="r">Desa ber-Redkar</th><th class="r">Desa dikunjungi ODOD</th><th class="r">Sosialisasi</th><th class="r">Kejadian dilayani</th><th>Pos damkar</th><th class="r">Hydrant</th><th class="r">Kebakaran '+y+'</th></tr></thead><tbody>'+
-    rs.map(r=>`<tr><td class="nk">${esc(r[1])}</td><td class="r"><b>${r[8]}</b></td><td>${tag(r[8])}</td><td class="r" title="skor ${r[5]}">${r[12]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[3]}">${r[10]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[4]}">${r[11]} <span class="dn">giat</span></td><td class="r" title="skor ${r[15]}">${fmt(r[16])}</td><td title="skor ${r[6]}">${r[13]?'<span class="dn">'+Math.round(r[13])+' km ke pos terdekat</span>':'&#10003; Ada'}</td><td class="r" title="skor ${r[7]}">${r[14]||'<span class="dn">&ndash;</span>'}</td><td class="r">${fmt(r[9])}</td></tr>`).join('')+'</tbody>';
+    rs.map(r=>`<tr><td class="nk">${esc(r[1])}</td><td class="r"><b>${r[8]}</b></td><td>${tag(r)}</td><td class="r" title="skor ${r[5]}">${r[12]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[3]}">${r[10]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[4]}">${r[11]} <span class="dn">giat</span></td><td class="r" title="skor ${r[15]}">${fmt(r[16])}</td><td title="skor ${r[6]}">${r[13]?'<span class="dn">'+Math.round(r[13])+' km ke pos terdekat</span>':'&#10003; Ada'}</td><td class="r" title="skor ${r[7]}">${r[14]||'<span class="dn">&ndash;</span>'}</td><td class="r">${fmt(r[9])}</td></tr>`).join('')+'</tbody>';
 }
 build();render();
 return{render:()=>render(),destroy:()=>{}};
