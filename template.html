@@ -1667,10 +1667,6 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 <div class="wrap"><main class="main">
   <section class="panel sum" id="sum" aria-live="polite"></section>
   <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
-  <section class="panel">
-    <div class="pt"><h2 id="trnT">Indeks kabupaten per triwulan</h2><span>Klik batang untuk melihat periode itu</span></div>
-    <div class="trn" id="trn"></div>
-  </section>
   <div class="g g11">
     <section class="panel">
       <div class="pt"><h2 id="chT">Yang berubah</h2></div>
@@ -2633,14 +2629,7 @@ function render(){
   const has=q=>TW.some(r=>r[0]===y*10+q);
   $('pseg').innerHTML=['Tahunan','TW I','TW II','TW III','TW IV'].map((t,q)=>`<button type="button" data-q="${q}"${q===st.p?' class="on" aria-pressed="true"':' aria-pressed="false"'}${q&&!has(q)?' disabled':''}>${t}</button>`).join('');
   $('pseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.p=+b.dataset.q;render()});
-  // tren triwulan semua tahun
   const av=a=>a.length?Math.round(a.reduce((s,r)=>s+r[8],0)/a.length):null;
-  // tren tahun terpilih: TW I-IV + tahunan (ikut tombol tahun)
-  const qv=[1,2,3,4].map(q=>av(TW.filter(r=>r[0]===y*10+q))),ya=av(R.filter(r=>r[0]===y));
-  const bar=(v,lab,q)=>v==null?`<div class="tc"><button disabled aria-label="${lab}: belum ada data"><b>&ndash;</b><i style="height:4%;background:var(--line)"></i></button><span>${lab}</span></div>`:`<div class="tc"><button type="button" data-q="${q}" class="${st.p===q?'on':''}" aria-label="${lab} ${y}: indeks ${v}"><b>${v}</b><i style="height:${Math.max(4,v)}%;background:${KC[KAT(v)]}"></i></button><span>${lab}</span></div>`;
-  $('trnT').textContent='Indeks kabupaten '+y+' per triwulan';
-  $('trn').innerHTML=qv.map((v,i)=>bar(v,'TW '+ROM[i+1],i+1)).join('')+'<div class="tsep" aria-hidden="true"></div>'+bar(ya,'Tahunan',0);
-  $('trn').querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{st.p=+b.dataset.q;render()});
   $('yl').textContent=y;$('py').disabled=y<=MINY;$('ny').disabled=y>=MAXY;
   const now=new Date(),cur=y===now.getFullYear();
   const pn=st.p?`Triwulan ${ROM[st.p]} ${y}`:'Tahun '+y,curQ=cur&&st.p===Math.floor(now.getMonth()/3)+1;
