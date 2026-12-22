@@ -711,6 +711,27 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-beranda ol.al b{display:block;font-size:15px}
 #mod.m-beranda ol.al span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 #mod.m-beranda .note{font-size:13px;color:var(--mute)}
+#mod.m-beranda .pt a{color:var(--brand-d,var(--brand));font-weight:700}
+#mod.m-beranda .td{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+#mod.m-beranda .td h3,#mod.m-beranda .dg h3{font-size:14px;font-weight:800;margin:14px 0 6px}
+#mod.m-beranda .td p{font-size:14px;line-height:1.6}
+#mod.m-beranda blockquote{margin:0;padding:12px 14px;border-left:4px solid #D8432C;border-radius:0 12px 12px 0;background:color-mix(in srgb,#D8432C 6%,var(--panel));font-size:15px;font-weight:600;line-height:1.5}
+#mod.m-beranda ol.ms{padding-left:20px;font-size:14px;line-height:1.6}
+#mod.m-beranda ul.og{list-style:none;display:flex;flex-direction:column;gap:6px}
+#mod.m-beranda ul.og li{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+#mod.m-beranda .pn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#mod.m-beranda .pn div{padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-align:center}
+#mod.m-beranda .pn b{display:block;font-size:24px;font-weight:800;color:#B5321E}
+#mod.m-beranda .pn span{font-size:13px;color:var(--mute)}
+#mod.m-beranda .note a{color:var(--brand-d,var(--brand))}
+#mod.m-beranda .dd{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#mod.m-beranda .dg h3{margin-top:0}
+#mod.m-beranda .dg ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+#mod.m-beranda .dg a{display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;transition:border-color .2s ease,transform .15s ease}
+#mod.m-beranda .dg a::after{content:"\2197";margin-left:auto;padding-left:8px;color:var(--mute)}
+#mod.m-beranda .dg a:hover{border-color:#D8432C}#mod.m-beranda .dg a:active{transform:scale(.98)}
+@media (max-width:900px){#mod.m-beranda .td{grid-template-columns:1fr}#mod.m-beranda .dd{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){#mod.m-beranda .dd{grid-template-columns:1fr}#mod.m-beranda .dg a{min-height:44px}}
 @media (max-width:900px){#mod.m-beranda .bh{grid-template-columns:1fr}#mod.m-beranda ol.al{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){#mod.m-beranda .bk{grid-template-columns:1fr 1fr;gap:10px}#mod.m-beranda a.kc{padding:12px}#mod.m-beranda a.kc .kl{display:block;font-size:13px;line-height:1.3}#mod.m-beranda a.kc .kl .ico{display:block;margin-bottom:4px}#mod.m-beranda a.kc:last-child:nth-child(odd){grid-column:1/-1}#mod.m-beranda a.kc .kv{font-size:24px}#mod.m-beranda .btn{flex-wrap:wrap;row-gap:0}#mod.m-beranda .btn small{width:100%;text-align:center}#mod.m-beranda ol.al{grid-template-columns:1fr}#mod.m-beranda .panel{padding:16px}}
 @media (prefers-reduced-motion:reduce){#mod.m-beranda .btn,#mod.m-beranda a.kc,#mod.m-beranda .ly a{transition:none}#mod.m-beranda .btn:active,#mod.m-beranda a.kc:hover,#mod.m-beranda .ly a:hover{transform:none}}
@@ -861,16 +882,46 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <div class="ly" id="ly"></div>
   </section>
   <section class="panel" aria-labelledby="alT">
-    <div class="pt"><h2 id="alT">Alur pelaporan</h2></div>
+    <div class="pt"><h2 id="alT">Alur penanganan laporan</h2><span>Sesuai <a href="https://dindamkar.bojonegorokab.go.id/ppid/sop-pelayanan" target="_blank" rel="noopener">SOP Dinas Pemadam Kebakaran</a></span></div>
     <ol class="al">
-      <li><b>Hubungi damkar</b><span>Telepon atau WhatsApp pos damkar terdekat.</span></li>
-      <li><b>Sebutkan lokasi dan kejadian</b><span>Desa, kecamatan, patokan lokasi, jenis kejadian, dan ada tidaknya korban.</span></li>
-      <li><b>Petugas berangkat</b><span>Regu jaga menuju lokasi dan menangani kejadian.</span></li>
-      <li><b>Kejadian dicatat</b><span>Setiap kejadian dicatat di SADAM dan tampil di dashboard ini.</span></li>
+      <li><b>Laporan diterima</b><span>Lewat telepon atau WhatsApp, warga datang langsung ke pos, media online, atau dilihat sendiri oleh petugas.</span></li>
+      <li><b>Pos terdekat berangkat</b><span>Target respon time paling lama 15 menit untuk lokasi sampai 8 km dari pos.</span></li>
+      <li><b>Penanganan di lokasi</b><span>Komandan regu menilai kondisi. Penyelamatan jiwa diutamakan, lalu api dilokalisir dan dipadamkan.</span></li>
+      <li><b>Dinyatakan selesai</b><span>Api dinyatakan padam bila tidak ada nyala ulang, asap, maupun bara. Kejadian lalu dicatat dan tampil di dashboard ini.</span></li>
     </ol>
   </section>
+  <section class="panel" aria-labelledby="tdT">
+    <div class="pt"><h2 id="tdT">Tentang Damkar Bojonegoro</h2><span><a href="https://dindamkar.bojonegorokab.go.id/profil/tentang-disdamkar" target="_blank" rel="noopener">Profil lengkap di web resmi</a></span></div>
+    <div class="td">
+      <div class="tv">
+        <p>Dinas Pemadam Kebakaran dan Penyelamatan Kabupaten Bojonegoro berdiri sebagai dinas sejak Perda Nomor 13 Tahun 2016. Sebelumnya, pemadam kebakaran adalah unit di Dinas Pekerjaan Umum. Pelayanan berjalan 1 x 24 jam, termasuk hari Minggu dan hari libur.</p>
+        <h3>Visi</h3>
+        <blockquote>Terwujudnya perlindungan masyarakat dari ancaman bahaya kebakaran melalui pencegahan dan penanggulangan kebakaran yang antisipatif dan responsif.</blockquote>
+        <p class="note">Mendukung visi RPJMD Kabupaten Bojonegoro 2025-2029: <i>Terwujudnya Bojonegoro Makmur dan Membanggakan</i>.</p>
+        <h3>Misi</h3>
+        <ol class="ms">
+          <li>Meningkatnya kapasitas kelembagaan Dinas Pemadam Kebakaran, sarana prasarana dan sumber daya manusia.</li>
+          <li>Meningkatnya penyelenggaraan pencegahan kebakaran secara terencana, terpadu dan menyeluruh.</li>
+          <li>Meningkatnya pelayanan pemadaman kebakaran secara cepat, tepat dan efisien.</li>
+          <li>Melaksanakan pemberdayaan dan peningkatan peran aktif masyarakat dalam penanggulangan bahaya kebakaran.</li>
+        </ol>
+      </div>
+      <div class="ts">
+        <h3>Susunan organisasi</h3>
+        <ul class="og"><li>Sekretariat</li><li>Bidang Pencegahan, Pengendalian, dan Partisipasi Masyarakat</li><li>Bidang Pemadaman</li><li>Bidang Penyelamatan</li></ul>
+        <h3>Personil</h3>
+        <div class="pn"><div><b>142</b><span>orang</span></div><div><b>27</b><span>PNS</span></div><div><b>115</b><span>THL</span></div></div>
+        <p class="note">Termasuk 97 petugas pemadam. Sumber: <a href="https://dindamkar.bojonegorokab.go.id/profil/data-personil" target="_blank" rel="noopener">Data personil, web resmi</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="ppT">
+    <div class="pt"><h2 id="ppT">Dokumen publik (PPID)</h2><span>Dokumen dibuka di <a href="https://dindamkar.bojonegorokab.go.id" target="_blank" rel="noopener">web resmi Dindamkar</a></span></div>
+    <div class="dd"><div class="dg"><h3>Perencanaan</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/renstra-pd-2025-2029" target="_blank" rel="noopener">Renstra 2025-2029</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/rencana-kerja-2026" target="_blank" rel="noopener">Rencana Kerja 2026</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/dpa-2026" target="_blank" rel="noopener">DPA 2026</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/renja-perubahan-2025" target="_blank" rel="noopener">Renja Perubahan 2025</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/renaksi-tahun-2025" target="_blank" rel="noopener">Rencana Aksi 2025</a></li></ul></div><div class="dg"><h3>Kinerja</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/perjanjian-kinerja-1" target="_blank" rel="noopener">Perjanjian Kinerja</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/laporan-kinerja" target="_blank" rel="noopener">Laporan Kinerja</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/lkjip-tahun-2024" target="_blank" rel="noopener">LKjIP 2024</a></li></ul></div><div class="dg"><h3>Pelayanan</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/sop-pelayanan" target="_blank" rel="noopener">SOP pelayanan</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/akses-informasi" target="_blank" rel="noopener">Akses informasi</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/aset-inventaris" target="_blank" rel="noopener">Aset dan inventaris</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/produk-hukum" target="_blank" rel="noopener">Produk hukum</a></li></ul></div><div class="dg"><h3>Data</h3><ul><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/kebakaran-tahun-2025" target="_blank" rel="noopener">Kebakaran tahun 2025</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/jumlah-hydrant" target="_blank" rel="noopener">Jumlah hydrant</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/ppid/sistem-proteksi-kebakaran" target="_blank" rel="noopener">Sistem proteksi kebakaran</a></li><li><a href="https://dindamkar.bojonegorokab.go.id/profil/data-personil" target="_blank" rel="noopener">Data personil</a></li></ul></div></div>
+    <p class="note" style="margin-top:10px">Permohonan informasi publik lainnya: <a href="http://ppid.bojonegorokab.go.id/" target="_blank" rel="noopener">PPID Kabupaten Bojonegoro</a>.</p>
+  </section>
 </main>
-<footer>Pantau Damkar Bojonegoro &middot; Ringkasan dari data SADAM dan data Damkar.</footer>
+<footer>Pantau Damkar Bojonegoro &middot; Ringkasan dari data SADAM dan data Damkar. Profil dan dokumen dari web resmi dindamkar.bojonegorokab.go.id (diambil 22 Des 2026).</footer>
 </div>
 </template>
 <template id="t-pemadaman">
