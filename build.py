@@ -296,9 +296,12 @@ def build_sarana(seed):
     return dict(pos=pos, rows=rows)
 
 
-# ---------------- Indeks Siap Siaga (rumus internal Damkar, belum ada perbup) ----------------
-# Per kecamatan, 0-100. Bobot: Redkar 25, ODOD 20, Sosialisasi 20, Pos 20, Sumber air 15.
-BOBOT = dict(redkar=25, odod=20, sos=20, pos=20, air=15)
+# ---------------- Indeks Siap Siaga ----------------
+# Per kecamatan, 0-100. Bobot (22 Des 2026): Redkar 20, ODOD 15, Sosialisasi 15, Layanan 15, Pos 20, Sumber air 15.
+# Layanan = kejadian kebakaran + penyelamatan yang dilayani dalam 12 bulan per desa; makin banyak makin baik
+# (tanda warga tahu dan percaya melapor ke damkar). LAYANAN_PENUH kejadian per desa = nilai penuh.
+BOBOT = dict(redkar=20, odod=15, sos=15, layanan=15, pos=20, air=15)
+LAYANAN_PENUH = 5
 
 
 def _nk(s):
@@ -326,7 +329,7 @@ def build_siaga(out):
         desa.setdefault(k, set()).add(_nd(d)); cen.setdefault(k, []).append((x, y))
     cen = {k: (sum(a for a, _ in v) / len(v), sum(b for _, b in v) / len(v)) for k, v in cen.items()}
     km = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1]) / S * 111.32
-    O, Pm, Sa, P = out["odod"], out["pemberdayaan"], out["sarana"], out["pemadaman"]
+    O, Pm, Sa, P, Y = out["odod"], out["pemberdayaan"], out["sarana"], out["pemadaman"], out["penyelamatan"]
     rk = pd.read_excel(F_REDKAR, header=None, usecols=[5, 6, 7])
     rk.columns = ["kec", "desa", "th"]
     rk = rk.dropna(subset=["kec", "desa"])
@@ -358,6 +361,13 @@ def build_siaga(out):
         for r in P["rows"]:
             if r[0] == y:
                 k = _nk(P["kec"][r[2]]); kej[k] = kej.get(k, 0) + 1
+        lay = {}
+        for r in P["rows"]:
+            if start < r[1] <= end and r[2] is not None and r[2] >= 0:
+                k = _nk(P["kec"][r[2]]); lay[k] = lay.get(k, 0) + 1
+        for r in Y["rows"]:
+            if start < r[0] <= end and r[2] is not None and r[2] >= 0:
+                k = _nk(Y["kecs"][r[2]]); lay[k] = lay.get(k, 0) + 1
         for k in sorted(desa):
             n = len(desa[k])
             od = len(vis.get(k, set()) & desa[k]); rd = len(red.get(k, set()) & desa[k]); so = sos.get(k, 0)
@@ -367,10 +377,11 @@ def build_siaga(out):
             s1 = min(100, od / n * 100 / 0.8); s2 = min(100, so / n * 100 / 0.8); s3 = min(100, rd / n * 100)
             s4 = 100 if ada else 80 if dist <= 15 else 60 if dist <= 25 else 40
             h = hyd.get(k, 0); s5 = 20 if h == 0 else 60 if h == 1 else 80 if h < 4 else 100
-            iss = (BOBOT["odod"] * s1 + BOBOT["sos"] * s2 + BOBOT["redkar"] * s3 + BOBOT["pos"] * s4 + BOBOT["air"] * s5) / 100
+            ly = lay.get(k, 0); s6 = min(100, ly / n / LAYANAN_PENUH * 100)
+            iss = (BOBOT["odod"] * s1 + BOBOT["sos"] * s2 + BOBOT["redkar"] * s3 + BOBOT["pos"] * s4 + BOBOT["air"] * s5 + BOBOT["layanan"] * s6) / 100
             rows.append([y, nama[k], n, round(s1), round(s2), round(s3), s4, s5, round(iss),
-                         kej.get(k, 0), od, so, rd, 0 if ada else round(dist, 1), h])
-    return dict(bobot=BOBOT, rows=rows)
+                         kej.get(k, 0), od, so, rd, 0 if ada else round(dist, 1), h, round(s6), ly])
+    return dict(bobot=BOBOT, penuh=LAYANAN_PENUH, rows=rows)
 
 
 BUILDERS = dict(pemadaman=build_pemadaman, penyelamatan=build_penyelamatan,

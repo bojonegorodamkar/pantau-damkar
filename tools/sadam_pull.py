@@ -264,15 +264,26 @@ def main():
             raise SystemExit(f"{a}: jumlah turun lebih dari 10% ({n0} -> {n1}). Dibatalkan, data lama dipertahankan.")
         new.update(sumber="SADAM", ditarik=now)
         E[key] = new
-    if "pemadaman" in [MODUL[a][0] for a in args] and "siaga" in E:
-        # Indeks siaga: kolom "kejadian kebakaran per kecamatan" ikut data baru.
-        P = E["pemadaman"]; kej = {}
+    if {"pemadaman", "penyelamatan"} & {MODUL[a][0] for a in args} and "siaga" in E:
+        # Indeks siaga: kebakaran per kecamatan (r[9]) dan komponen Layanan (r[15] skor, r[16] jumlah
+        # kebakaran + penyelamatan 12 bulan) ikut data baru, lalu indeks (r[8]) dihitung ulang.
+        # Rumus sama dengan build_siaga di build.py.
+        P, Y, S = E["pemadaman"], E["penyelamatan"], E["siaga"]; B = S["bobot"]; penuh = S.get("penuh", 5)
         nk = lambda x: re.sub(r"[^a-z]", "", str(x).lower()).replace("sumberejo", "sumberrejo")
+        kej = {}
         for r in P["rows"]:
             if r[2] is not None:
                 kej[(r[0], nk(P["kec"][r[2]]))] = kej.get((r[0], nk(P["kec"][r[2]])), 0) + 1
-        for r in E["siaga"]["rows"]:
+        today = int(datetime.now(WIB).strftime("%Y%m%d"))
+        for r in S["rows"]:
             r[9] = kej.get((r[0], nk(r[1])), 0)
+            if len(r) < 17 or "layanan" not in B:
+                continue
+            end = min(r[0] * 10000 + 1231, today); start = end - 10000; k = nk(r[1])
+            ly = sum(1 for q in P["rows"] if start < q[1] <= end and q[2] is not None and q[2] >= 0 and nk(P["kec"][q[2]]) == k)
+            ly += sum(1 for q in Y["rows"] if start < q[0] <= end and q[2] is not None and q[2] >= 0 and nk(Y["kecs"][q[2]]) == k)
+            r[16] = ly; r[15] = round(min(100, ly / r[2] / penuh * 100))
+            r[8] = round((B["odod"] * r[3] + B["sos"] * r[4] + B["redkar"] * r[5] + B["pos"] * r[6] + B["air"] * r[7] + B["layanan"] * r[15]) / 100)
     if coba:
         print("Mode coba: tidak ada file yang ditulis.")
         return

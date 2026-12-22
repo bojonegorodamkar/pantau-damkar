@@ -44,7 +44,13 @@
     ring: '<circle cx="12" cy="14" r="7"/><path d="m9 4 3 3 3-3-1.5-2h-3z"/>',
     cat: '<path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5M16 14v.5M11.25 16.25h1.5L12 17z"/>',
     ambulance: '<path d="M10 10H6M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.68-.95l-1.9-.63a1 1 0 0 1-.6-.53L17.38 8.4A1 1 0 0 0 16.46 8H14M8 8v4M9 18h6"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
-    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    door: '<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01"/><path d="M13 4.56v16.16a.5.5 0 0 1-.6.49l-6-1.2A1 1 0 0 1 5.6 19V5.56a1 1 0 0 1 .76-.97l6-1.5a.5.5 0 0 1 .64.47z"/>',
+    truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+    gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    arrowUp: '<path d="m5 12 7-7 7 7M12 19V5"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>'
   };
   function ic(n, cls) {
     return '<svg class="ico ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || '') + '</svg>';
@@ -84,10 +90,11 @@
     '.site-foot h3{display:flex;align-items:center;gap:7px}.site-foot h3 .ico{width:15px;height:15px;color:#fff}' +
     '.site-foot .sos a{display:inline-flex;align-items:center;gap:6px}.site-foot .sos .ico{width:14px;height:14px}' +
     '.site-foot .wa span{display:inline-flex;align-items:center;gap:6px}.site-foot .wa .ico{width:14px;height:14px;color:#25D366}' +
-    '.site-foot ul a{display:inline-flex;align-items:center;gap:6px}.site-foot ul .ico{width:14px;height:14px;opacity:.8}';
+    '.site-foot ul a{display:inline-flex;align-items:center;gap:6px}.site-foot ul .ico{width:14px;height:14px;opacity:.8}' +
+    '#fMinta{display:inline-flex;align-items:center;gap:7px}#fMinta .ico{width:15px;height:15px}';
   function init() {
     var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
-    var TAB = { pemadaman: 'flame', penyelamatan: 'buoy', inspeksi: 'building', pemberdayaan: 'users' };
+    var TAB = { beranda: 'home', pemadaman: 'flame', penyelamatan: 'buoy', inspeksi: 'building', pemberdayaan: 'users', odod: 'door', sarana: 'truck', hydrant: 'droplet', siaga: 'gauge' };
     document.querySelectorAll('.tab[data-m] b').forEach(function (b) {
       var n = TAB[b.parentNode.getAttribute('data-m')]; if (n && !b.querySelector('.ico')) b.insertAdjacentHTML('afterbegin', ic(n));
     });
@@ -101,8 +108,9 @@
       f.querySelectorAll('.sos a').forEach(function (a) {
         var u = a.getAttribute('href') || ''; a.insertAdjacentHTML('afterbegin', ic(/instagram/.test(u) ? 'insta' : /facebook/.test(u) ? 'fb' : 'link'));
       });
+      var mt = f.querySelector('#fMinta'); if (mt && !mt.querySelector('.ico')) mt.insertAdjacentHTML('afterbegin', ic('download'));
       f.querySelectorAll('ul a[data-go]').forEach(function (a) {
-        var n = { pemadaman: 'flame', penyelamatan: 'buoy', inspeksi: 'building', pemberdayaan: 'users' }[a.getAttribute('data-go')];
+        var n = TAB[a.getAttribute('data-go')];
         if (n) a.insertAdjacentHTML('afterbegin', ic(n));
       });
     }

@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221102">
-<script src="soft.js?v=202612221102"></script>
-<script src="config.js?v=202612221102"></script>
-<script src="embedded.js?v=202612221102"></script>
-<script src="entries.js?v=202612221102"></script>
-<script src="kecmap_geo.js?v=202612221102"></script>
-<script src="kecmap.js?v=202612221102"></script>
-<script src="desa_geo.js?v=202612221102"></script>
-<script src="wilayah.js?v=202612221102"></script>
-<script src="icons.js?v=202612221102"></script>
+<link rel="stylesheet" href="soft.css?v=202612221116">
+<script src="soft.js?v=202612221116"></script>
+<script src="config.js?v=202612221116"></script>
+<script src="embedded.js?v=202612221116"></script>
+<script src="entries.js?v=202612221116"></script>
+<script src="kecmap_geo.js?v=202612221116"></script>
+<script src="kecmap.js?v=202612221116"></script>
+<script src="desa_geo.js?v=202612221116"></script>
+<script src="wilayah.js?v=202612221116"></script>
+<script src="icons.js?v=202612221116"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -675,6 +675,47 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 
 /* pilihan filter jangan melebihi layar HP */
 #mod .filters select{max-width:calc(100vw - 110px)}
+/* beranda (landing page) */
+#mod.m-beranda .wrap{max-width:1280px;margin:0 auto}
+#mod.m-beranda .main{padding:18px 0 36px;display:flex;flex-direction:column;gap:16px}
+#mod.m-beranda .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);min-width:0}
+#mod.m-beranda .pt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#mod.m-beranda .pt h2{font-size:17px;font-weight:800}
+#mod.m-beranda .pt span{font-size:13px;color:var(--mute)}
+#mod.m-beranda .bh{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:center}
+#mod.m-beranda .bh h2{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.2}
+#mod.m-beranda .bh p{color:var(--mute);margin-top:6px;font-size:15px;max-width:52ch}
+#mod.m-beranda .bb{display:flex;flex-direction:column;gap:10px}
+#mod.m-beranda .btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 18px;border-radius:999px;font:700 16px Figtree,sans-serif;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);transition:transform .15s ease,filter .2s ease;touch-action:manipulation}
+#mod.m-beranda .btn .ico{width:19px;height:19px}
+#mod.m-beranda .btn.p{background:linear-gradient(135deg,#D8432C,#E5603F 55%,#F59A6B);border-color:transparent;color:#fff;text-shadow:0 1px 1px rgba(120,30,10,.3)}
+#mod.m-beranda .btn.wa{background:#1E8E50;border-color:transparent;color:#fff}
+#mod.m-beranda .btn:hover{filter:brightness(1.05)}#mod.m-beranda .btn:active{transform:scale(.96)}
+#mod.m-beranda .btn small{font-weight:500;font-size:13px;opacity:.9}
+#mod.m-beranda .bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+#mod.m-beranda a.kc{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease;min-width:0}
+#mod.m-beranda a.kc .kl{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--mute)}
+#mod.m-beranda a.kc .kl .ico{width:17px;height:17px;color:var(--tc,var(--brand))}
+#mod.m-beranda a.kc .kv{font:800 30px/1.15 Figtree,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 2px;color:var(--tc,var(--ink))}
+#mod.m-beranda a.kc .ks{font-size:13px;color:var(--mute)}
+#mod.m-beranda a.kc .go{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--tc,var(--brand))}
+@media (hover:hover){#mod.m-beranda a.kc:hover{transform:translateY(-3px);box-shadow:0 14px 34px color-mix(in srgb,var(--tc,#D8432C) 18%,transparent)}}
+#mod.m-beranda .ly{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#mod.m-beranda .ly a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--tc) 6%,var(--panel));transition:transform .22s ease}
+#mod.m-beranda .ly .ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 16%,#fff);color:var(--tc)}
+#mod.m-beranda .ly .ic .ico{width:21px;height:21px}
+#mod.m-beranda .ly b{display:block;font-size:15px}
+#mod.m-beranda .ly span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+@media (hover:hover){#mod.m-beranda .ly a:hover{transform:translateY(-3px)}}
+#mod.m-beranda ol.al{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:al}
+#mod.m-beranda ol.al li{counter-increment:al;position:relative;padding:14px 14px 14px 56px;border-radius:12px;border:1px solid var(--line);background:var(--panel);min-width:0}
+#mod.m-beranda ol.al li::before{content:counter(al);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#D8432C,#F59A6B)}
+#mod.m-beranda ol.al b{display:block;font-size:15px}
+#mod.m-beranda ol.al span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+#mod.m-beranda .note{font-size:13px;color:var(--mute)}
+@media (max-width:900px){#mod.m-beranda .bh{grid-template-columns:1fr}#mod.m-beranda ol.al{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){#mod.m-beranda .bk{grid-template-columns:1fr 1fr}#mod.m-beranda a.kc .kv{font-size:24px}#mod.m-beranda ol.al{grid-template-columns:1fr}#mod.m-beranda .panel{padding:16px}}
+@media (prefers-reduced-motion:reduce){#mod.m-beranda .btn,#mod.m-beranda a.kc,#mod.m-beranda .ly a{transition:none}#mod.m-beranda .btn:active,#mod.m-beranda a.kc:hover,#mod.m-beranda .ly a:hover{transform:none}}
 </style>
 
 <header class="top"><div class="in">
@@ -682,7 +723,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <div class="eyebrow">PANTAU DAMKAR &middot; Kabupaten Bojonegoro</div>
   <h1 id="h1"></h1>
   <p class="lead" id="lead"></p>
-  <nav class="tabs" role="tablist" aria-label="Pilih modul"><button class="tab" role="tab" id="tab-pemadaman" data-m="pemadaman" aria-selected="false"><b>Pemadaman</b><small>Kebakaran</small></button><button class="tab" role="tab" id="tab-penyelamatan" data-m="penyelamatan" aria-selected="false"><b>Penyelamatan</b><small>Non kebakaran</small></button><button class="tab" role="tab" id="tab-inspeksi" data-m="inspeksi" aria-selected="false"><b>Inspeksi</b><small>Proteksi bangunan</small></button><button class="tab" role="tab" id="tab-pemberdayaan" data-m="pemberdayaan" aria-selected="false"><b>Pemberdayaan</b><small>Edukasi dan sosialisasi</small></button><button class="tab" role="tab" id="tab-odod" data-m="odod" aria-selected="false"><b>ODOD</b><small>One Day One Door</small></button><button class="tab" role="tab" id="tab-sarana" data-m="sarana" aria-selected="false"><b>Pos Damkar</b><small>Jangkauan wilayah</small></button><button class="tab" role="tab" id="tab-hydrant" data-m="hydrant" aria-selected="false"><b>Hydrant</b><small>Sumber air</small></button><button class="tab" role="tab" id="tab-siaga" data-m="siaga" aria-selected="false"><b>Siap Siaga</b><small>Indeks kecamatan</small></button></nav>
+  <nav class="tabs" role="tablist" aria-label="Pilih modul"><button class="tab" role="tab" id="tab-beranda" data-m="beranda" aria-selected="false"><b>Beranda</b><small>Layanan dan ringkasan</small></button><button class="tab" role="tab" id="tab-pemadaman" data-m="pemadaman" aria-selected="false"><b>Pemadaman</b><small>Kebakaran</small></button><button class="tab" role="tab" id="tab-penyelamatan" data-m="penyelamatan" aria-selected="false"><b>Penyelamatan</b><small>Non kebakaran</small></button><button class="tab" role="tab" id="tab-inspeksi" data-m="inspeksi" aria-selected="false"><b>Inspeksi</b><small>Proteksi bangunan</small></button><button class="tab" role="tab" id="tab-pemberdayaan" data-m="pemberdayaan" aria-selected="false"><b>Pemberdayaan</b><small>Edukasi dan sosialisasi</small></button><button class="tab" role="tab" id="tab-odod" data-m="odod" aria-selected="false"><b>ODOD</b><small>One Day One Door</small></button><button class="tab" role="tab" id="tab-sarana" data-m="sarana" aria-selected="false"><b>Pos Damkar</b><small>Jangkauan wilayah</small></button><button class="tab" role="tab" id="tab-hydrant" data-m="hydrant" aria-selected="false"><b>Hydrant</b><small>Sumber air</small></button><button class="tab" role="tab" id="tab-siaga" data-m="siaga" aria-selected="false"><b>Siap Siaga</b><small>Indeks kecamatan</small></button></nav>
 </div></header>
 
 <div id="mod" role="tabpanel"></div>
@@ -781,12 +822,40 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   var d=C.darurat||[];
   $('fDarurat').innerHTML=(C.jam?'<div style="margin-bottom:6px;color:#fff;font-weight:600">'+esc(C.jam)+'</div>':'')+d.map(function(x){var n=String(x.nomor).replace(/[^0-9]/g,'').replace(/^0/,'62');return '<a class="wa" href="https://wa.me/'+n+'" target="_blank" rel="noopener"><span>'+esc(x.label)+'</span><b>'+esc(x.nomor)+'</b></a>'}).join('');
   $('fSos').innerHTML=(C.medsos||[]).filter(function(x){return x.url}).map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.nama)+'</a>'}).join('');
-  $('fLinks').innerHTML=(C.tautan||[]).filter(function(x){return x.url}).map(function(x){return '<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.nama)+'</a></li>'}).join('')||'<li><a href="#" onclick="scrollTo({top:0,behavior:\'smooth\'});return false">Kembali ke atas</a></li>';
+  $('fLinks').innerHTML=(C.tautan||[]).filter(function(x){return x.url}).map(function(x){return '<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.nama)+'</a></li>'}).join('')||'<li><a href="#" onclick="scrollTo({top:0,behavior:\'smooth\'});return false">'+(window.PANTAU_ICON?PANTAU_ICON('arrowUp'):'')+'Kembali ke atas</a></li>';
   document.querySelectorAll('.site-foot [data-go]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById('tab-'+a.dataset.go);if(t){e.preventDefault();t.click();scrollTo({top:0,behavior:'smooth'});}})});
   $('fUpd').textContent='Data diperbarui: '+(C.diperbarui||new Date(document.lastModified).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}));
 })();
 </script>
 
+<template id="t-beranda">
+<div class="wrap"><main class="main">
+  <section class="panel bh" aria-labelledby="bhT">
+    <div><h2 id="bhT">Butuh bantuan pemadam kebakaran?</h2>
+      <p>Kebakaran, hewan berbahaya, cincin tersangkut, atau warga butuh pertolongan: hubungi damkar. Sebutkan lokasi dan kejadiannya dengan jelas.</p></div>
+    <div class="bb" id="bhB"></div>
+  </section>
+  <section class="panel" aria-labelledby="bkT">
+    <div class="pt"><h2 id="bkT">Ringkasan</h2><span id="bkS"></span></div>
+    <div class="bk" id="bk"></div>
+  </section>
+  <section class="panel" aria-labelledby="lyT">
+    <div class="pt"><h2 id="lyT">Layanan Damkar</h2><span>Klik untuk melihat datanya</span></div>
+    <div class="ly" id="ly"></div>
+  </section>
+  <section class="panel" aria-labelledby="alT">
+    <div class="pt"><h2 id="alT">Alur pelaporan</h2></div>
+    <ol class="al">
+      <li><b>Hubungi damkar</b><span>Telepon atau WhatsApp pos damkar terdekat.</span></li>
+      <li><b>Sebutkan lokasi dan kejadian</b><span>Desa, kecamatan, patokan lokasi, jenis kejadian, dan ada tidaknya korban.</span></li>
+      <li><b>Petugas berangkat</b><span>Regu jaga menuju lokasi dan menangani kejadian.</span></li>
+      <li><b>Kejadian dicatat</b><span>Setiap kejadian dicatat di SADAM dan tampil di dashboard ini.</span></li>
+    </ol>
+  </section>
+</main>
+<footer>Pantau Damkar Bojonegoro &middot; Ringkasan dari data SADAM dan data Damkar.</footer>
+</div>
+</template>
 <template id="t-pemadaman">
 <div class="filters"><div class="in">
   <div class="fg"><span class="fl">Tahun</span>
@@ -1132,9 +1201,53 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 </template>
 
 <script>
-const META={"pemadaman": {"h1": "Pemadaman Kebakaran", "label": "Pemadaman", "sub": "Kebakaran"}, "penyelamatan": {"h1": "Kejadian Non Kebakaran: Penyelamatan", "label": "Penyelamatan", "sub": "Non kebakaran"}, "inspeksi": {"h1": "Inspeksi Sistem Proteksi Kebakaran Bangunan", "label": "Inspeksi", "sub": "Proteksi bangunan"}, "pemberdayaan": {"h1": "Pemberdayaan Masyarakat: Edukasi dan Sosialisasi", "label": "Pemberdayaan", "sub": "Edukasi dan sosialisasi"}, "odod": {"h1": "ODOD: One Day One Door", "label": "ODOD", "sub": "One Day One Door"}, "sarana": {"h1": "Pos Damkar dan Jangkauan Wilayah", "label": "Pos Damkar", "sub": "Jangkauan wilayah"}, "hydrant": {"h1": "Hydrant", "label": "Hydrant", "sub": "Sumber air"}, "siaga": {"h1": "Indeks Daerah Siap Siaga Kebakaran", "label": "Siap Siaga", "sub": "Indeks kecamatan"}};
+const META={"beranda": {"h1": "Pantau Damkar Bojonegoro", "label": "Beranda", "sub": "Layanan dan ringkasan"}, "pemadaman": {"h1": "Pemadaman Kebakaran", "label": "Pemadaman", "sub": "Kebakaran"}, "penyelamatan": {"h1": "Kejadian Non Kebakaran: Penyelamatan", "label": "Penyelamatan", "sub": "Non kebakaran"}, "inspeksi": {"h1": "Inspeksi Sistem Proteksi Kebakaran Bangunan", "label": "Inspeksi", "sub": "Proteksi bangunan"}, "pemberdayaan": {"h1": "Pemberdayaan Masyarakat: Edukasi dan Sosialisasi", "label": "Pemberdayaan", "sub": "Edukasi dan sosialisasi"}, "odod": {"h1": "ODOD: One Day One Door", "label": "ODOD", "sub": "One Day One Door"}, "sarana": {"h1": "Pos Damkar dan Jangkauan Wilayah", "label": "Pos Damkar", "sub": "Jangkauan wilayah"}, "hydrant": {"h1": "Hydrant", "label": "Hydrant", "sub": "Sumber air"}, "siaga": {"h1": "Indeks Daerah Siap Siaga Kebakaran", "label": "Siap Siaga", "sub": "Indeks kecamatan"}};
 const MODS={
 hydrant:function(){return MODS.sarana()},
+beranda:function(){
+const $=id=>document.getElementById(id);
+const G=k=>(window.__LIVE&&window.__LIVE[k])||(window.__EMB&&window.__EMB[k])||{rows:[]};
+const fmt=n=>Number(n).toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const I=(n)=>window.PANTAU_ICON?PANTAU_ICON(n):'';
+const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const tgl=d=>d?(d%100)+' '+BL[(Math.floor(d/100)%100)-1]+' '+Math.floor(d/10000):'';
+const P=G('pemadaman'),Y=G('penyelamatan'),N=G('inspeksi'),M=G('pemberdayaan'),O=G('odod'),S=G('siaga');
+const y=Math.max(...P.rows.map(r=>r[0]),...Y.rows.map(r=>Math.floor(r[0]/10000)));
+const pr=P.rows.filter(r=>r[0]===y),yr=Y.rows.filter(r=>Math.floor(r[0]/10000)===y);
+const last=Math.max(0,...pr.map(r=>r[1]),...yr.map(r=>r[0]));
+const ya=pr.filter(r=>r[9]===1).length,td=pr.filter(r=>r[9]===2).length;
+const nr=N.rows.filter(r=>r[0]===y).length,mr=M.rows.filter(r=>r[0]===y),orow=O.rows.filter(r=>r[0]===y);
+const sr=S.rows.filter(r=>r[0]===y),idx=sr.length?Math.round(sr.reduce((a,r)=>a+r[8],0)/sr.length):null;
+const kc={};yr.forEach(r=>kc[r[1]]=(kc[r[1]]||0)+1);
+const topK=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]).slice(0,3).map(k=>Y.kats[k]).filter(Boolean);
+document.getElementById('lead').textContent='Dashboard kegiatan Dinas Pemadam Kebakaran dan Penyelamatan Kabupaten Bojonegoro.';
+const POS=(P.pos||[]);
+$('bhB').innerHTML=`<a class="btn p" href="tel:+6282330668443">${I('phone')}Telepon Pos Kota <small>0823 3066 8443</small></a>
+ <a class="btn wa" href="https://wa.me/6282330668443" target="_blank" rel="noopener">${I('chat')}WhatsApp Pos Kota</a>
+ <a class="btn" href="https://bojonegorodamkar.github.io/contact/" target="_blank" rel="noopener">${I('pin')}Nomor ${POS.length||10} pos damkar dan pos terdekat</a>`;
+$('bkS').textContent=`Tahun ${y}${last?', sampai '+tgl(last):''}`;
+const K=(m,ic,c,l,v,s)=>`<a class="kc" href="#${m}" style="--tc:${c}"><span class="kl">${I(ic)}${l}</span><div class="kv">${v}</div><div class="ks">${s}</div><span class="go">Lihat data &rsaquo;</span></a>`;
+$('bk').innerHTML=[
+ K('pemadaman','flame','#D2483C','Kebakaran ditangani',fmt(pr.length),'kejadian kebakaran'),
+ K('penyelamatan','buoy','#2FA67A','Penyelamatan',fmt(yr.length),'kejadian non kebakaran'),
+ K('pemadaman','timer','#D2483C','Respon time terpenuhi',(ya+td)?Math.round(ya/(ya+td)*100)+'%':'-',(ya+td)?fmt(ya)+' dari '+fmt(ya+td)+' kebakaran':'belum tercatat'),
+ K('inspeksi','building','#3B8FD9','Inspeksi bangunan',fmt(nr),'bangunan diperiksa'),
+ K('pemberdayaan','users','#C960A8','Edukasi dan sosialisasi',fmt(mr.length),fmt(mr.reduce((a,r)=>a+(r[6]>0?r[6]:0),0))+' peserta'),
+ K('odod','door','#D9822B','ODOD',fmt(orow.length),'kunjungan rumah ke rumah'),
+ idx!=null?K('siaga','gauge','#2F9E6E','Indeks siap siaga',idx+'<small style="font-size:.5em;opacity:.7">/100</small>','rata-rata '+sr.length+' kecamatan'):''
+].join('');
+const L=(m,ic,c,b,t)=>`<a href="#${m}" style="--tc:${c}"><span class="ic">${I(ic)}</span><span><b>${b}</b><span>${t}</span></span></a>`;
+$('ly').innerHTML=[
+ L('pemadaman','flame','#D2483C','Pemadaman kebakaran','Rumah, lahan, kendaraan, tempat usaha, dan lainnya.'),
+ L('penyelamatan','buoy','#2FA67A','Penyelamatan',topK.length?'Paling sering: '+topK.map(esc).join(', ')+'.':'Evakuasi hewan, korban, dan kejadian non kebakaran.'),
+ L('inspeksi','building','#3B8FD9','Inspeksi proteksi kebakaran','Pemeriksaan alat proteksi kebakaran di bangunan.'),
+ L('pemberdayaan','users','#C960A8','Edukasi dan sosialisasi','Pelatihan dan sosialisasi pencegahan kebakaran untuk masyarakat.'),
+ L('odod','door','#D9822B','ODOD (One Day One Door)','Kunjungan rumah ke rumah untuk edukasi pencegahan kebakaran.'),
+ L('sarana','truck','#7C5CE0','Pos damkar','Lokasi pos, jumlah petugas, dan jangkauan wilayah.')
+].join('');
+return{render:()=>{},destroy:()=>{}};
+},
 pemadaman:function(){
 
 const D=(window.__LIVE&&window.__LIVE['pemadaman'])||window.__EMB['pemadaman'];
@@ -1906,6 +2019,7 @@ return{render:()=>render(),destroy:()=>{}};
 
 const D=(window.__LIVE&&window.__LIVE['siaga'])||window.__EMB['siaga'];
 // rows: [tahun, kecamatan, jml desa, sODOD, sSosialisasi, sRedkar, sPos, sAir, indeks, kebakaran tahun itu, desa dikunjungi ODOD, kegiatan sosialisasi, desa ber-Redkar, jarak pos km (0 = ada pos), hidran baik]
+D.rows.forEach(r=>{if(r.length<17){r[15]=0;r[16]=0}});if(D.bobot.layanan==null)D.bobot.layanan=0;if(D.penuh==null)D.penuh=5;
 const R=D.rows,B=D.bobot,YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
 const st={y:MAXY,k:null};
 const $=id=>document.getElementById(id);
@@ -1913,20 +2027,21 @@ const fmt=n=>n.toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KAT=v=>v>=70?0:v>=50?1:2, KN=['Tinggi','Sedang','Rendah'], KC=['#2E8B57','#E0A526','#D2483C'], KBG=['#E3F3EA','#FBF0D6','#FBE2DF'];
 const tag=v=>`<span class="tag" style="background:${KBG[KAT(v)]};color:${KC[KAT(v)]==='#E0A526'?'#8A5A00':KC[KAT(v)]}">${KN[KAT(v)]}</span>`;
-const KOMP=[['Redkar',5,'redkar'],['ODOD',3,'odod'],['Sosialisasi',4,'sos'],['Pos damkar',6,'pos'],['Sumber air',7,'air']];
+const KOMP=[['Redkar',5,'redkar'],['ODOD',3,'odod'],['Sosialisasi',4,'sos'],['Layanan',15,'layanan'],['Pos damkar',6,'pos'],['Sumber air',7,'air']];
 function build(){
   $('py').onclick=()=>{st.y=Math.max(MINY,st.y-1);render()};
   $('ny').onclick=()=>{st.y=Math.min(MAXY,st.y+1);render()};
   $('all').hidden=true;
-  $('cara').innerHTML=`<p>Indeks Siap Siaga mengukur kesiapan tiap kecamatan menghadapi kebakaran. Nilai 0 sampai 100, dihitung dari lima komponen:</p>
+  $('cara').innerHTML=`<p>Indeks Siap Siaga mengukur kesiapan tiap kecamatan menghadapi kebakaran. Nilai 0 sampai 100, dihitung dari enam komponen:</p>
   <table class="cara"><thead><tr><th>Komponen</th><th class="r">Bobot</th><th>Cara menilai (nilai 0-100)</th></tr></thead><tbody>
   <tr><td>Redkar (relawan kebakaran)</td><td class="r">${B.redkar}%</td><td>Persentase desa yang punya Redkar</td></tr>
   <tr><td>ODOD (One Day One Door)</td><td class="r">${B.odod}%</td><td>Persentase desa yang dikunjungi dalam 12 bulan terakhir (80% desa = nilai penuh)</td></tr>
   <tr><td>Sosialisasi</td><td class="r">${B.sos}%</td><td>Jumlah kegiatan dalam 12 bulan dibanding jumlah desa (8 kegiatan per 10 desa = nilai penuh)</td></tr>
+  <tr><td>Layanan (kejadian dilayani)</td><td class="r">${B.layanan}%</td><td>Kejadian kebakaran dan penyelamatan yang dilayani dalam 12 bulan dibanding jumlah desa (${D.penuh} kejadian per desa = nilai penuh). Makin banyak warga melapor, makin baik: tanda warga tahu dan percaya pada layanan damkar.</td></tr>
   <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos (Pos Kota atau pos bantu) di kecamatan = 100; pos terdekat ≤15 km = 80; ≤25 km = 60; lebih jauh = 40</td></tr>
   <tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Jumlah hidran kondisi baik: 0 unit = 20; 1 = 60; 2-3 = 80; 4 atau lebih = 100</td></tr>
   </tbody></table>
-  <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50. <b>Prioritas</b> = kecamatan yang kebakarannya termasuk sepertiga terbanyak tetapi indeksnya belum Tinggi.</p>`;
+  <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50.</p>`;
 }
 function pick(k){st.k=st.k===k?null:k;render()}
 function render(){
@@ -1935,8 +2050,6 @@ function render(){
   const now=new Date(),cur=y===now.getFullYear();
   $('lead').textContent=`Kesiapan tiap kecamatan menghadapi kebakaran, ${cur?'12 bulan terakhir sampai hari ini':'tahun '+y}.`;
   const avg=Math.round(rs.reduce((a,r)=>a+r[8],0)/rs.length),by=[[],[],[]];rs.forEach(r=>by[KAT(r[8])].push(r[1]));
-  const kj=rs.map(r=>r[9]).sort((a,b)=>b-a),cut=kj[Math.floor(kj.length/3)-1]||1;
-  const prio=rs.filter(r=>r[9]>=cut&&r[9]>0&&KAT(r[8])>0);
   $('kpis').innerHTML=`
    <div class="kpi hero"><div class="kl">Indeks kabupaten</div><div class="kv">${avg}<small style="font-size:16px;opacity:.7">/100</small></div><div class="ks">rata-rata ${rs.length} kecamatan</div></div>
    <div class="kpi"><div class="kl">Siaga tinggi</div><div class="kv" style="color:${KC[0]}">${by[0].length}</div><div class="ks">kecamatan</div></div>
@@ -1948,19 +2061,19 @@ function render(){
     tip:(n,it)=>`<b>${esc(n)}</b>: ${it?it.v+' / 100 · Siaga '+KN[KAT(it.v)]:'-'}`,
     legend:`<div class="lg">${KN.map((k,i)=>`<i style="background:${KC[i]}"></i><span>${k}</span>`).join(' ')}<span style="margin-left:auto">Klik kecamatan untuk melihat rinciannya</span></div>`});
   $('subR').textContent='urut dari indeks tertinggi';
-  $('rank').innerHTML=rs.map(r=>`<button class="br${st.k===r[1]?' on':''}" data-k="${esc(r[1])}"><span class="bn">${esc(r[1])} ${prio.includes(r)?'<span class="tag" style="background:#FBE2DF;color:#B42318">Prioritas</span>':''}</span><span class="bv">${r[8]}</span><span class="bt"><span class="bf" style="display:block;width:${r[8]}%;background:${KC[KAT(r[8])]}"></span></span></button>`).join('');
+  $('rank').innerHTML=rs.map(r=>`<button class="br${st.k===r[1]?' on':''}" data-k="${esc(r[1])}"><span class="bn">${esc(r[1])}</span><span class="bv">${r[8]}</span><span class="bt"><span class="bf" style="display:block;width:${r[8]}%;background:${KC[KAT(r[8])]}"></span></span></button>`).join('');
   $('rank').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
   // rincian
   const r=rs.find(x=>x[1]===st.k)||rs[0];
   $('ttlD').textContent='Rincian: '+r[1];
   $('subD').innerHTML=`Indeks <b>${r[8]}</b> / 100 ${tag(r[8])}`;
-  const ket=[`${fmt(r[12])} dari ${r[2]} desa punya Redkar`,`${fmt(r[10])} dari ${r[2]} desa dikunjungi`,`${fmt(r[11])} kegiatan, ${r[2]} desa`,r[13]?`Pos terdekat ±${String(r[13]).replace('.',',')} km`:'Ada pos di kecamatan ini',r[14]?`${r[14]} hidran kondisi baik`:'Belum ada hidran tercatat'];
+  const ket=[`${fmt(r[12])} dari ${r[2]} desa punya Redkar`,`${fmt(r[10])} dari ${r[2]} desa dikunjungi`,`${fmt(r[11])} kegiatan, ${r[2]} desa`,`${fmt(r[16])} kejadian dilayani, ${r[2]} desa`,r[13]?`Pos terdekat ±${String(r[13]).replace('.',',')} km`:'Ada pos di kecamatan ini',r[14]?`${r[14]} hidran kondisi baik`:'Belum ada hidran tercatat'];
   $('det').innerHTML=KOMP.map((c,i)=>`<div class="br"><span class="bn"><b>${c[0]}</b> <em class="note">· bobot ${B[c[2]]}%</em><br><span class="note">${ket[i]}</span></span><span class="bv">${r[c[1]]}</span><span class="bt"><span class="bf" style="display:block;width:${r[c[1]]}%;background:${KC[KAT(r[c[1]])]}"></span></span></div>`).join('')+
-    `<p class="note">Kebakaran di ${esc(r[1])} tahun ${y}: <b>${fmt(r[9])}</b> kejadian. ${prio.includes(r)?'Termasuk <b>prioritas</b>: kebakaran banyak tetapi kesiapan belum tinggi.':''}</p>`;
+    `<p class="note">Kebakaran di ${esc(r[1])} tahun ${y}: <b>${fmt(r[9])}</b> kejadian ditangani.</p>`;
   // tabel
-  $('subT').textContent=prio.length?prio.length+' kecamatan prioritas':'';
-  $('tbl').innerHTML='<thead><tr><th>Kecamatan</th><th class="r">Indeks</th><th>Kategori</th><th class="r">Desa ber-Redkar</th><th class="r">Desa dikunjungi ODOD</th><th class="r">Sosialisasi</th><th>Pos damkar</th><th class="r">Hydrant</th><th class="r">Kebakaran '+y+'</th></tr></thead><tbody>'+
-    rs.map(r=>`<tr><td class="nk">${esc(r[1])}${prio.includes(r)?' <span class="tag" style="background:#FBE2DF;color:#B42318">Prioritas</span>':''}</td><td class="r"><b>${r[8]}</b></td><td>${tag(r[8])}</td><td class="r" title="skor ${r[5]}">${r[12]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[3]}">${r[10]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[4]}">${r[11]} <span class="dn">giat</span></td><td title="skor ${r[6]}">${r[13]?'<span class="dn">'+Math.round(r[13])+' km ke pos terdekat</span>':'&#10003; Ada'}</td><td class="r" title="skor ${r[7]}">${r[14]||'<span class="dn">&ndash;</span>'}</td><td class="r">${fmt(r[9])}</td></tr>`).join('')+'</tbody>';
+  $('subT').textContent=rs.length+' kecamatan';
+  $('tbl').innerHTML='<thead><tr><th>Kecamatan</th><th class="r">Indeks</th><th>Kategori</th><th class="r">Desa ber-Redkar</th><th class="r">Desa dikunjungi ODOD</th><th class="r">Sosialisasi</th><th class="r">Kejadian dilayani</th><th>Pos damkar</th><th class="r">Hydrant</th><th class="r">Kebakaran '+y+'</th></tr></thead><tbody>'+
+    rs.map(r=>`<tr><td class="nk">${esc(r[1])}</td><td class="r"><b>${r[8]}</b></td><td>${tag(r[8])}</td><td class="r" title="skor ${r[5]}">${r[12]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[3]}">${r[10]}<span class="dn">/${r[2]}</span></td><td class="r" title="skor ${r[4]}">${r[11]} <span class="dn">giat</span></td><td class="r" title="skor ${r[15]}">${fmt(r[16])}</td><td title="skor ${r[6]}">${r[13]?'<span class="dn">'+Math.round(r[13])+' km ke pos terdekat</span>':'&#10003; Ada'}</td><td class="r" title="skor ${r[7]}">${r[14]||'<span class="dn">&ndash;</span>'}</td><td class="r">${fmt(r[9])}</td></tr>`).join('')+'</tbody>';
 }
 build();render();
 return{render:()=>render(),destroy:()=>{}};
@@ -1988,14 +2101,14 @@ return{render:()=>render(),destroy:()=>{}};
   }
   document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.m,true)));
   document.querySelector('.tabs').addEventListener('keydown',e=>{
-    const ks=Object.keys(MODS),i=ks.indexOf(name);let n=-1;
+    const ks=[...document.querySelectorAll('.tab[data-m]')].map(t=>t.dataset.m),i=ks.indexOf(name);let n=-1;
     if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%ks.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+ks.length-1)%ks.length;else return;
     e.preventDefault();go(ks[n],true);document.getElementById('tab-'+ks[n]).focus();
   });
   addEventListener('hashchange',()=>go(location.hash.slice(1),false));
   new MutationObserver(()=>cur&&cur.render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>cur&&cur.render());
-  let k0=(location.hash||'').slice(1);if(!MODS[k0])k0='pemadaman';
+  let k0=(location.hash||'').slice(1);if(!MODS[k0])k0='beranda';
   mount(k0);
   // Data terbaru dari server: hasil unggah Excel (tabel datasets) + inputan satuan dari form admin (tabel entries).
   // Kalau server gagal, dashboard tetap memakai data bawaan (embedded.js).
@@ -2008,7 +2121,7 @@ return{render:()=>render(),destroy:()=>{}};
       if(live.pemadaman&&live.pemadaman.rows.length&&live.pemadaman.rows[0].length<12)delete live.pemadaman;
       const L={};
       Object.keys(MODS).forEach(k=>{
-        const base=live[k]||(window.__EMB&&window.__EMB[k]);
+        const base=live[k]||(window.__EMB&&window.__EMB[k]);if(!base)return;
         L[k]=window.PANTAU_ENTRIES?PANTAU_ENTRIES.merge(base,k,en||[]):base;
       });
       window.__LIVE=L;
