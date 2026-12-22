@@ -1374,7 +1374,7 @@ const kc={};yr.forEach(r=>kc[r[1]]=(kc[r[1]]||0)+1);
 const topK=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]).slice(0,3).map(k=>Y.kats[k]).filter(Boolean);
 document.getElementById('lead').textContent='Dashboard kegiatan Dinas Pemadam Kebakaran dan Penyelamatan Kabupaten Bojonegoro.';
 $('bkS').textContent=`Tahun ${y}${last?', sampai '+tgl(last):''}`;
-const K=(m,ic,c,l,v,s)=>`<a class="kc" href="#${m}" style="--tc:${c}"><span class="ki">${I(ic)}</span><span class="kl">${l}</span><span class="kv">${v}</span><span class="ks">${s}</span></a>`;
+const K=(m,ic,c,l,v,s)=>`<a class="kc" href="#${m}" style="--tc:${c}"><span class="ki">${I(ic)}</span><span class="kl" data-ic="1">${l}</span><span class="kv">${v}</span><span class="ks">${s}</span></a>`;
 $('bk').innerHTML=[
  K('pemadaman','flame','#D2483C','Kebakaran ditangani',fmt(pr.length),'kejadian kebakaran'),
  K('penyelamatan','buoy','#2FA67A','Penyelamatan',fmt(yr.length),'kejadian non kebakaran'),

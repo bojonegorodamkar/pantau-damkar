@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221148">
-<script src="soft.js?v=202612221148"></script>
-<script src="config.js?v=202612221148"></script>
-<script src="embedded.js?v=202612221148"></script>
-<script src="entries.js?v=202612221148"></script>
-<script src="kecmap_geo.js?v=202612221148"></script>
-<script src="kecmap.js?v=202612221148"></script>
-<script src="desa_geo.js?v=202612221148"></script>
-<script src="wilayah.js?v=202612221148"></script>
-<script src="icons.js?v=202612221148"></script>
+<link rel="stylesheet" href="soft.css?v=202612221150">
+<script src="soft.js?v=202612221150"></script>
+<script src="config.js?v=202612221150"></script>
+<script src="embedded.js?v=202612221150"></script>
+<script src="entries.js?v=202612221150"></script>
+<script src="kecmap_geo.js?v=202612221150"></script>
+<script src="kecmap.js?v=202612221150"></script>
+<script src="desa_geo.js?v=202612221150"></script>
+<script src="wilayah.js?v=202612221150"></script>
+<script src="icons.js?v=202612221150"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -1376,7 +1376,7 @@ const kc={};yr.forEach(r=>kc[r[1]]=(kc[r[1]]||0)+1);
 const topK=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]).slice(0,3).map(k=>Y.kats[k]).filter(Boolean);
 document.getElementById('lead').textContent='Dashboard kegiatan Dinas Pemadam Kebakaran dan Penyelamatan Kabupaten Bojonegoro.';
 $('bkS').textContent=`Tahun ${y}${last?', sampai '+tgl(last):''}`;
-const K=(m,ic,c,l,v,s)=>`<a class="kc" href="#${m}" style="--tc:${c}"><span class="ki">${I(ic)}</span><span class="kl">${l}</span><span class="kv">${v}</span><span class="ks">${s}</span></a>`;
+const K=(m,ic,c,l,v,s)=>`<a class="kc" href="#${m}" style="--tc:${c}"><span class="ki">${I(ic)}</span><span class="kl" data-ic="1">${l}</span><span class="kv">${v}</span><span class="ks">${s}</span></a>`;
 $('bk').innerHTML=[
  K('pemadaman','flame','#D2483C','Kebakaran ditangani',fmt(pr.length),'kejadian kebakaran'),
  K('penyelamatan','buoy','#2FA67A','Penyelamatan',fmt(yr.length),'kejadian non kebakaran'),
