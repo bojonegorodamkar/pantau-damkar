@@ -764,6 +764,12 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <label><input type="checkbox" name="d" value="ODOD">ODOD</label>
     <label><input type="checkbox" name="d" value="Hydrant">Hydrant</label>
   </div></fieldset>
+  <fieldset><legend>Isi yang diminta</legend><div class="mc">
+    <label><input type="checkbox" name="i" value="Daftar kejadian/kegiatan" checked>Daftar kejadian / kegiatan</label>
+    <label><input type="checkbox" name="i" value="Rekap per kecamatan">Rekap per kecamatan</label>
+    <label><input type="checkbox" name="i" value="Rekap per bulan">Rekap per bulan</label>
+    <label><input type="checkbox" name="i" value="Rekap per jenis">Rekap per jenis / kategori</label>
+  </div><p class="mi" style="margin:6px 0 0;font-size:13px">Data pribadi (nama, alamat, NIK, nomor HP, foto) tidak diberikan.</p></fieldset>
   <label>Tahun<input name="tahun" maxlength="60" placeholder="contoh: 2024-2025 (kosongkan jika semua)"></label>
   <label>Keperluan<textarea name="keperluan" required maxlength="1000" rows="3" placeholder="contoh: skripsi, laporan kecamatan, liputan"></textarea></label>
   <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
@@ -773,6 +779,11 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 <style>
 #mDlg{border:0;border-radius:14px;padding:0;max-width:520px;width:calc(100% - 28px);box-shadow:0 20px 60px rgba(0,0,0,.35);color:#1F161B}
 #mDlg::backdrop{background:rgba(20,10,15,.55)}
+#mod .pt .xbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 35%,transparent);background:#fff;color:var(--brand-d,var(--brand));font:700 13px Figtree,sans-serif;cursor:pointer;transition:transform .15s ease,background .2s ease;touch-action:manipulation}
+#mod .pt .xbtn:hover{background:color-mix(in srgb,var(--brand) 8%,#fff)}#mod .pt .xbtn:active{transform:scale(.95)}
+#mod .pt .xbtn .ico{width:15px;height:15px}
+@media (max-width:640px){#mod .pt .xbtn{min-height:44px;width:100%;justify-content:center;margin-left:0}}
+@media (prefers-reduced-motion:reduce){#mod .pt .xbtn{transition:none}#mod .pt .xbtn:active{transform:none}}
 #mForm{padding:22px 22px 18px;font-size:15px}
 #mForm h2{margin:0 0 6px;font-size:20px}
 #mForm .mi{margin:0 0 14px;color:#4A3D44;line-height:1.5}
@@ -795,15 +806,23 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   var d=document.getElementById('mDlg'),f=document.getElementById('mForm'),m=document.getElementById('mMsg'),k=document.getElementById('mKirim');
   var U=(window.PANTAU_CFG&&window.PANTAU_CFG.exportUrl)||'';
   function msg(t,c){m.textContent=t;m.className='mm '+(c||'')}
-  document.getElementById('fMinta').onclick=function(){msg('');k.disabled=false;k.hidden=false;d.showModal()};
+  function buka(mod,th){msg('');k.disabled=false;k.hidden=false;
+    if(mod){[].forEach.call(f.querySelectorAll('input[name=d]'),function(x){x.checked=x.value===mod});f.elements.tahun.value=th||''}
+    d.showModal()}
+  window.PANTAU_MINTA=buka;
+  document.getElementById('fMinta').onclick=function(){buka()};
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.xbtn');if(!b)return;
+    var a=document.getElementById('all'),yl=document.getElementById('yl');
+    buka(b.getAttribute('data-d'),a&&a.getAttribute('aria-pressed')==='true'?'':(yl?yl.textContent.trim():''))});
   document.getElementById('mBatal').onclick=function(){d.close()};
   var T={ok:['Permintaan terkirim. Admin akan membalas ke email Anda setelah diperiksa.','ok'],email:['Alamat email tidak valid.','err'],kurang:['Lengkapi nama, data yang diminta dan keperluan.','err'],tunggu:['Permintaan dari email ini baru saja masuk. Coba lagi 10 menit lagi.','err'],sibuk:['Sedang banyak permintaan. Coba lagi nanti.','err']};
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var dd=[].map.call(f.querySelectorAll('input[name=d]:checked'),function(x){return x.value});
     if(!dd.length){msg('Pilih minimal satu data.','err');return}
+    if(!f.querySelector('input[name=i]:checked')){msg('Pilih minimal satu isi data.','err');return}
     if(!U){msg('Fitur permintaan data belum aktif. Silakan hubungi call center.','err');return}
-    var b=new URLSearchParams();['email','nama','tahun','keperluan','website'].forEach(function(n){b.append(n,f.elements[n].value)});b.append('data',dd.join(', '));
+    var b=new URLSearchParams();['email','nama','tahun','keperluan','website'].forEach(function(n){b.append(n,f.elements[n].value)});var ii=[].map.call(f.querySelectorAll('input[name=i]:checked'),function(x){return x.value});b.append('data',dd.join(', ')+(ii.length?' | Isi: '+ii.join(', '):''));
     k.disabled=true;msg('Mengirim...');
     fetch(U,{method:'POST',body:b}).then(function(r){return r.text()}).then(function(t){
       var x=T[String(t).trim()]||T.ok;msg(x[0],x[1]);if(x[1]==='ok'){f.reset();k.hidden=true}else k.disabled=false;
@@ -904,7 +923,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   </section>
 
   <section class="panel">
-    <div class="pt"><h2>Daftar kejadian</h2><span id="subL"></span></div>
+    <div class="pt"><h2>Daftar kejadian</h2><span id="subL"></span><button type="button" class="xbtn" data-d="Pemadaman">Minta data ini</button></div>
     <div class="lpos" id="lpos" role="group" aria-label="Pilih pos yang menangani"></div>
     <div class="tw"><table id="tbl"></table></div>
     <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
@@ -952,7 +971,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   </div>
 
   <section class="panel">
-    <div class="pt"><h2>Giat kejadian</h2><span id="subL"></span></div>
+    <div class="pt"><h2>Giat kejadian</h2><span id="subL"></span><button type="button" class="xbtn" data-d="Penyelamatan">Minta data ini</button></div>
     <div class="tw"><table id="tbl"></table></div>
     <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
   </section>
@@ -1000,7 +1019,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   </div>
 
   <section class="panel">
-    <div class="pt"><h2>Daftar inspeksi</h2><span id="subL"></span></div>
+    <div class="pt"><h2>Daftar inspeksi</h2><span id="subL"></span><button type="button" class="xbtn" data-d="Inspeksi">Minta data ini</button></div>
     <div class="tw"><table id="tbl"></table></div>
     <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
   </section>
@@ -1050,7 +1069,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   </div>
 
   <section class="panel">
-    <div class="pt"><h2>Daftar kegiatan</h2><span id="subL"></span></div>
+    <div class="pt"><h2>Daftar kegiatan</h2><span id="subL"></span><button type="button" class="xbtn" data-d="Pemberdayaan">Minta data ini</button></div>
     <div class="tw"><table id="tbl"></table></div>
     <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
   </section>
@@ -1083,7 +1102,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <div class="g g21" style="margin:0"><div class="kmap" id="kecMap"></div><div class="bl scroll" id="kecList"></div></div>
   </section>
   <section class="panel">
-    <div class="pt"><h2>Daftar kunjungan</h2><span id="subL"></span></div>
+    <div class="pt"><h2>Daftar kunjungan</h2><span id="subL"></span><button type="button" class="xbtn" data-d="ODOD">Minta data ini</button></div>
     <div class="tw"><table id="tbl"></table></div>
     <div class="pg"><span id="pgi"></span><span><button class="nb" id="pp">Sebelumnya</button> <button class="nb" id="pn">Berikutnya</button></span></div>
   </section>
@@ -1153,7 +1172,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     </section>
   </div>
   <section class="panel">
-    <div class="pt"><h2>Daftar hydrant</h2><span id="subL"></span></div>
+    <div class="pt"><h2>Daftar hydrant</h2><span id="subL"></span><button type="button" class="xbtn" data-d="Hydrant">Minta data ini</button></div>
     <div class="tw"><table id="tbl"></table></div>
   </section>
 </div>

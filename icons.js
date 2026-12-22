@@ -76,6 +76,7 @@
       el.setAttribute('data-ic', '1'); var t = el.textContent.trim();
       for (var i = 0; i < ITEM.length; i++) if (ITEM[i][0].test(t)) { el.insertAdjacentHTML('afterbegin', ic(ITEM[i][1], 'it')); break; }
     });
+    root.querySelectorAll('.xbtn:not([data-ic])').forEach(function (el) { el.setAttribute('data-ic', '1'); el.insertAdjacentHTML('afterbegin', ic('download')); });
     root.querySelectorAll('.kl:not([data-ic]), .pt h2:not([data-ic])').forEach(function (el) {
       el.setAttribute('data-ic', '1');
       var n = pick(el.textContent.trim()); if (n) el.insertAdjacentHTML('afterbegin', ic(n));
