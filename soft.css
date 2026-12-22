@@ -207,3 +207,10 @@ html.soft .tab[data-m="hydrant"]{--tc:#2E86C9}html.soft .tab[data-m="siaga"]{--t
   html.soft .tab[aria-selected=true] small{color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){html.soft .tab{transition:none}html.soft .tab:active{transform:none}}
+/* Siaga: tabel cara menghitung muat di HP (22 Des 2026) */
+@media (max-width:640px){
+  #mod.m-siaga table.cara{width:100%;table-layout:fixed}
+  #mod.m-siaga table.cara th,#mod.m-siaga table.cara td{padding:6px 4px;overflow-wrap:anywhere;white-space:normal}
+  #mod.m-siaga table.cara th{letter-spacing:0;font-size:11px}
+  #mod.m-siaga table.cara th:first-child{width:30%}#mod.m-siaga table.cara th:nth-child(2){width:17%}
+}
