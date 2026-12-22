@@ -180,3 +180,30 @@ html.soft #mod .pchip,html.soft .jkb button{background:rgba(255,255,255,.7);bord
 html.soft .tab{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.8)}
 html.soft .tab[aria-selected=true]{background:rgba(255,255,255,.92)}
 html.soft #mod table thead th{background:color-mix(in srgb,var(--brand) 8%,rgba(255,255,255,.6))}
+
+/* ===== Sidebar menu 22 Des 2026: tab modul pindah ke samping di layar lebar (>=1100px); di HP/tablet tetap tab geser ===== */
+html.soft .tab{position:relative}
+html.soft .tab[data-m="pemadaman"]{--tc:#E8615A}html.soft .tab[data-m="penyelamatan"]{--tc:#2FA67A}html.soft .tab[data-m="inspeksi"]{--tc:#3B8FD9}
+html.soft .tab[data-m="pemberdayaan"]{--tc:#C960A8}html.soft .tab[data-m="odod"]{--tc:#D9822B}html.soft .tab[data-m="sarana"]{--tc:#7C5CE0}
+html.soft .tab[data-m="hydrant"]{--tc:#2E86C9}html.soft .tab[data-m="siaga"]{--tc:#2F9E6E}
+@media (min-width:1100px){
+  html.soft body{padding-left:272px}
+  html.soft .top{-webkit-backdrop-filter:none;backdrop-filter:none;padding-bottom:18px}
+  html.soft .tabs{position:fixed;z-index:70;left:16px;top:16px;bottom:16px;width:236px;margin:0;padding:14px 10px;
+    flex-direction:column;gap:4px;overflow-y:auto;overflow-x:hidden;
+    background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px color-mix(in srgb,var(--brand) 12%,transparent)}
+  html.soft .tabs::before{content:"Menu data";font:700 12px/1 Figtree,sans-serif;color:var(--mute);padding:6px 12px 10px}
+  html.soft .tab{flex:0 0 auto;width:100%;padding:10px 12px 10px 36px;border:1px solid transparent;border-radius:14px;
+    background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;transition:background .18s ease,transform .15s ease}
+  html.soft .tab::before{content:"";position:absolute;left:14px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--tc)}
+  html.soft .tab b{font-size:15px;color:var(--ink)}
+  html.soft .tab small{font-size:12px;color:var(--mute);opacity:1}
+  html.soft .tab:hover{background:color-mix(in srgb,var(--tc) 10%,rgba(255,255,255,.8))}
+  html.soft .tab:active{transform:scale(.98)}
+  html.soft .tab[aria-selected=true]{background:color-mix(in srgb,var(--tc) 14%,#fff);border-color:color-mix(in srgb,var(--tc) 35%,transparent);box-shadow:none}
+  html.soft .tab[aria-selected=true]::after{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--tc)}
+  html.soft .tab[aria-selected=true] b{color:color-mix(in srgb,var(--tc) 70%,#1d1d1d)}
+  html.soft .tab[aria-selected=true] small{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){html.soft .tab{transition:none}html.soft .tab:active{transform:none}}

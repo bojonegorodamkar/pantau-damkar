@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612180934">
-<script src="soft.js?v=202612180934"></script>
-<script src="config.js?v=202612180934"></script>
-<script src="embedded.js?v=202612220643"></script>
-<script src="entries.js?v=202612180934"></script>
-<script src="kecmap_geo.js?v=202612180934"></script>
-<script src="kecmap.js?v=202612180934"></script>
-<script src="desa_geo.js?v=202612180934"></script>
-<script src="wilayah.js?v=202612180934"></script>
-<script src="icons.js?v=202612180934"></script>
+<link rel="stylesheet" href="soft.css?v=202612221102">
+<script src="soft.js?v=202612221102"></script>
+<script src="config.js?v=202612221102"></script>
+<script src="embedded.js?v=202612221102"></script>
+<script src="entries.js?v=202612221102"></script>
+<script src="kecmap_geo.js?v=202612221102"></script>
+<script src="kecmap.js?v=202612221102"></script>
+<script src="desa_geo.js?v=202612221102"></script>
+<script src="wilayah.js?v=202612221102"></script>
+<script src="icons.js?v=202612221102"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -1118,7 +1118,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
       <div class="bl" id="det"></div>
     </section>
     <section class="panel">
-      <div class="pt"><h2>Cara menghitung</h2><span>Rumus internal</span></div>
+      <div class="pt"><h2>Cara menghitung</h2></div>
       <div id="cara"></div>
     </section>
   </div>
@@ -1127,7 +1127,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <div class="tw"><table id="tbl"></table></div>
   </section>
 </main>
-<footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Indeks Siap Siaga adalah rumus internal Damkar, belum ditetapkan perbup. Nama relawan tidak ditampilkan.</footer>
+<footer>Pantau Damkar Bojonegoro &middot; Versi sementara, bukan situs resmi &middot; Nama relawan tidak ditampilkan.</footer>
 </div>
 </template>
 
@@ -1918,13 +1918,13 @@ function build(){
   $('py').onclick=()=>{st.y=Math.max(MINY,st.y-1);render()};
   $('ny').onclick=()=>{st.y=Math.min(MAXY,st.y+1);render()};
   $('all').hidden=true;
-  $('cara').innerHTML=`<p>Indeks Siap Siaga adalah <b>rumus internal Damkar Bojonegoro</b> untuk melihat kesiapan tiap kecamatan menghadapi kebakaran. Belum ditetapkan dalam peraturan bupati. Nilai 0 sampai 100, dihitung dari lima komponen:</p>
+  $('cara').innerHTML=`<p>Indeks Siap Siaga mengukur kesiapan tiap kecamatan menghadapi kebakaran. Nilai 0 sampai 100, dihitung dari lima komponen:</p>
   <table class="cara"><thead><tr><th>Komponen</th><th class="r">Bobot</th><th>Cara menilai (nilai 0-100)</th></tr></thead><tbody>
   <tr><td>Redkar (relawan kebakaran)</td><td class="r">${B.redkar}%</td><td>Persentase desa yang punya Redkar</td></tr>
   <tr><td>ODOD (One Day One Door)</td><td class="r">${B.odod}%</td><td>Persentase desa yang dikunjungi dalam 12 bulan terakhir (80% desa = nilai penuh)</td></tr>
   <tr><td>Sosialisasi</td><td class="r">${B.sos}%</td><td>Jumlah kegiatan dalam 12 bulan dibanding jumlah desa (8 kegiatan per 10 desa = nilai penuh)</td></tr>
   <tr><td>Pos damkar</td><td class="r">${B.pos}%</td><td>Ada pos (Pos Kota atau pos bantu) di kecamatan = 100; pos terdekat ≤15 km = 80; ≤25 km = 60; lebih jauh = 40</td></tr>
-  <tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Sementara baru hidran kondisi baik: 0 unit = 20 (data sumber air belum lengkap); 1 = 60; 2-3 = 80; 4 atau lebih = 100. PDAM, embung, sungai dan sumber air lain menyusul.</td></tr>
+  <tr><td>Sumber air</td><td class="r">${B.air}%</td><td>Jumlah hidran kondisi baik: 0 unit = 20; 1 = 60; 2-3 = 80; 4 atau lebih = 100</td></tr>
   </tbody></table>
   <p><b>Kategori:</b> ${tag(80)} 70 ke atas &nbsp; ${tag(60)} 50 sampai 69 &nbsp; ${tag(40)} di bawah 50. <b>Prioritas</b> = kecamatan yang kebakarannya termasuk sepertiga terbanyak tetapi indeksnya belum Tinggi.</p>`;
 }
@@ -1933,7 +1933,7 @@ function render(){
   const y=st.y,rs=R.filter(r=>r[0]===y).sort((a,b)=>b[8]-a[8]);
   $('yl').textContent=y;$('py').disabled=y<=MINY;$('ny').disabled=y>=MAXY;
   const now=new Date(),cur=y===now.getFullYear();
-  $('lead').textContent=`Kesiapan tiap kecamatan menghadapi kebakaran, ${cur?'12 bulan terakhir sampai hari ini':'tahun '+y}. Rumus internal Damkar, bukan penilaian resmi.`;
+  $('lead').textContent=`Kesiapan tiap kecamatan menghadapi kebakaran, ${cur?'12 bulan terakhir sampai hari ini':'tahun '+y}.`;
   const avg=Math.round(rs.reduce((a,r)=>a+r[8],0)/rs.length),by=[[],[],[]];rs.forEach(r=>by[KAT(r[8])].push(r[1]));
   const kj=rs.map(r=>r[9]).sort((a,b)=>b-a),cut=kj[Math.floor(kj.length/3)-1]||1;
   const prio=rs.filter(r=>r[9]>=cut&&r[9]>0&&KAT(r[8])>0);
@@ -1989,7 +1989,7 @@ return{render:()=>render(),destroy:()=>{}};
   document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.m,true)));
   document.querySelector('.tabs').addEventListener('keydown',e=>{
     const ks=Object.keys(MODS),i=ks.indexOf(name);let n=-1;
-    if(e.key==='ArrowRight')n=(i+1)%ks.length;else if(e.key==='ArrowLeft')n=(i+ks.length-1)%ks.length;else return;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%ks.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+ks.length-1)%ks.length;else return;
     e.preventDefault();go(ks[n],true);document.getElementById('tab-'+ks[n]).focus();
   });
   addEventListener('hashchange',()=>go(location.hash.slice(1),false));
