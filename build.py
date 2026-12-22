@@ -303,6 +303,7 @@ def build_sarana(seed):
 # 22 Des 2026 (opsi A): Pos 30, Layanan 20; Sumber air 0 sampai data sumber air (sungai/embung/sumur) masuk.
 BOBOT = dict(redkar=20, odod=15, sos=15, layanan=20, pos=30, air=0)
 LAYANAN_PENUH = 5
+JANGKAU_KM = 7.5  # Permendagri 62/2008 (dari Kepmen PU 11/KPTS/2000): radius layanan WMK
 
 
 def _nk(s):
@@ -323,11 +324,11 @@ def build_siaga(out):
     t = open(os.path.join(BASE, "desa_geo.js"), encoding="utf-8").read()
     G = json.loads(t[t.index("{"):t.rindex("}") + 1])
     lon0, lat1, cs, S = G["proj"]
-    desa, cen, nama = {}, {}, {}
+    desa, cen, nama, dpt = {}, {}, {}, {}
     for key, (x, y) in G["lab"].items():
         kc, d = key.split("|")
         k = _nk(kc); nama[k] = {"Sumberejo": "Sumberrejo"}.get(kc, kc)
-        desa.setdefault(k, set()).add(_nd(d)); cen.setdefault(k, []).append((x, y))
+        desa.setdefault(k, set()).add(_nd(d)); cen.setdefault(k, []).append((x, y)); dpt.setdefault(k, []).append((x, y))
     cen = {k: (sum(a for a, _ in v) / len(v), sum(b for _, b in v) / len(v)) for k, v in cen.items()}
     km = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1]) / S * 111.32
     O, Pm, Sa, P, Y = out["odod"], out["pemberdayaan"], out["sarana"], out["pemadaman"], out["penyelamatan"]
@@ -376,13 +377,16 @@ def build_siaga(out):
             ada = any(pk == k for pk, _ in pos)
             # syarat dilonggarkan 17 Des 2026: ODOD 80% desa dan 0,8 sosialisasi/desa sudah nilai penuh
             s1 = min(100, od / n * 100 / 0.8); s2 = min(100, so / n * 100 / 0.8); s3 = min(100, rd / n * 100)
-            s4 = 100 if ada or dist <= 8 else 80 if dist <= 15 else 60 if dist <= 25 else 40  # 22 Des: dalam 8 km pos (SOP, respon time 15 menit) = penuh
+            # 22 Des 2026: nilai Pos = persen desa yang pusatnya <= 7,5 km dari pos terdekat
+            # (Permendagri 62/2008: daerah layanan WMK maks. radius 7,5 km, waktu tanggap 15 menit)
+            tj = sum(1 for q in dpt[k] if min([km(q, c) for _, c in pos] or [99]) <= JANGKAU_KM)
+            s4 = round(tj / len(dpt[k]) * 100) if dpt[k] else 0
             h = hyd.get(k, 0); s5 = 20 if h == 0 else 60 if h == 1 else 80 if h < 4 else 100
             ly = lay.get(k, 0); s6 = min(100, ly / n / LAYANAN_PENUH * 100)
             iss = (BOBOT["odod"] * s1 + BOBOT["sos"] * s2 + BOBOT["redkar"] * s3 + BOBOT["pos"] * s4 + BOBOT["air"] * s5 + BOBOT["layanan"] * s6) / 100
             rows.append([y, nama[k], n, round(s1), round(s2), round(s3), s4, s5, round(iss),
-                         kej.get(k, 0), od, so, rd, 0 if ada else round(dist, 1), h, round(s6), ly])
-    return dict(bobot=BOBOT, penuh=LAYANAN_PENUH, rows=rows)
+                         kej.get(k, 0), od, so, rd, 0 if ada else round(dist, 1), h, round(s6), ly, tj, len(dpt[k])])
+    return dict(bobot=BOBOT, penuh=LAYANAN_PENUH, jangkau=JANGKAU_KM, rows=rows)
 
 
 BUILDERS = dict(pemadaman=build_pemadaman, penyelamatan=build_penyelamatan,
