@@ -759,7 +759,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 /* alur: ilustrasi animasi SVG (img/alur-laporan*.svg, animasi CSS di dalam file) */
 #mod.m-beranda .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #mod.m-beranda .alimg{display:block;border-radius:30px;transition:transform .22s ease,box-shadow .22s ease}
-#mod.m-beranda .alimg img{display:block;width:100%;height:auto}
+#mod.m-beranda .alimg img,#mod.m-beranda img.alill{display:block;width:100%;height:auto}
 @media (hover:hover){#mod.m-beranda .alimg:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(216,67,44,.14)}}
 /* alur (lama, daftar teks) */
 #mod.m-beranda ol.al{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:al}
@@ -1006,16 +1006,17 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     <div class="pt"><h2 id="lyT">Layanan Damkar</h2><span>Klik untuk melihat datanya</span></div>
     <div class="ly" id="ly"></div>
   </section>
-  <section class="panel" aria-labelledby="tpT">
-    <div class="pt"><h2 id="tpT">Cegah kebakaran di rumah</h2><span>Kebiasaan kecil yang paling sering jadi penyebab</span></div>
-    <div class="tp">
+  <section class="alur" aria-labelledby="tpT">
+    <h2 id="tpT" class="sr">Cegah kebakaran di rumah</h2>
+    <picture><source media="(max-width:640px)" srcset="img/cegah-kebakaran-hp.svg?v=1"><img class="alill" src="img/cegah-kebakaran.svg?v=1" width="1280" height="752" alt="" decoding="async"></picture>
+    <div class="sr"><div class="tp">
       <div><b>Tabung LPG</b><span>Pasang regulator dan selang ber-SNI. Cium bau gas? Jangan nyalakan api atau saklar, buka pintu dan jendela, lepas regulator, bawa tabung ke luar.</span></div>
       <div><b>Listrik</b><span>Jangan menumpuk banyak steker di satu stop kontak. Ganti kabel yang terkelupas, pakai MCB yang sesuai, cabut alat listrik saat bepergian.</span></div>
       <div><b>Bakar sampah dan lahan</b><span>Hindari membakar saat angin kencang dan musim kemarau. Jangan tinggalkan api sampai benar-benar padam, sediakan air di dekatnya.</span></div>
       <div><b>Dapur</b><span>Jangan tinggalkan kompor menyala. Minyak panas terbakar? Tutup wajan dan matikan kompor, jangan disiram air.</span></div>
       <div><b>Api kecil di rumah</b><span>Obat nyamuk bakar, lilin, dan puntung rokok jauhkan dari kasur, gorden, dan kertas. Padamkan sebelum tidur.</span></div>
       <div><b>Siapkan diri</b><span>Simpan nomor pos damkar terdekat. Sediakan APAR atau karung basah, dan pastikan semua orang di rumah tahu jalan keluar.</span></div>
-    </div>
+    </div></div>
   </section>
   <section class="panel" aria-labelledby="tdT">
     <div class="pt"><h2 id="tdT">Tentang Damkar Bojonegoro</h2><span><a href="https://dindamkar.bojonegorokab.go.id/profil/tentang-disdamkar" target="_blank" rel="noopener">Profil lengkap di web resmi</a></span></div>

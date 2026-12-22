@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 2002" width="680" height="2002" role="img" aria-labelledby="m-title m-desc" font-family="Figtree, Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="m-title">Cegah kebakaran di rumah</title>
+  <desc id="m-desc">Enam kebiasaan kecil pencegah kebakaran di rumah: tabung LPG, listrik, bakar sampah dan lahan, dapur, api kecil di rumah, dan siapkan diri.</desc>
+  <defs>
+    <linearGradient id="m-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF7F7"/><stop offset="1" stop-color="#FDECEC"/>
+    </linearGradient>
+    <linearGradient id="m-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F77F00"/><stop offset="1" stop-color="#D62828"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .card{animation:fadeUp .7s ease both}
+    .floaty{animation:floaty 2.4s ease-in-out infinite}
+    .bob{animation:bob 2.6s ease-in-out infinite}
+    .wiggle{animation:wiggle 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .flame{animation:flicker .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+    .flame-inner{animation:flicker .5s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 100%}
+    .bolt{animation:bolt 1.15s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .wind{animation:wind 1.6s linear infinite}
+    .steam{animation:steam 2.2s ease-in-out infinite}
+    .arrowmove{animation:arrowmove 1.4s ease-in-out infinite}
+    .spark{animation:twinkle 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+    @keyframes flicker{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(.94,1.07) skewX(3deg)}}
+    @keyframes bolt{0%,100%{opacity:.4;transform:scale(.92) rotate(-2deg)}50%{opacity:1;transform:scale(1.1) rotate(2deg)}}
+    @keyframes wind{0%{opacity:0;transform:translateX(-10px)}35%{opacity:1}100%{opacity:0;transform:translateX(16px)}}
+    @keyframes steam{0%,100%{opacity:.9;transform:translateY(0)}50%{opacity:.35;transform:translateY(-8px)}}
+    @keyframes arrowmove{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+    @keyframes twinkle{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect x="8" y="8" width="664" height="1986" rx="30" fill="url(#m-bg)" stroke="#F3D2D6"/>
+  <text x="36" y="62" font-size="36" font-weight="700" fill="#1F2937">Cegah kebakaran di rumah</text>
+  <text x="36" y="100" font-size="25" fill="#5B6472">Kebiasaan kecil yang paling sering jadi penyebab</text>
+
+  <g class="card" style="animation-delay:0.0s">
+    <rect x="32" y="126" width="616" height="332" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="50" y="126" width="580" height="5" rx="2.5" fill="url(#m-accent)"/>
+    <rect x="52" y="213" width="168" height="158" rx="18" fill="#F0FDF4"/>
+    <clipPath id="m-clip0"><rect x="52" y="280" width="168" height="158" rx="18"/></clipPath>
+    <g clip-path="url(#m-clip0)">
+    <g transform="translate(136 292) scale(0.78)">
+      <ellipse cx="0" cy="55" rx="74" ry="8" fill="#DCFCE7"/>
+      <path class="steam" d="M-64 -18 c-7-9 7-13 0-22" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path class="steam" style="animation-delay:.7s" d="M66 -6 c-7-9 7-13 0-22" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g class="bob">
+        <path d="M40 -30 C70 -38 80 -12 63 8" stroke="#374151" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <rect x="-40" y="-14" width="80" height="68" rx="20" fill="#22C55E"/>
+        <rect x="-32" y="40" width="64" height="6" rx="3" fill="#16A34A"/>
+        <rect x="-13" y="-32" width="26" height="20" rx="5" fill="#16A34A"/>
+        <path d="M-26 -26 a26 18 0 0 1 52 0" stroke="#15803D" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <circle cx="29" cy="-31" r="14" fill="#E5E7EB" stroke="#6B7280" stroke-width="3"/>
+        <circle cx="29" cy="-31" r="5" fill="#D62828"/>
+        <rect x="-25" y="4" width="50" height="27" rx="7" fill="#FFFFFF"/>
+        <text x="0" y="23" text-anchor="middle" font-size="16" font-weight="800" fill="#15803D">LPG</text>
+      </g>
+      <circle class="floaty" cx="-70" cy="24" r="9" fill="#FDE68A"/>
+      <circle class="floaty" style="animation-delay:.6s" cx="74" cy="34" r="7" fill="#FDE68A"/>
+    </g>
+    </g>
+    <text x="244" y="178" font-size="29" font-weight="700" fill="#1F2937">Tabung LPG</text>
+    <text x="244" y="222" font-size="26" fill="#5B6472">
+      <tspan x="244" dy="0">Pasang regulator dan</tspan>
+      <tspan x="244" dy="34">selang ber-SNI. Cium bau</tspan>
+      <tspan x="244" dy="34">gas? Jangan nyalakan api</tspan>
+      <tspan x="244" dy="34">atau saklar, buka pintu</tspan>
+      <tspan x="244" dy="34">dan jendela, lepas</tspan>
+      <tspan x="244" dy="34">regulator, bawa tabung</tspan>
+      <tspan x="244" dy="34">ke luar.</tspan>
+    </text>
+  </g>
+
+  <g class="card" style="animation-delay:0.12s">
+    <rect x="32" y="476" width="616" height="298" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="50" y="476" width="580" height="5" rx="2.5" fill="url(#m-accent)"/>
+    <rect x="52" y="546" width="168" height="158" rx="18" fill="#FFFBEB"/>
+    <clipPath id="m-clip1"><rect x="52" y="596" width="168" height="158" rx="18"/></clipPath>
+    <g clip-path="url(#m-clip1)">
+    <g transform="translate(136 625) scale(0.78)">
+      <ellipse cx="0" cy="58" rx="88" ry="8" fill="#FEF3C7"/>
+      
+        <g class="wiggle" style="animation-delay:0s">
+          <path d="M-48 -12 C-54 -34 -70 -40 -82 -52" stroke="#374151" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <rect x="-62" y="-12" width="28" height="30" rx="8" fill="#F77F00"/>
+          <path d="M-54 18 v8 M-42 18 v8" stroke="#6B7280" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g class="wiggle" style="animation-delay:0.35s">
+          <path d="M0 -12 C-6 -34 -22 -40 -34 -52" stroke="#374151" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <rect x="-14" y="-12" width="28" height="30" rx="8" fill="#D62828"/>
+          <path d="M-6 18 v8 M6 18 v8" stroke="#6B7280" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g class="wiggle" style="animation-delay:0.7s">
+          <path d="M48 -12 C42 -34 26 -40 14 -52" stroke="#374151" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <rect x="34" y="-12" width="28" height="30" rx="8" fill="#F59E0B"/>
+          <path d="M42 18 v8 M54 18 v8" stroke="#6B7280" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      <rect x="-84" y="24" width="168" height="34" rx="17" fill="#FFFFFF" stroke="#1F2937" stroke-width="3"/>
+      <circle cx="-48" cy="41" r="10" fill="#FFFBEB" stroke="#D1D5DB" stroke-width="2.5"/>
+      <circle cx="0" cy="41" r="10" fill="#FFFBEB" stroke="#D1D5DB" stroke-width="2.5"/>
+      <circle cx="48" cy="41" r="10" fill="#FFFBEB" stroke="#D1D5DB" stroke-width="2.5"/>
+      <polygon class="bolt" points="14,-60 -12,-24 3,-24 -8,4 24,-32 8,-32" fill="#FBBF24" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/>
+      <g stroke="#F59E0B" stroke-width="3.4" stroke-linecap="round">
+        <line class="spark" x1="38" y1="-48" x2="48" y2="-56"/>
+        <line class="spark" style="animation-delay:.5s" x1="-34" y1="-44" x2="-44" y2="-52"/>
+      </g>
+    </g>
+    </g>
+    <text x="244" y="528" font-size="29" font-weight="700" fill="#1F2937">Listrik</text>
+    <text x="244" y="572" font-size="26" fill="#5B6472">
+      <tspan x="244" dy="0">Jangan menumpuk banyak</tspan>
+      <tspan x="244" dy="34">steker di satu stop</tspan>
+      <tspan x="244" dy="34">kontak. Ganti kabel yang</tspan>
+      <tspan x="244" dy="34">terkelupas, pakai MCB</tspan>
+      <tspan x="244" dy="34">yang sesuai, cabut alat</tspan>
+      <tspan x="244" dy="34">listrik saat bepergian.</tspan>
+    </text>
+  </g>
+
+  <g class="card" style="animation-delay:0.24s">
+    <rect x="32" y="792" width="616" height="332" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="50" y="792" width="580" height="5" rx="2.5" fill="url(#m-accent)"/>
+    <rect x="52" y="879" width="168" height="158" rx="18" fill="#FFF7ED"/>
+    <clipPath id="m-clip2"><rect x="52" y="946" width="168" height="158" rx="18"/></clipPath>
+    <g clip-path="url(#m-clip2)">
+    <g transform="translate(136 958) scale(0.78)">
+      <ellipse cx="2" cy="55" rx="92" ry="8" fill="#FFEDD5"/>
+      <g stroke="#7DD3FC" stroke-width="4" stroke-linecap="round" fill="none">
+        <path class="wind" d="M-96 -38 h34 a8 8 0 1 0 -8 -12"/>
+        <path class="wind" style="animation-delay:.45s" d="M-98 -14 h40"/>
+        <path class="wind" style="animation-delay:.9s" d="M-94 8 h30 a8 8 0 1 1 -8 12"/>
+      </g>
+      <ellipse cx="-18" cy="44" rx="56" ry="16" fill="#D97706"/>
+      <ellipse cx="6" cy="38" rx="42" ry="14" fill="#F59E0B"/>
+      <path d="M-58 50 L22 34 M-44 34 L30 50" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>
+      <g transform="translate(-14 0)">
+        <path class="flame" style="animation-delay:0s" d="M0 -52 C31.900000000000002 -11.68 29.0 7.519999999999996 29.0 22.879999999999995 C29.0 44 16.240000000000002 44 0 44 C-16.240000000000002 44 -29.0 44 -29.0 22.879999999999995 C-29.0 5.599999999999994 -17.4 -8.799999999999997 -10.44 -23.200000000000003 C-4.64 -11.68 -1.16 -5.920000000000002 2.32 -2.0799999999999983 C0 -19.36 0 -36.64 0 -52 Z" fill="#F77F00"/>
+        <path class="flame-inner" style="animation-delay:0.2s" d="M0 -20 C17.6 4.359999999999999 16.0 15.96 16.0 25.240000000000002 C16.0 38 8.96 38 0 38 C-8.96 38 -16.0 38 -16.0 25.240000000000002 C-16.0 14.799999999999997 -9.6 6.100000000000001 -5.76 -2.6000000000000014 C-2.56 4.359999999999999 -0.64 7.84 1.28 10.16 C0 -0.2799999999999976 0 -10.72 0 -20 Z" fill="#FBBF24"/>
+      </g>
+      <g class="bob">
+        <path d="M46 16 h46 l-6 40 H52 Z" fill="#38BDF8"/>
+        <path d="M48 16 a21 16 0 0 1 42 0" stroke="#0284C7" stroke-width="4" fill="none"/>
+        <ellipse cx="69" cy="16" rx="23" ry="6" fill="#BAE6FD"/>
+      </g>
+      <circle class="floaty" cx="69" cy="-18" r="5" fill="#38BDF8"/>
+    </g>
+    </g>
+    <text x="244" y="844" font-size="29" font-weight="700" fill="#1F2937">Bakar sampah dan lahan</text>
+    <text x="244" y="888" font-size="26" fill="#5B6472">
+      <tspan x="244" dy="0">Hindari membakar saat</tspan>
+      <tspan x="244" dy="34">angin kencang dan musim</tspan>
+      <tspan x="244" dy="34">kemarau. Jangan</tspan>
+      <tspan x="244" dy="34">tinggalkan api sampai</tspan>
+      <tspan x="244" dy="34">benar-benar padam,</tspan>
+      <tspan x="244" dy="34">sediakan air di</tspan>
+      <tspan x="244" dy="34">dekatnya.</tspan>
+    </text>
+  </g>
+
+  <g class="card" style="animation-delay:0.36s">
+    <rect x="32" y="1142" width="616" height="264" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="50" y="1142" width="580" height="5" rx="2.5" fill="url(#m-accent)"/>
+    <rect x="52" y="1195" width="168" height="158" rx="18" fill="#FFF1F2"/>
+    <clipPath id="m-clip3"><rect x="52" y="1228" width="168" height="158" rx="18"/></clipPath>
+    <g clip-path="url(#m-clip3)">
+    <g transform="translate(136 1274) scale(0.78)">
+      <ellipse cx="-6" cy="57" rx="84" ry="8" fill="#FFE4E6"/>
+      <path class="steam" d="M-34 -42 c-7-9 7-13 0-22" stroke="#D1D5DB" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path class="steam" style="animation-delay:.7s" d="M8 -42 c-7-9 7-13 0-22" stroke="#D1D5DB" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g class="bob">
+        <rect x="30" y="-10" width="54" height="11" rx="5.5" fill="#1F2937"/>
+        <path d="M-62 -4 h100 l-13 32 H-49 Z" fill="#1F2937"/>
+        <path d="M-54 -4 a42 27 0 0 1 84 0 Z" fill="#9CA3AF"/>
+        <circle cx="-12" cy="-34" r="7" fill="#374151"/>
+      </g>
+      <path class="flame" style="animation-delay:0s" d="M-38 24 C-27.0 33.24 -28.0 37.64 -28.0 41.16 C-28.0 46 -32.4 46 -38 46 C-43.6 46 -48.0 46 -48.0 41.16 C-48.0 37.2 -44.0 33.9 -41.6 30.6 C-39.6 33.24 -38.4 34.56 -37.2 35.44 C-38 31.48 -38 27.52 -38 24 Z" fill="#38BDF8"/>
+      <path class="flame" style="animation-delay:0.25s" d="M-12 22 C1.200000000000001 32.92 0.0 38.120000000000005 0.0 42.28 C0.0 48 -5.279999999999999 48 -12 48 C-18.72 48 -24.0 48 -24.0 42.28 C-24.0 37.6 -19.2 33.7 -16.32 29.8 C-13.92 32.92 -12.48 34.480000000000004 -11.04 35.519999999999996 C-12 30.84 -12 26.16 -12 22 Z" fill="#F77F00"/>
+      <path class="flame" style="animation-delay:0.5s" d="M14 24 C25.0 33.24 24.0 37.64 24.0 41.16 C24.0 46 19.6 46 14 46 C8.399999999999999 46 4.0 46 4.0 41.16 C4.0 37.2 8.0 33.9 10.4 30.6 C12.4 33.24 13.6 34.56 14.8 35.44 C14 31.48 14 27.52 14 24 Z" fill="#38BDF8"/>
+      <rect x="-72" y="42" width="142" height="15" rx="7" fill="#374151"/>
+      <circle cx="-48" cy="49.5" r="4" fill="#E5E7EB"/><circle cx="-28" cy="49.5" r="4" fill="#E5E7EB"/>
+      <g class="floaty">
+        <circle cx="70" cy="-38" r="21" fill="#FFFFFF" stroke="#D62828" stroke-width="3.5"/>
+        <path d="M70 -50 c6 8 9 12 9 17 a9 9 0 1 1 -18 0 c0-5 3-9 9-17z" fill="#38BDF8"/>
+        <line x1="55" y1="-53" x2="85" y2="-23" stroke="#D62828" stroke-width="4.5" stroke-linecap="round"/>
+      </g>
+    </g>
+    </g>
+    <text x="244" y="1194" font-size="29" font-weight="700" fill="#1F2937">Dapur</text>
+    <text x="244" y="1238" font-size="26" fill="#5B6472">
+      <tspan x="244" dy="0">Jangan tinggalkan kompor</tspan>
+      <tspan x="244" dy="34">menyala. Minyak panas</tspan>
+      <tspan x="244" dy="34">terbakar? Tutup wajan</tspan>
+      <tspan x="244" dy="34">dan matikan kompor,</tspan>
+      <tspan x="244" dy="34">jangan disiram air.</tspan>
+    </text>
+  </g>
+
+  <g class="card" style="animation-delay:0.48s">
+    <rect x="32" y="1424" width="616" height="264" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="50" y="1424" width="580" height="5" rx="2.5" fill="url(#m-accent)"/>
+    <rect x="52" y="1477" width="168" height="158" rx="18" fill="#FFFBEB"/>
+    <clipPath id="m-clip4"><rect x="52" y="1510" width="168" height="158" rx="18"/></clipPath>
+    <g clip-path="url(#m-clip4)">
+    <g transform="translate(136 1556) scale(0.78)">
+      <ellipse cx="0" cy="56" rx="86" ry="8" fill="#FEF3C7"/>
+      <g>
+        <path class="flame" style="animation-delay:0s" d="M-50 -52 C-33.5 -32.68 -35.0 -23.48 -35.0 -16.119999999999997 C-35.0 -6 -41.6 -6 -50 -6 C-58.4 -6 -65.0 -6 -65.0 -16.119999999999997 C-65.0 -24.400000000000002 -59.0 -31.3 -55.4 -38.2 C-52.4 -32.68 -50.6 -29.92 -48.8 -28.08 C-50 -36.36 -50 -44.64 -50 -52 Z" fill="#F77F00"/>
+        <path class="flame-inner" style="animation-delay:0.2s" d="M-50 -34 C-41.2 -23.08 -42.0 -17.88 -42.0 -13.719999999999999 C-42.0 -8 -45.519999999999996 -8 -50 -8 C-54.480000000000004 -8 -58.0 -8 -58.0 -13.719999999999999 C-58.0 -18.4 -54.8 -22.299999999999997 -52.88 -26.2 C-51.28 -23.08 -50.32 -21.52 -49.36 -20.48 C-50 -25.16 -50 -29.84 -50 -34 Z" fill="#FBBF24"/>
+        <rect x="-69" y="-6" width="38" height="60" rx="7" fill="#FDE68A"/>
+        <path d="M-69 4 c8 8 12-4 19 3 c7 7 11-3 19 2 v-15 h-38 Z" fill="#FEF3C7"/>
+        <ellipse cx="-50" cy="55" rx="30" ry="6" fill="#F59E0B"/>
+      </g>
+      <path class="steam" d="M42 -44 c-7-9 7-13 0-22" stroke="#D1D5DB" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g class="wiggle">
+        <circle cx="42" cy="16" r="35" stroke="#16A34A" stroke-width="6.5" stroke-dasharray="5 4" fill="none"/>
+        <circle cx="42" cy="16" r="25" stroke="#22C55E" stroke-width="6.5" stroke-dasharray="5 4" fill="none"/>
+        <circle cx="42" cy="16" r="15" stroke="#16A34A" stroke-width="6.5" stroke-dasharray="5 4" fill="none"/>
+        <circle cx="42" cy="16" r="5" fill="#F59E0B"/>
+      </g>
+      <path d="M42 51 v7 M24 58 h36" stroke="#6B7280" stroke-width="4" stroke-linecap="round"/>
+      <circle class="spark" cx="82" cy="-34" r="4.5" fill="#FBBF24"/>
+      <circle class="spark" style="animation-delay:.7s" cx="-88" cy="-30" r="4" fill="#FBBF24"/>
+    </g>
+    </g>
+    <text x="244" y="1476" font-size="29" font-weight="700" fill="#1F2937">Api kecil di rumah</text>
+    <text x="244" y="1520" font-size="26" fill="#5B6472">
+      <tspan x="244" dy="0">Obat nyamuk bakar,</tspan>
+      <tspan x="244" dy="34">lilin, dan puntung rokok</tspan>
+      <tspan x="244" dy="34">jauhkan dari kasur,</tspan>
+      <tspan x="244" dy="34">gorden, dan kertas.</tspan>
+      <tspan x="244" dy="34">Padamkan sebelum tidur.</tspan>
+    </text>
+  </g>
+
+  <g class="card" style="animation-delay:0.6s">
+    <rect x="32" y="1706" width="616" height="264" rx="20" fill="#FFFFFF" stroke="#F0D9DC"/>
+    <rect x="50" y="1706" width="580" height="5" rx="2.5" fill="url(#m-accent)"/>
+    <rect x="52" y="1759" width="168" height="158" rx="18" fill="#F0FDF4"/>
+    <clipPath id="m-clip5"><rect x="52" y="1792" width="168" height="158" rx="18"/></clipPath>
+    <g clip-path="url(#m-clip5)">
+    <g transform="translate(136 1838) scale(0.78)">
+      <ellipse cx="0" cy="57" rx="90" ry="8" fill="#DCFCE7"/>
+      <g class="bob">
+        <path d="M-46 -34 C-24 -44 -12 -30 -16 -12" stroke="#1F2937" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M-18 -16 l14 8 l-6 10 l-13 -7 Z" fill="#374151"/>
+        <rect x="-74" y="-20" width="50" height="76" rx="17" fill="#D62828"/>
+        <rect x="-58" y="-34" width="18" height="16" rx="4" fill="#991B1B"/>
+        <path d="M-66 -38 h34 M-49 -38 v-8" stroke="#1F2937" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="-49" cy="-6" r="8" fill="#FFFFFF"/>
+        <path d="M-49 -6 l4 -4" stroke="#D62828" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="-65" y="8" width="32" height="32" rx="5" fill="#FFFFFF"/>
+        <path class="flame" style="animation-delay:0.15s" d="M-49 13 C-40.2 22.240000000000002 -41.0 26.64 -41.0 30.16 C-41.0 35 -44.519999999999996 35 -49 35 C-53.480000000000004 35 -57.0 35 -57.0 30.16 C-57.0 26.2 -53.8 22.9 -51.88 19.6 C-50.28 22.240000000000002 -49.32 23.56 -48.36 24.44 C-49 20.48 -49 16.52 -49 13 Z" fill="#F77F00"/>
+      </g>
+      <g>
+        <rect x="8" y="-48" width="86" height="54" rx="11" fill="#16A34A"/>
+        <circle cx="34" cy="-34" r="7" fill="#FFFFFF"/>
+        <path d="M34 -26 l-6 14 l-10 8 M28 -12 l10 6 l2 14 M34 -24 l12 6" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <g class="arrowmove">
+          <path d="M54 -21 h24 M68 -31 l11 10 l-11 10" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+      </g>
+      <g class="floaty">
+        <rect x="14" y="20" width="78" height="36" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2.5"/>
+        <circle cx="32" cy="38" r="11" fill="#22C55E"/>
+        <g transform="translate(25.5 31.5) scale(.54)">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+        <path d="M50 31 h30 M50 43 h22" stroke="#D1D5DB" stroke-width="4.5" stroke-linecap="round"/>
+      </g>
+    </g>
+    </g>
+    <text x="244" y="1758" font-size="29" font-weight="700" fill="#1F2937">Siapkan diri</text>
+    <text x="244" y="1802" font-size="26" fill="#5B6472">
+      <tspan x="244" dy="0">Simpan nomor pos damkar</tspan>
+      <tspan x="244" dy="34">terdekat. Sediakan APAR</tspan>
+      <tspan x="244" dy="34">atau karung basah, dan</tspan>
+      <tspan x="244" dy="34">pastikan semua orang di</tspan>
+      <tspan x="244" dy="34">rumah tahu jalan keluar.</tspan>
+    </text>
+  </g>
+</svg>
