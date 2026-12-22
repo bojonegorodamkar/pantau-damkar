@@ -297,10 +297,11 @@ def build_sarana(seed):
 
 
 # ---------------- Indeks Siap Siaga ----------------
-# Per kecamatan, 0-100. Bobot (22 Des 2026): Redkar 20, ODOD 15, Sosialisasi 15, Layanan 15, Pos 20, Sumber air 15.
+# Per kecamatan, 0-100. Bobot (22 Des 2026): Pos 30, Redkar 20, Layanan 20, ODOD 15, Sosialisasi 15 (Sumber air 0).
 # Layanan = kejadian kebakaran + penyelamatan yang dilayani dalam 12 bulan per desa; makin banyak makin baik
 # (tanda warga tahu dan percaya melapor ke damkar). LAYANAN_PENUH kejadian per desa = nilai penuh.
-BOBOT = dict(redkar=20, odod=15, sos=15, layanan=15, pos=20, air=15)
+# 22 Des 2026 (opsi A): Pos 30, Layanan 20; Sumber air 0 sampai data sumber air (sungai/embung/sumur) masuk.
+BOBOT = dict(redkar=20, odod=15, sos=15, layanan=20, pos=30, air=0)
 LAYANAN_PENUH = 5
 
 
