@@ -5,16 +5,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="lib/chart.umd.min.js"></script>
-<link rel="stylesheet" href="soft.css?v=202612221557">
-<script src="soft.js?v=202612221557"></script>
-<script src="config.js?v=202612221557"></script>
-<script src="embedded.js?v=202612231014"></script>
-<script src="entries.js?v=202612221557"></script>
-<script src="kecmap_geo.js?v=202612221557"></script>
-<script src="kecmap.js?v=202612221557"></script>
-<script src="desa_geo.js?v=202612221557"></script>
-<script src="wilayah.js?v=202612221557"></script>
-<script src="icons.js?v=202612221557"></script>
+<link rel="stylesheet" href="soft.css?v=202612231301">
+<script src="soft.js?v=202612231301"></script>
+<script src="config.js?v=202612231301"></script>
+<script src="embedded.js?v=202612231301"></script>
+<script src="entries.js?v=202612231301"></script>
+<script src="kecmap_geo.js?v=202612231301"></script>
+<script src="kecmap.js?v=202612231301"></script>
+<script src="desa_geo.js?v=202612231301"></script>
+<script src="wilayah.js?v=202612231301"></script>
+<script src="icons.js?v=202612231301"></script>
 <style>
 :root{
   --bg:#EDF0F2; --panel:#FFFFFF; --soft:#F4F6F8; --line:#D9DEE3; --line2:#E7EBEF;
@@ -737,9 +737,6 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-sop .pt h2{font-size:20px;font-weight:800}
 #mod.m-sop .sl,#mod.m-sop .intro p{color:var(--mute);font-size:15.5px;line-height:1.6;margin:0 0 16px;max-width:860px}
 #mod.m-sop .intro p{margin:0}
-#mod.m-sop .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-#mod.m-sop .chips button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 14px Figtree,sans-serif;cursor:pointer;transition:transform .15s ease,border-color .2s ease,color .2s ease}
-#mod.m-sop .chips button:hover{border-color:var(--brand);color:var(--brand-d)}#mod.m-sop .chips button:active{transform:scale(.95)}
 #mod.m-sop .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 #mod.m-sop .steps.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
 #mod.m-sop .sc,#mod.m-sop .widecard{background:var(--soft);border:1px solid var(--line2);border-radius:14px;padding:14px;position:relative;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
@@ -758,6 +755,36 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-sop .pdf.sm{margin-top:12px}
 #mod.m-sop .pdfname{font-size:12.5px;color:var(--mute);margin:6px 0 0;word-break:break-word}
 #mod.m-sop .about p{font-size:14px;color:var(--mute);line-height:1.6;margin:0 0 6px}#mod.m-sop .about b{color:var(--ink)}#mod.m-sop .about a{color:var(--brand-d);font-weight:700}
+#mod.m-sop .stabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#mod.m-sop .stabs button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 14.5px Figtree,sans-serif;cursor:pointer;text-align:left;line-height:1.25;transition:transform .15s ease,border-color .2s ease,color .2s ease,background .2s ease}
+#mod.m-sop .stabs small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+#mod.m-sop .stabs button:hover{border-color:var(--brand);color:var(--brand-d)}#mod.m-sop .stabs button:active{transform:scale(.95)}
+#mod.m-sop .stabs button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+#mod.m-sop .stabs button[aria-selected="true"] small{color:rgba(255,255,255,.92)}
+#mod.m-sop .stabs button:focus-visible{outline:2px solid var(--brand-d);outline-offset:2px}
+#mod.m-sop .sp:not([hidden]){animation:sop-fadeUp .4s ease both}
+#mod.m-sop .pt h2{display:flex;align-items:center;gap:10px}
+#mod.m-sop .hic{width:38px;height:38px;border-radius:12px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;flex:none}
+#mod.m-sop .hic svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mod.m-sop .block{margin-top:22px}
+#mod.m-sop .blockhead{margin-bottom:12px}
+#mod.m-sop .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+#mod.m-sop .tag.seq{background:#FDE3DC;color:#9C3628}
+#mod.m-sop .tag.alt{background:#DCE7ED;color:#3E6076}
+#mod.m-sop .tag.doc{background:#ECE6E8;color:#4A3D43}
+#mod.m-sop .blocktitle{font-size:18px;font-weight:800;margin:8px 0 3px}
+#mod.m-sop .blockdesc{margin:0;color:var(--mute);font-size:14.5px;max-width:760px}
+#mod.m-sop .block.alt{background:#F2F5F7;border:1px solid #DCE4E9;border-radius:18px;padding:18px;margin-top:26px}
+#mod.m-sop .block.alt .sc{background:#fff;border-color:#DCE4E9}
+#mod.m-sop .block.alt .steps.three{margin-top:0}
+#mod.m-sop .mini{margin:10px 0 0;padding:0;list-style:none}
+#mod.m-sop .mini li{position:relative;padding-left:20px;margin-top:5px;color:var(--ink);font-size:14px}
+#mod.m-sop .mini li::before{content:"✓";position:absolute;left:0;color:#2F7A56;font-weight:800}
+#mod.m-sop .mini li.no::before{content:"✕";color:#B5321E}
+#mod.m-sop .block.seq .steps .sc:not(:last-child)::after{content:"›";position:absolute;top:58px;right:-14px;z-index:3;width:14px;text-align:center;font-size:28px;font-weight:800;color:var(--brand);line-height:1}
+#mod.m-sop .pdfblock .pdfbox{margin-top:0;border-top:0;padding-top:0}
+@media (max-width:1100px){#mod.m-sop .block.seq .steps .sc::after{display:none}}
+@media (max-width:640px){#mod.m-sop .stabs{flex-wrap:nowrap;gap:6px}#mod.m-sop .stabs button{flex:1 1 0;padding:8px 8px;font-size:13.5px;min-width:0}#mod.m-sop .stabs small{font-size:11px}#mod.m-sop .block.alt{padding:14px}}
 #mod.m-sop .floaty{animation:sop-floaty 2.4s ease-in-out infinite}
 #mod.m-sop .bob{animation:sop-bob 2.6s ease-in-out infinite}
 #mod.m-sop .wiggle{animation:sop-wiggle 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -1071,19 +1098,21 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 <div class="wrap"><main class="main">
   <section class="panel intro">
     <div class="pt"><h2>Panduan ringkas untuk warga</h2></div>
-    <p>Apa yang perlu dilakukan saat kebakaran, keadaan darurat, dan untuk kegiatan pencegahan, dalam bahasa sederhana. Halaman ini ringkasan; dokumen sahnya tetap PDF resmi di bawah tiap bagian.</p>
-    <div class="chips" role="group" aria-label="Lompat ke bagian"><button type="button" data-s="sop-pemadaman">Pemadaman</button><button type="button" data-s="sop-penyelamatan">Penyelamatan</button><button type="button" data-s="sop-pencegahan">Pencegahan &amp; Edukasi</button></div>
+    <p>Pilih satu bidang di bawah. Tiap bidang berisi langkah bergambar dalam bahasa sederhana; dokumen sahnya tetap PDF resmi di bagian bawah bidang itu.</p>
+    <div class="stabs" role="tablist" aria-label="Pilih bidang layanan"><button type="button" role="tab" id="sopt-pemadaman" aria-controls="sop-pemadaman" aria-selected="true" data-s="pemadaman"><b>Pemadaman</b><small>ada api / kebakaran</small></button><button type="button" role="tab" id="sopt-penyelamatan" aria-controls="sop-penyelamatan" aria-selected="false" data-s="penyelamatan"><b>Penyelamatan</b><small>tenggelam · tawon · darurat</small></button><button type="button" role="tab" id="sopt-pencegahan" aria-controls="sop-pencegahan" aria-selected="false" data-s="pencegahan"><b>Pencegahan &amp; Edukasi</b><small>sosialisasi · pelatihan</small></button></div>
   </section>
-<section class="panel sp" id="sop-pemadaman">
-    <div class="pt"><h2>Pemadaman Kebakaran</h2></div>
+<section class="panel sp" id="sop-pemadaman" role="tabpanel" aria-labelledby="sopt-pemadaman">
+    <div class="pt"><h2><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5.5C10 10 11 11 12 11c-1-2.5-.5-5 0-8Z"/></svg></span>Pemadaman Kebakaran</h2></div>
     <p class="sl">Ada api atau asap besar? Keselamatan orang nomor satu. Warga melapor dan menjauh — pemadaman dilakukan petugas.</p>
-    <ol class="steps">
+    <div class="block seq">
+      <div class="blockhead"><span class="tag seq">Berurutan · ikuti 1 → 4</span><h3 class="blocktitle">Langkah saat kebakaran</h3><p class="blockdesc">Ikuti urutannya dari 1 sampai 4. Jangan melompat ke langkah petugas sebelum kamu aman dan sudah melapor.</p></div>
+      <ol class="steps">
 <li class="sc">
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#FFF1F2"/>
       <rect x="118" y="18" width="52" height="94" rx="6" fill="#fff" stroke="#D1D5DB" stroke-width="3"/>
-      <path d="M118 18 L92 34 L92 112 L118 112Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="3"/>
+      <path d="M118 18 L92 34 L92 112 L118 112Z" fill="#FDE68A" stroke="#C98A3D" stroke-width="3"/>
       <circle cx="162" cy="66" r="4" fill="#9CA3AF"/>
-      <g transform="translate(52 58)"><g class="flame"><path d="M0 26 C-16 8 -10 -8 0 -26 C10 -8 16 8 0 26Z" fill="#F77F00"/></g><g class="flame2"><path d="M0 24 C-8 12 -5 2 0 -10 C5 2 8 12 0 24Z" fill="#FFC53D"/></g></g>
+      <g transform="translate(52 58)"><g class="flame"><path d="M0 26 C-16 8 -10 -8 0 -26 C10 -8 16 8 0 26Z" fill="#C47A5A"/></g><g class="flame2"><path d="M0 24 C-8 12 -5 2 0 -10 C5 2 8 12 0 24Z" fill="#FFC53D"/></g></g>
       <g class="run"><circle cx="86" cy="46" r="10" fill="#F2C49B"/>
       <path d="M86 56 L82 80 M82 80 L66 100 M82 80 L98 96 M84 64 L66 74 M84 64 L102 58" stroke="#1F4E79" stroke-width="7" stroke-linecap="round" fill="none"/></g>
       <path class="dash" d="M14 112 H186" stroke="#F3C6CB" stroke-width="4" stroke-linecap="round"/></svg><span class="num">1</span></div>
@@ -1093,16 +1122,16 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
       <g class="bob"><rect x="72" y="16" width="56" height="100" rx="12" fill="#1F2937"/>
       <rect x="79" y="28" width="42" height="70" rx="6" fill="#E0F2FE"/>
       <circle cx="100" cy="108" r="4" fill="#9CA3AF"/>
-      <path d="M88 52 a17 17 0 0 1 24 0 l-5 10 -7 -4 a12 12 0 0 0 -6 6 l4 7 -10 5 a17 17 0 0 1 0 -24Z" fill="#D62828" transform="rotate(8 100 62)"/></g>
-      <circle class="pulse" cx="100" cy="62" r="34" fill="none" stroke="#F77F00" stroke-width="4"/>
-      <circle class="pulse d1" cx="100" cy="62" r="34" fill="none" stroke="#F77F00" stroke-width="4"/>
+      <path d="M88 52 a17 17 0 0 1 24 0 l-5 10 -7 -4 a12 12 0 0 0 -6 6 l4 7 -10 5 a17 17 0 0 1 0 -24Z" fill="#B3402F" transform="rotate(8 100 62)"/></g>
+      <circle class="pulse" cx="100" cy="62" r="34" fill="none" stroke="#C47A5A" stroke-width="4"/>
+      <circle class="pulse d1" cx="100" cy="62" r="34" fill="none" stroke="#C47A5A" stroke-width="4"/>
       <g class="floaty"><rect x="128" y="24" width="52" height="30" rx="12" fill="#fff" stroke="#F3C6CB" stroke-width="2"/>
-      <circle cx="143" cy="39" r="4" fill="#F77F00"/><circle cx="155" cy="39" r="4" fill="#D62828"/><circle cx="167" cy="39" r="4" fill="#F77F00"/></g></svg><span class="num">2</span></div>
+      <circle cx="143" cy="39" r="4" fill="#C47A5A"/><circle cx="155" cy="39" r="4" fill="#B3402F"/><circle cx="167" cy="39" r="4" fill="#C47A5A"/></g></svg><span class="num">2</span></div>
           <h3>Laporkan segera</h3><p>Hubungi pos Damkar terdekat. Sebutkan <b>alamat jelas + patokan</b>, apa yang terbakar, ada korban atau tidak, lalu nama dan nomor HP kamu.</p></li>
 <li class="sc">
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#F0FDF4"/>
       <path d="M20 112 H180" stroke="#D1D5DB" stroke-width="5" stroke-linecap="round"/>
-      <g class="bob"><path d="M100 22 c-20 0 -32 14 -32 30 0 22 32 52 32 52 s32 -30 32 -52 c0 -16 -12 -30 -32 -30Z" fill="#D62828"/>
+      <g class="bob"><path d="M100 22 c-20 0 -32 14 -32 30 0 22 32 52 32 52 s32 -30 32 -52 c0 -16 -12 -30 -32 -30Z" fill="#B3402F"/>
       <circle cx="100" cy="52" r="14" fill="#fff"/><path d="M92 52 l6 6 l11 -12" stroke="#16A34A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
       <ellipse cx="100" cy="112" rx="34" ry="6" fill="#FDE2E4"/>
       <g><circle cx="44" cy="72" r="9" fill="#F2C49B"/><path d="M44 81 V104 M44 88 L30 96 M44 88 L58 82 M44 104 L34 116 M44 104 L54 116" stroke="#374151" stroke-width="6" stroke-linecap="round" fill="none"/></g>
@@ -1110,32 +1139,35 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
           <h3>Tunggu di titik aman</h3><p>Beri jalan untuk mobil pemadam. Tunjukkan lokasi api, sumber air terdekat, dan bahaya lain seperti tabung LPG atau kabel listrik.</p></li>
 <li class="sc">
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#FFF7ED"/>
-      <g transform="translate(164 62) scale(.9)"><g class="flame"><path d="M0 26 C-16 8 -10 -8 0 -26 C10 -8 16 8 0 26Z" fill="#F77F00"/></g><g class="flame2"><path d="M0 24 C-8 12 -5 2 0 -10 C5 2 8 12 0 24Z" fill="#FFC53D"/></g></g>
+      <g transform="translate(164 62) scale(.9)"><g class="flame"><path d="M0 26 C-16 8 -10 -8 0 -26 C10 -8 16 8 0 26Z" fill="#C47A5A"/></g><g class="flame2"><path d="M0 24 C-8 12 -5 2 0 -10 C5 2 8 12 0 24Z" fill="#FFC53D"/></g></g>
       <path class="spray" d="M118 52 Q142 34 158 48" stroke="#38BDF8" stroke-width="6" fill="none" stroke-linecap="round"/>
       <path class="spray d1" d="M118 60 Q144 50 158 58" stroke="#7DD3FC" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <g class="truck"><rect x="18" y="52" width="66" height="40" rx="7" fill="#D62828"/>
-      <path d="M84 64 h22 l14 16 v12 H84Z" fill="#B91C1C"/>
+      <g class="truck"><rect x="18" y="52" width="66" height="40" rx="7" fill="#B3402F"/>
+      <path d="M84 64 h22 l14 16 v12 H84Z" fill="#9C3628"/>
       <rect x="90" y="68" width="16" height="12" rx="3" fill="#BAE6FD"/>
       <rect x="26" y="60" width="44" height="16" rx="4" fill="#fff"/>
-      <text x="48" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#D62828">DAMKAR</text>
-      <rect x="98" y="52" width="16" height="8" rx="4" fill="#F77F00"/>
+      <text x="48" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#B3402F">DAMKAR</text>
+      <rect x="98" y="52" width="16" height="8" rx="4" fill="#C47A5A"/>
       <g class="wheel"><circle cx="40" cy="96" r="12" fill="#1F2937"/><circle cx="40" cy="96" r="5" fill="#E5E7EB"/><path d="M40 86 v20 M30 96 h20" stroke="#9CA3AF" stroke-width="3"/></g>
       <g class="wheel"><circle cx="98" cy="96" r="12" fill="#1F2937"/><circle cx="98" cy="96" r="5" fill="#E5E7EB"/><path d="M98 86 v20 M88 96 h20" stroke="#9CA3AF" stroke-width="3"/></g></g>
       <path d="M10 112 H190" stroke="#D1D5DB" stroke-width="5" stroke-linecap="round"/></svg><span class="num">4</span></div>
           <h3>Petugas memadamkan</h3><p>Petugas memadamkan api, menyelamatkan jiwa dan harta benda, lalu mendinginkan lokasi sampai benar-benar aman. Warga tetap di luar area.</p></li>
 </ol>
+    </div>
     
     <p class="nt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Penyelamatan jiwa dan harta benda saat kebakaran juga tugas petugas — warga cukup melapor cepat dan mengikuti arahan evakuasi.</span></p>
-    <div class="pdfbox"><p class="pdfnote">Dokumen sahnya adalah PDF resmi berikut:</p><a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1SBew_QcSHh0DqE67mJ7HXM32lORMK7zT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Penanganan Pemadaman Kebakaran 2026</span></a>
-<a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1Hga83hk9dRuU1gGHBaSO_KWsvY4I9GVv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Penyelamatan Jiwa dan Harta Benda pada Kejadian Kebakaran 2026</span></a></div>
+    <div class="block pdfblock"><div class="blockhead"><span class="tag doc">Dokumen resmi</span><h3 class="blocktitle">PDF resmi bidang ini</h3><p class="blockdesc">Halaman ini ringkasannya. Dokumen sahnya adalah PDF resmi berikut:</p></div><div class="pdfbox"><a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1SBew_QcSHh0DqE67mJ7HXM32lORMK7zT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Penanganan Pemadaman Kebakaran 2026</span></a>
+<a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1Hga83hk9dRuU1gGHBaSO_KWsvY4I9GVv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Penyelamatan Jiwa dan Harta Benda pada Kejadian Kebakaran 2026</span></a></div></div>
   </section>
-  <section class="panel sp" id="sop-penyelamatan">
-    <div class="pt"><h2>Penyelamatan</h2></div>
+<section class="panel sp" id="sop-penyelamatan" role="tabpanel" aria-labelledby="sopt-penyelamatan" hidden>
+    <div class="pt"><h2><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M6.3 6.3l3.2 3.2M14.5 14.5l3.2 3.2M17.7 6.3l-3.2 3.2M9.5 14.5l-3.2 3.2"/></svg></span>Penyelamatan</h2></div>
     <p class="sl">Untuk orang tenggelam, sarang tawon vespa, dan keadaan darurat lain. Jangan nekat menangani sendiri — laporkan, petugas yang mengevakuasi.</p>
-    <ol class="steps">
+    <div class="block seq">
+      <div class="blockhead"><span class="tag seq">Berurutan · ikuti 1 → 4</span><h3 class="blocktitle">Langkah saat keadaan darurat</h3><p class="blockdesc">Ini urutan yang selalu sama untuk semua penyelamatan: jaga jarak, laporkan, awasi, lalu petugas mengevakuasi.</p></div>
+      <ol class="steps">
 <li class="sc">
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#FFFBEB"/>
-      <g class="wiggle"><path d="M100 26 L150 104 H50Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="5" stroke-linejoin="round"/>
+      <g class="wiggle"><path d="M100 26 L150 104 H50Z" fill="#FEF3C7" stroke="#C98A3D" stroke-width="5" stroke-linejoin="round"/>
       <rect x="96" y="56" width="8" height="26" rx="4" fill="#92400E"/><circle cx="100" cy="93" r="5" fill="#92400E"/></g>
       <path d="M22 112 H72 M128 112 H178" stroke="#FCA5A5" stroke-width="6" stroke-linecap="round"/>
       <g><circle cx="36" cy="66" r="9" fill="#F2C49B"/><path d="M36 75 V98 M36 82 L50 76 M36 98 L27 112 M36 98 L45 112" stroke="#374151" stroke-width="6" stroke-linecap="round" fill="none"/></g>
@@ -1145,9 +1177,9 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#F0FDF4"/>
       <path d="M16 104 C50 84 74 116 108 96 C140 78 158 100 186 88" stroke="#BBF7D0" stroke-width="14" fill="none" stroke-linecap="round"/>
       <path d="M16 40 C56 58 92 24 128 44 C152 57 170 48 186 38" stroke="#FDE68A" stroke-width="10" fill="none" stroke-linecap="round"/>
-      <g class="bob"><path d="M100 18 c-18 0 -29 13 -29 27 0 20 29 47 29 47 s29 -27 29 -47 c0 -14 -11 -27 -29 -27Z" fill="#D62828"/>
+      <g class="bob"><path d="M100 18 c-18 0 -29 13 -29 27 0 20 29 47 29 47 s29 -27 29 -47 c0 -14 -11 -27 -29 -27Z" fill="#B3402F"/>
       <circle cx="100" cy="45" r="12" fill="#fff"/></g>
-      <ellipse class="pulse2" cx="100" cy="98" rx="26" ry="7" fill="none" stroke="#F77F00" stroke-width="4"/>
+      <ellipse class="pulse2" cx="100" cy="98" rx="26" ry="7" fill="none" stroke="#C47A5A" stroke-width="4"/>
       <g class="floaty"><rect x="132" y="76" width="54" height="34" rx="9" fill="#fff" stroke="#F3C6CB" stroke-width="2"/>
       <path d="M141 88 h36 M141 98 h24" stroke="#9CA3AF" stroke-width="5" stroke-linecap="round"/></g></svg><span class="num">2</span></div>
           <h3>Laporkan lokasi persis</h3><p>Sebutkan desa/kecamatan, patokan terdekat, dan kondisi korban. Untuk tawon, sebutkan sarangnya di mana — di pohon, atap, atau dinding.</p></li>
@@ -1156,75 +1188,130 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
       <g class="bob"><circle cx="70" cy="44" r="13" fill="#F2C49B"/>
       <path d="M70 57 V92 M70 66 L48 78 M70 66 L94 56 M70 92 L56 112 M70 92 L84 112" stroke="#1F4E79" stroke-width="8" stroke-linecap="round" fill="none"/>
       <rect x="88" y="42" width="30" height="18" rx="6" fill="#374151"/><circle cx="118" cy="51" r="7" fill="#38BDF8"/></g>
-      <path class="dash" d="M126 46 L172 30 M126 58 L172 66" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
-      <g transform="translate(172 48)"><circle r="17" fill="#fff" stroke="#D62828" stroke-width="5"/>
-      <path d="M0 -17 V17 M-17 0 H17" stroke="#D62828" stroke-width="7"/><circle r="6" fill="#fff"/></g></svg><span class="num">3</span></div>
+      <path class="dash" d="M126 46 L172 30 M126 58 L172 66" stroke="#C98A3D" stroke-width="4" stroke-linecap="round"/>
+      <g transform="translate(172 48)"><circle r="17" fill="#fff" stroke="#B3402F" stroke-width="5"/>
+      <path d="M0 -17 V17 M-17 0 H17" stroke="#B3402F" stroke-width="7"/><circle r="6" fill="#fff"/></g></svg><span class="num">3</span></div>
           <h3>Awasi dari tempat aman</h3><p>Tandai atau ingat titik lokasinya, jauhkan anak-anak dan kerumunan, dan siapkan jalan masuk untuk petugas.</p></li>
 <li class="sc">
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#FFF7ED"/>
-      <g class="bob"><path d="M62 34 a26 20 0 0 1 52 0Z" fill="#F77F00"/><rect x="54" y="32" width="68" height="9" rx="4" fill="#D62828"/>
+      <g class="bob"><path d="M62 34 a26 20 0 0 1 52 0Z" fill="#C47A5A"/><rect x="54" y="32" width="68" height="9" rx="4" fill="#B3402F"/>
       <circle cx="88" cy="56" r="13" fill="#F2C49B"/>
       <path d="M88 69 V98 M88 76 L62 88 M88 76 L116 84 M88 98 L74 116 M88 98 L102 116" stroke="#374151" stroke-width="8" stroke-linecap="round" fill="none"/>
-      <rect x="72" y="68" width="32" height="22" rx="6" fill="#F59E0B"/></g>
+      <rect x="72" y="68" width="32" height="22" rx="6" fill="#C98A3D"/></g>
       <g class="floaty"><circle cx="146" cy="58" r="11" fill="#C68863"/>
       <path d="M146 69 V94 M146 76 L128 86 M146 76 L164 70 M146 94 L136 112 M146 94 L156 112" stroke="#065F46" stroke-width="7" stroke-linecap="round" fill="none"/></g>
       <path class="arrowmove" d="M118 108 h34 m-10 -9 l10 9 l-10 9" stroke="#16A34A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num">4</span></div>
           <h3>Petugas mengevakuasi</h3><p>Petugas datang dengan alat dan pakaian pelindung (APD), mengevakuasi korban atau sarang tawon, lalu memastikan lokasi aman.</p></li>
 </ol>
-    <div class="steps three"><article class="sc">
-              <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#EFF6FF"/>
-      <path class="wave" d="M0 84 q16 -14 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V130 H0Z" fill="#38BDF8" opacity=".85"/>
-      <path class="wave d1" d="M0 100 q16 -12 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V130 H0Z" fill="#0284C7" opacity=".8"/>
-      <g class="bob"><circle cx="100" cy="52" r="26" fill="#fff"/><circle cx="100" cy="52" r="13" fill="#E0F2FE"/>
-      <path d="M82 34 a26 26 0 0 1 36 0 l-8 10 a15 15 0 0 0 -20 0Z M82 70 a26 26 0 0 0 36 0 l-8 -10 a15 15 0 0 1 -20 0Z" fill="#D62828"/></g></svg></div><h3>Orang tenggelam</h3><p>Laporkan segera dengan lokasi sungai/kolam yang persis. Lempar pelampung atau benda mengapung bila ada, tanpa ikut masuk air.</p>
+    </div>
+    <div class="block alt"><div class="blockhead"><span class="tag alt">Pilih sesuai kejadian · bukan urutan</span><h3 class="blocktitle">Jenis penyelamatan</h3><p class="blockdesc">Tiga kartu di bawah ini bukan langkah lanjutan — pilih yang sesuai dengan kejadianmu. Tiap jenis punya PDF resminya sendiri.</p></div><div class="steps three"><article class="sc kind">
+              <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#EAF2F5"/>
+      <rect width="200" height="130" fill="#EAF2F5"/>
+      <circle cx="176" cy="20" r="11" fill="#EFD9A7"/>
+      <path d="M0 34 q30 -12 58 -4 l0 100 l-58 0Z" fill="#DCE8D8"/>
+      <path d="M6 44 q4 -18 10 -22 M18 46 q2 -14 8 -20 M34 44 q0 -12 6 -18" stroke="#7FA37A" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M52 62 q70 -16 148 -6 l0 74 l-148 0Z" fill="#A8C8D4"/>
+      <path class="wave" d="M52 84 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 l8 0 l0 46 l-148 0Z" fill="#7FAFC2" opacity=".8"/>
+      <path class="wave d1" d="M52 104 q14 -9 28 0 t28 0 t28 0 t28 0 t28 0 l8 0 l0 26 l-148 0Z" fill="#5E93A8" opacity=".75"/>
+      <g><circle cx="30" cy="52" r="9" fill="#E8B98F"/>
+      <path d="M30 61 L28 86 M29 68 L48 60 M29 68 L16 78 M28 86 L18 104 M28 86 L40 100" stroke="#4A5A66" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M21 46 a10 8 0 0 1 18 -2 l2 4 l-22 2Z" fill="#B3402F"/></g>
+      <path class="dash" d="M48 60 Q86 34 116 58" stroke="#8A6D4F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <g class="bob"><circle cx="122" cy="66" r="17" fill="#fff"/><circle cx="122" cy="66" r="8.5" fill="#A8C8D4"/>
+      <path d="M110 54 a17 17 0 0 1 24 0 l-6 7 a10 10 0 0 0 -12 0Z M110 78 a17 17 0 0 0 24 0 l-6 -7 a10 10 0 0 1 -12 0Z" fill="#B3402F"/></g>
+      <g><circle cx="158" cy="76" r="10" fill="#C68863"/>
+      <path d="M152 70 a10 9 0 0 1 13 -3 l-1 6 q-7 -4 -12 -3Z" fill="#33302C"/>
+      <path class="run" d="M164 82 L178 60" stroke="#C68863" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="180" cy="57" r="4.5" fill="#C68863"/>
+      <path d="M150 84 L140 74" stroke="#C68863" stroke-width="7" stroke-linecap="round"/></g>
+      <ellipse class="pulse2" cx="158" cy="92" rx="24" ry="6" fill="none" stroke="#EAF2F5" stroke-width="3.5"/>
+      <ellipse class="pulse2 d1" cx="122" cy="88" rx="20" ry="5" fill="none" stroke="#EAF2F5" stroke-width="3"/></svg></div><h3>Orang tenggelam</h3><p>Laporkan segera dengan lokasi sungai/kolam yang persis. Lempar pelampung atau benda mengapung bila ada, tanpa ikut masuk air.</p>
+              <ul class="mini"><li class="no">Jangan terjun kalau tidak terlatih</li><li class="">Lempar pelampung/benda mengapung bertali dari tepi</li><li class="">Tandai titik terakhir korban terlihat</li></ul>
               <a class="pdf sm" href="https://drive.google.com/uc?export=download&amp;id=1T2WLRyRqwZNzp75M6meucB8gk2gy8pwZ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi</span></a>
               <p class="pdfname">SOP Orang Tenggelam 2026.pdf</p></article>
-<article class="sc">
-              <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#FFFBEB"/>
-      <path d="M8 26 Q100 2 192 22" stroke="#92400E" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <g class="wiggle"><path d="M100 22 c22 8 30 26 26 48 c-4 24 -14 38 -26 38 s-22 -14 -26 -38 c-4 -22 4 -40 26 -48Z" fill="#D6A85C"/>
-      <path d="M76 52 q24 12 48 0 M78 76 q22 11 44 0 M86 96 q14 8 28 0" stroke="#A16207" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <ellipse cx="100" cy="98" rx="8" ry="6" fill="#713F12"/></g>
-      <g class="floaty"><ellipse cx="48" cy="76" rx="13" ry="9" fill="#F59E0B"/><path d="M44 68 v16 M52 68 v16" stroke="#1F2937" stroke-width="4"/>
-      <ellipse cx="46" cy="62" rx="11" ry="6" fill="#E0F2FE" opacity=".9"/></g>
-      <g class="floaty d1"><ellipse cx="156" cy="88" rx="13" ry="9" fill="#F59E0B"/><path d="M152 80 v16 M160 80 v16" stroke="#1F2937" stroke-width="4"/>
-      <ellipse cx="154" cy="74" rx="11" ry="6" fill="#E0F2FE" opacity=".9"/></g></svg></div><h3>Sarang tawon vespa</h3><p>Jangan ganggu sarangnya. Laporkan ke pos terdekat, petugas akan mengecek dan mengevakuasinya dengan APD.</p>
+<article class="sc kind">
+              <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#F7F1E3"/>
+      <rect width="200" height="130" fill="#F7F1E3"/>
+      <path d="M96 8 L200 8 L200 130 L128 130 L128 44Z" fill="#EFE3D2"/>
+      <path d="M88 20 L200 2 L200 26 L104 40Z" fill="#9C5B47"/>
+      <path d="M104 40 L200 26 L200 34 L112 47Z" fill="#7E4636"/>
+      <rect x="152" y="62" width="34" height="42" rx="4" fill="#C9D6DA" stroke="#A8B6BA" stroke-width="3"/>
+      <path d="M169 62 v42 M152 83 h34" stroke="#A8B6BA" stroke-width="3"/>
+      <path d="M128 44 v86" stroke="#DCC9AE" stroke-width="4"/>
+      <g class="wiggle"><path d="M112 38 c17 6 24 20 21 38 c-3 19 -11 31 -21 31 s-18 -12 -21 -31 c-3 -18 4 -32 21 -38Z" fill="#C8A165"/>
+      <path d="M93 56 q19 10 38 0 M94 72 q18 9 36 0 M98 88 q14 7 28 0" stroke="#9A7434" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M100 46 q12 6 24 0" stroke="#B08A4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="112" cy="100" rx="6.5" ry="5" fill="#5E4423"/></g>
+      <g class="floaty"><ellipse cx="78" cy="52" rx="11" ry="7.5" fill="#D9A441"/><path d="M74 45 v14 M81 45 v14" stroke="#33302C" stroke-width="3.5"/>
+      <circle cx="68" cy="52" r="4.5" fill="#33302C"/>
+      <ellipse cx="76" cy="40" rx="10" ry="5" fill="#DCE9EC" opacity=".95" transform="rotate(-18 76 40)"/></g>
+      <g class="floaty d1"><ellipse cx="140" cy="112" rx="10" ry="7" fill="#D9A441"/><path d="M136 106 v12 M143 106 v12" stroke="#33302C" stroke-width="3.5"/>
+      <circle cx="131" cy="112" r="4" fill="#33302C"/>
+      <ellipse cx="138" cy="101" rx="9" ry="4.5" fill="#DCE9EC" opacity=".95" transform="rotate(-18 138 101)"/></g>
+      <path class="dash" d="M52 104 H92" stroke="#B3402F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M52 98 v12 M92 98 v12" stroke="#B3402F" stroke-width="3.5" stroke-linecap="round"/>
+      <g><circle cx="34" cy="66" r="9.5" fill="#E8B98F"/>
+      <path d="M34 76 V100 M34 83 L48 76 M34 83 L22 90 M34 100 L25 116 M34 100 L43 116" stroke="#4A5A66" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <rect x="46" y="64" width="9" height="15" rx="2.5" fill="#33302C" transform="rotate(14 50 71)"/>
+      <path d="M25 60 a10 8 0 0 1 18 -2 l2 4 l-22 2Z" fill="#5E7A6B"/></g>
+      <path d="M0 122 H200" stroke="#DCC9AE" stroke-width="5" stroke-linecap="round"/></svg></div><h3>Sarang tawon vespa</h3><p>Jangan ganggu sarangnya. Laporkan ke pos terdekat, petugas akan mengecek dan mengevakuasinya dengan APD.</p>
+              <ul class="mini"><li class="no">Jangan semprot, bakar, atau pukul sarangnya</li><li class="">Jaga jarak, jauhkan anak dan hewan peliharaan</li><li class="">Petugas mengecek lalu mengevakuasi dengan APD</li></ul>
               <a class="pdf sm" href="https://drive.google.com/uc?export=download&amp;id=13zFV322QD3oNRozUMwFbtNCjkIyjrTET" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi</span></a>
               <p class="pdfname">SOP Penanganan Evakuasi Sarang Tawon Vespa 2026.pdf</p></article>
-<article class="sc">
-              <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#FFF1F2"/>
-      <g class="bob"><path d="M100 20 L158 108 H42Z" fill="#FEE2E2" stroke="#D62828" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M100 52 v30" stroke="#D62828" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="96" r="6" fill="#D62828"/></g>
-      <circle class="pulse" cx="100" cy="70" r="46" fill="none" stroke="#FCA5A5" stroke-width="4"/></svg></div><h3>Darurat lainnya</h3><p>Kejadian darurat lain yang butuh evakuasi: laporkan, jaga jarak, dan ikuti arahan petugas di lokasi.</p>
+<article class="sc kind">
+              <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#F4EFE8"/>
+      <rect width="200" height="130" fill="#F4EFE8"/>
+      <path d="M118 44 L200 44 L200 130 L132 130 L132 62Z" fill="#EFE3D2"/>
+      <path d="M110 50 L164 22 L200 40 L200 52 L164 34 L122 58Z" fill="#9C5B47"/>
+      <rect x="156" y="76" width="28" height="34" rx="4" fill="#C9D6DA" stroke="#A8B6BA" stroke-width="3"/>
+      <g class="bob"><ellipse cx="158" cy="30" rx="11" ry="7" fill="#8A7A68"/>
+      <circle cx="168" cy="25" r="6" fill="#8A7A68"/>
+      <path d="M164 20 l2 -6 l4 5 M170 20 l4 -5 l2 6" fill="#8A7A68"/>
+      <path class="run" d="M148 28 q-10 -2 -12 -12" stroke="#8A7A68" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+      <g transform="rotate(-16 62 96)"><rect x="14" y="88" width="96" height="15" rx="7" fill="#8A6D4F"/>
+      <circle cx="20" cy="95" r="9" fill="#C8A165"/><circle cx="20" cy="95" r="4.5" fill="#E3CCA0"/>
+      <path d="M66 88 l-8 -18 M84 88 l2 -20 M98 90 l12 -14" stroke="#8A6D4F" stroke-width="6" stroke-linecap="round"/></g>
+      <g fill="#7FA37A"><circle cx="52" cy="62" r="14"/><circle cx="82" cy="56" r="16"/><circle cx="108" cy="66" r="12"/></g>
+      <g><path d="M34 122 L44 96 L54 122Z" fill="#C47A5A"/><path d="M39 110 h10 l2 6 h-14Z" fill="#fff"/>
+      <rect x="30" y="120" width="28" height="5" rx="2" fill="#A85F42"/></g>
+      <g><path d="M96 122 L104 102 L112 122Z" fill="#C47A5A"/><path d="M100 114 h8 l1.5 4 h-11Z" fill="#fff"/></g>
+      <g><path d="M70 52 a13 10 0 0 1 26 0Z" fill="#C98A3D"/><rect x="66" y="50" width="34" height="6" rx="3" fill="#B3402F"/>
+      <circle cx="83" cy="64" r="8.5" fill="#C68863"/>
+      <path d="M83 73 V98 M83 79 L64 70 M83 79 L102 84 M83 98 L74 116 M83 98 L92 116" stroke="#4A423E" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <rect x="73" y="72" width="20" height="16" rx="4" fill="#C98A3D"/></g>
+      <path d="M0 126 H200" stroke="#D8C9B4" stroke-width="5" stroke-linecap="round"/></svg></div><h3>Darurat lainnya</h3><p>Kejadian darurat lain yang butuh evakuasi: laporkan, jaga jarak, dan ikuti arahan petugas di lokasi.</p>
+              <ul class="mini"><li class="">Pohon tumbang, hewan berbahaya, warga terjebak — laporkan saja</li><li class="">Beri ruang dan jangan kerumuni lokasi</li><li class="">Ikuti arahan petugas sampai dinyatakan aman</li></ul>
               <a class="pdf sm" href="https://drive.google.com/uc?export=download&amp;id=1-DHI8nO7ubV7yjf0ku5UNls8M7Pqy-P6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi</span></a>
-              <p class="pdfname">SOP Evakuasi Penyelamatan Kejadian Darurat Lainnya 2026.pdf</p></article></div>
+              <p class="pdfname">SOP Evakuasi Penyelamatan Kejadian Darurat Lainnya 2026.pdf</p></article></div></div>
     <p class="nt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Khusus tawon vespa, penanganan dijadwalkan dan dilakukan petugas ber-APD — cukup laporkan dan jaga jarak dari sarangnya.</span></p>
     
   </section>
-  <section class="panel sp" id="sop-pencegahan">
-    <div class="pt"><h2>Pencegahan &amp; Edukasi</h2></div>
+<section class="panel sp" id="sop-pencegahan" role="tabpanel" aria-labelledby="sopt-pencegahan" hidden>
+    <div class="pt"><h2><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v3h4V3M8 8h8l-1 13H9L8 8Z"/><path d="M15 9h3l2 3"/></svg></span>Pencegahan &amp; Edukasi</h2></div>
     <p class="sl">Sekolah, instansi, dan kelompok warga bisa meminta sosialisasi, kunjungan edukasi, dan pelatihan. Caranya lewat surat permohonan.</p>
-    <ol class="steps">
+    <div class="block seq">
+      <div class="blockhead"><span class="tag seq">Berurutan · ikuti 1 → 4</span><h3 class="blocktitle">Langkah mengajukan kegiatan</h3><p class="blockdesc">Ikuti urutannya dari 1 sampai 4, dari menentukan kebutuhan sampai kegiatan berjalan.</p></div>
+      <ol class="steps">
 <li class="sc">
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#FFF1F2"/>
       <g class="floaty"><rect x="22" y="30" width="68" height="72" rx="12" fill="#fff" stroke="#F3C6CB" stroke-width="3"/>
-      <path d="M56 44 l7 14 15 2 -11 10 3 15 -14 -8 -14 8 3 -15 -11 -10 15 -2Z" fill="#F59E0B"/></g>
+      <path d="M56 44 l7 14 15 2 -11 10 3 15 -14 -8 -14 8 3 -15 -11 -10 15 -2Z" fill="#C98A3D"/></g>
       <g class="floaty d1"><rect x="110" y="30" width="68" height="72" rx="12" fill="#fff" stroke="#F3C6CB" stroke-width="3"/>
-      <rect x="132" y="52" width="24" height="36" rx="9" fill="#D62828"/><path d="M144 52 v-8 h14" stroke="#374151" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="132" y="52" width="24" height="36" rx="9" fill="#B3402F"/><path d="M144 52 v-8 h14" stroke="#374151" stroke-width="5" fill="none" stroke-linecap="round"/>
       <rect x="137" y="64" width="14" height="14" rx="3" fill="#fff"/></g>
-      <path class="arrowmove" d="M84 112 h32 m-9 -8 l9 8 l-9 8" stroke="#F77F00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num">1</span></div>
+      <path class="arrowmove" d="M84 112 h32 m-9 -8 l9 8 l-9 8" stroke="#C47A5A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num">1</span></div>
           <h3>Tentukan kebutuhan</h3><p>Pilih kegiatannya: sosialisasi pencegahan, kunjungan edukasi ke pos, pelatihan <i>basic fire fighting</i>, atau pembinaan relawan (Redkar).</p></li>
 <li class="sc">
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#EFF6FF"/>
       <g class="bob"><rect x="42" y="30" width="116" height="74" rx="10" fill="#fff" stroke="#D1D5DB" stroke-width="3"/>
-      <path d="M42 40 L100 78 L158 40" fill="none" stroke="#F77F00" stroke-width="6" stroke-linejoin="round"/>
-      <circle cx="146" cy="94" r="15" fill="#D62828"/><path d="M139 94 l5 5 l9 -10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M42 40 L100 78 L158 40" fill="none" stroke="#C47A5A" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="146" cy="94" r="15" fill="#B3402F"/><path d="M139 94 l5 5 l9 -10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
       <path class="dash" d="M20 118 H180" stroke="#F3C6CB" stroke-width="4" stroke-linecap="round"/></svg><span class="num">2</span></div>
           <h3>Kirim surat permohonan</h3><p>Sampaikan surat permohonan ke Dinas Pemadam Kebakaran dan Penyelamatan. Tulis nama kelompok/instansi, jumlah peserta, usulan waktu, dan kontak penanggung jawab.</p></li>
 <li class="sc">
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#F0FDF4"/>
       <g class="bob"><rect x="46" y="28" width="108" height="84" rx="12" fill="#fff" stroke="#D1D5DB" stroke-width="3"/>
-      <path d="M46 40 a12 12 0 0 1 12 -12 h84 a12 12 0 0 1 12 12 v14 H46Z" fill="#D62828"/>
+      <path d="M46 40 a12 12 0 0 1 12 -12 h84 a12 12 0 0 1 12 12 v14 H46Z" fill="#B3402F"/>
       <rect x="66" y="18" width="9" height="20" rx="4" fill="#374151"/><rect x="125" y="18" width="9" height="20" rx="4" fill="#374151"/>
       <g fill="#FCA5A5"><circle cx="68" cy="72" r="6"/><circle cx="90" cy="72" r="6"/><circle cx="112" cy="72" r="6"/><circle cx="134" cy="72" r="6"/>
       <circle cx="68" cy="94" r="6"/><circle cx="112" cy="94" r="6"/><circle cx="134" cy="94" r="6"/></g>
@@ -1232,32 +1319,32 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
           <h3>Tunggu jadwal</h3><p>Petugas mengoordinasikan jadwal dengan kamu. Siapkan tempat dan peserta sesuai kesepakatan.</p></li>
 <li class="sc">
           <div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#FFF7ED"/>
-      <g transform="translate(146 66) scale(1.05)"><g class="flame"><path d="M0 26 C-16 8 -10 -8 0 -26 C10 -8 16 8 0 26Z" fill="#F77F00"/></g><g class="flame2"><path d="M0 24 C-8 12 -5 2 0 -10 C5 2 8 12 0 24Z" fill="#FFC53D"/></g></g>
+      <g transform="translate(146 66) scale(1.05)"><g class="flame"><path d="M0 26 C-16 8 -10 -8 0 -26 C10 -8 16 8 0 26Z" fill="#C47A5A"/></g><g class="flame2"><path d="M0 24 C-8 12 -5 2 0 -10 C5 2 8 12 0 24Z" fill="#FFC53D"/></g></g>
       <path class="spray" d="M92 54 Q118 42 136 54" stroke="#E5E7EB" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <g class="bob"><rect x="56" y="54" width="34" height="52" rx="13" fill="#D62828"/>
+      <g class="bob"><rect x="56" y="54" width="34" height="52" rx="13" fill="#B3402F"/>
       <path d="M73 54 v-12 h22" stroke="#374151" stroke-width="6" fill="none" stroke-linecap="round"/>
       <rect x="64" y="70" width="18" height="20" rx="4" fill="#fff"/>
-      <path d="M68 80 h10 M73 75 v10" stroke="#D62828" stroke-width="4" stroke-linecap="round"/></g>
+      <path d="M68 80 h10 M73 75 v10" stroke="#B3402F" stroke-width="4" stroke-linecap="round"/></g>
       <g><circle cx="34" cy="48" r="10" fill="#F2C49B"/><path d="M34 58 V88 M34 66 L56 58 M34 88 L24 108 M34 88 L44 108" stroke="#1F4E79" stroke-width="7" stroke-linecap="round" fill="none"/></g></svg><span class="num">4</span></div>
           <h3>Kegiatan berjalan</h3><p>Peserta mendapat materi dan praktik, misalnya cara memakai APAR dan menangani api kecil dengan aman. Kegiatan didokumentasikan petugas.</p></li>
 </ol>
-    <article class="widecard"><div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#F0FDF4"/>
+    </div>
+    <div class="block alt"><div class="blockhead"><span class="tag alt">Layanan lain · bukan urutan</span><h3 class="blocktitle">Untuk bangunan gedung</h3><p class="blockdesc">Layanan terpisah dari pengajuan kegiatan di atas, khusus pemilik dan pengelola bangunan.</p></div><article class="widecard"><div class="art"><svg viewBox="0 0 200 130" role="img" aria-hidden="true"><rect width="200" height="130" rx="16" fill="#F0FDF4"/>
       <g class="bob"><rect x="58" y="22" width="84" height="92" rx="8" fill="#fff" stroke="#D1D5DB" stroke-width="3"/>
       <g fill="#BAE6FD"><rect x="70" y="34" width="16" height="14"/><rect x="92" y="34" width="16" height="14"/><rect x="114" y="34" width="16" height="14"/>
       <rect x="70" y="56" width="16" height="14"/><rect x="114" y="56" width="16" height="14"/></g>
-      <rect x="90" y="84" width="20" height="30" rx="3" fill="#F59E0B"/></g>
+      <rect x="90" y="84" width="20" height="30" rx="3" fill="#C98A3D"/></g>
       <g class="floaty"><circle cx="148" cy="92" r="22" fill="#16A34A"/><path d="M137 92 l8 8 l15 -17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <g transform="translate(42 92) scale(.55)"><rect x="-15" y="-26" width="30" height="48" rx="12" fill="#D62828"/><rect x="-8" y="-12" width="16" height="18" rx="4" fill="#fff"/></g></svg></div>
-          <div><h3>Pendataan & penilaian bangunan gedung</h3><p>Petugas mendata dan menilai kesiapan proteksi kebakaran bangunan, lalu memberi rekomendasi perbaikan bila diperlukan.</p></div></article>
+      <g transform="translate(42 92) scale(.55)"><rect x="-15" y="-26" width="30" height="48" rx="12" fill="#B3402F"/><rect x="-8" y="-12" width="16" height="18" rx="4" fill="#fff"/></g></svg></div><div><h3>Pendataan & penilaian bangunan gedung</h3><p>Petugas mendata dan menilai kesiapan proteksi kebakaran bangunan, lalu memberi rekomendasi perbaikan bila diperlukan.</p></div></article></div>
     <p class="nt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Untuk bangunan gedung, petugas juga melakukan pendataan dan penilaian alat proteksi kebakaran. Pemilik/pengelola cukup kooperatif dan menyiapkan informasi alat proteksi yang ada.</span></p>
-    <div class="pdfbox"><p class="pdfnote">Dokumen sahnya adalah PDF resmi berikut:</p><a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1eFetYU2re6Ck_0Az_yeyGQsYovHXPiat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Kegiatan Sosialisasi Pencegahan</span></a>
+    <div class="block pdfblock"><div class="blockhead"><span class="tag doc">Dokumen resmi</span><h3 class="blocktitle">PDF resmi bidang ini</h3><p class="blockdesc">Halaman ini ringkasannya. Dokumen sahnya adalah PDF resmi berikut:</p></div><div class="pdfbox"><a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1eFetYU2re6Ck_0Az_yeyGQsYovHXPiat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Kegiatan Sosialisasi Pencegahan</span></a>
 <a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1KaoTnUDdQBurb5k8aGRP70vR7T_OKyRO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Surat Permohonan Pemberdayaan (Sosialisasi)</span></a>
 <a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1zPSAfFTkzwZqOyGht6xzuOKGiNEdbHUy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Sosialisasi Edukasi 2026</span></a>
 <a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1GaqfLPzn31elQiApkaf5pu2ym4MOBPwW" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Kunjungan Edukasi 2026</span></a>
 <a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1xWuracvv764MLwZlmwABCcqksXxkaac9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Pelatihan Basic Fire Fighting 2026</span></a>
 <a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=18gvpmGWvJfZHkU3cjVRx_mKFamjcbXt5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Pembinaan Redkar 2026</span></a>
 <a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1_ag0laIjoM1HmDJNsHHf9y3Ocy6Us_1X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Pendataan Bangunan Gedung 2026</span></a>
-<a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1I_AOkJUAUPeHtx-jYt7lJV9T6SG7hbJH" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Penilaian Bangunan Gedung 2026</span></a></div>
+<a class="pdf" href="https://drive.google.com/uc?export=download&amp;id=1I_AOkJUAUPeHtx-jYt7lJV9T6SG7hbJH" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh PDF resmi — SOP Penilaian Bangunan Gedung 2026</span></a></div></div>
   </section>
   <section class="panel about"><p><b>Tentang halaman ini.</b> Ini ringkasan bahasa sederhana untuk warga dari SOP resmi
     Dinas Pemadam Kebakaran dan Penyelamatan Kabupaten Bojonegoro (folder SOP 2026).
@@ -1265,9 +1352,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
     Nomor 188/001/KEP/412.207/2026. Bila ada perbedaan antara ringkasan ini dan PDF resmi,
     yang berlaku adalah <b>PDF resmi</b> pada tombol “Unduh PDF resmi” di atas.</p>
     <p>Folder dokumen resmi: <a href="https://drive.google.com/drive/folders/1gYHUxlj3xat3F3NXHXLMbXG02hJjr29_" target="_blank" rel="noopener">SOP 2026 di Google Drive</a></p></section>
-</main>
-<footer>Pantau Damkar Bojonegoro &middot; Ringkasan SOP 2026 Dinas Pemadam Kebakaran dan Penyelamatan Kabupaten Bojonegoro.</footer>
-</div>
+</main></div>
 </template>
 <template id="t-beranda">
 <div class="wrap"><main class="main">
@@ -2566,7 +2651,7 @@ return{render:()=>render(),destroy:()=>{}};
 
 },sop:function(){
 document.getElementById('lead').textContent='Langkah pemadaman, penyelamatan, dan pencegahan dalam bahasa sederhana, lengkap dengan PDF resmi SOP 2026.';
-document.querySelectorAll('#mod .chips button').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.s);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+const sb=[...document.querySelectorAll('#mod .stabs button')];const show=id=>{if(!document.getElementById('sop-'+id))id='pemadaman';sb.forEach(b=>{const on=b.dataset.s===id;b.setAttribute('aria-selected',on);document.getElementById('sop-'+b.dataset.s).hidden=!on});};sb.forEach((b,i)=>{b.onclick=()=>show(b.dataset.s);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=sb[(i+d+sb.length)%sb.length];n.focus();show(n.dataset.s)}}});show('pemadaman');
 return{render:()=>{},destroy:()=>{}};
 },siaga:function(){
 
