@@ -251,6 +251,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-inspeksi .fl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
 #mod.m-inspeksi select{font:600 12px Figtree,sans-serif;padding:6px 28px 6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%;
   appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238794A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#mod.m-inspeksi input[type=date]{font:500 12px 'IBM Plex Mono',monospace;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);min-width:0}
 #mod.m-inspeksi button:focus-visible,#mod.m-inspeksi select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 #mod.m-inspeksi .clear{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
 #mod.m-inspeksi .clear[hidden]{display:none}
@@ -596,6 +597,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
 #mod.m-pemberdayaan .fl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
 #mod.m-pemberdayaan select{font:600 12px Figtree,sans-serif;padding:6px 28px 6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);max-width:100%;
   appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238794A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#mod.m-pemberdayaan input[type=date]{font:500 12px 'IBM Plex Mono',monospace;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);min-width:0}
 #mod.m-pemberdayaan button:focus-visible,#mod.m-pemberdayaan select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 #mod.m-pemberdayaan .clear{font:600 12px Figtree,sans-serif;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
 #mod.m-pemberdayaan .clear[hidden]{display:none}
@@ -1551,6 +1553,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <div class="fg"><span class="fl">Tahun</span>
     <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
     <button class="all" id="all" aria-pressed="false">Semua</button></div>
+  <div class="fg"><label class="fl" for="d1">Dari</label><input type="date" id="d1"><label class="fl" for="d2">Sampai</label><input type="date" id="d2"></div>
   <div class="fg"><label class="fl" for="kat">Jenis</label><select id="kat"></select></div>
   <div class="fg"><label class="fl" for="kec">Kecamatan</label><select id="kec"></select></div>
   <button class="clear" id="clr" hidden>Reset filter</button>
@@ -1598,6 +1601,7 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15;margin-top:4p
   <div class="fg"><span class="fl">Tahun</span>
     <div class="yn"><button class="nb" id="py" aria-label="Tahun sebelumnya">&lsaquo;</button><span class="yl" id="yl"></span><button class="nb" id="ny" aria-label="Tahun berikutnya">&rsaquo;</button></div>
     <button class="all" id="all" aria-pressed="false">Semua</button></div>
+  <div class="fg"><label class="fl" for="d1">Dari</label><input type="date" id="d1"><label class="fl" for="d2">Sampai</label><input type="date" id="d2"></div>
   <div class="fg"><label class="fl" for="jen">Kegiatan</label><select id="jen"></select></div>
   <div class="fg"><label class="fl" for="kel">Kelompok</label><select id="kel"></select></div>
   <div class="fg"><label class="fl" for="kec">Kecamatan</label><select id="kec"></select></div>
@@ -2192,48 +2196,60 @@ const KATS=D.kats,KECS=D.kecs,R=D.rows; // r=[tahun,yyyymmdd(0=tidak tercatat),k
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
 const MAXN=Math.max(...R.map(r=>r[1]));
+const MINN=Math.min(...R.filter(r=>r[1]).map(r=>r[1]));
+const toN=s=>+s.replace(/-/g,''),toS=n=>{const s=String(n);return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6)};
 // urutan jenis berdasarkan jumlah keseluruhan, dipakai untuk warna yang konsisten
 const tally={};R.forEach(r=>tally[r[2]]=(tally[r[2]]||0)+1);
 const RANK={};Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).forEach((k,i)=>RANK[k]=i);
 const NCOL=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'];
 const catCol=k=>RANK[k]<8?NCOL[RANK[k]]:'--c9';
-const st={y:MAXY,kat:-1,kec:-1,page:0};
+const st={y:MAXY,a:0,b:0,kat:-1,kec:-1,page:0};
 const fmt=n=>n.toLocaleString('id-ID');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtD=n=>{const s=String(n);return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4)};
 const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
-function sel(y,k,c){return R.filter(r=>(y===0||r[0]===y)&&(k<0||r[2]===k)&&(c<0||r[3]===c))}
+function sel(y,k,c){return R.filter(r=>(y===0||r[0]===y)&&(!st.a||(r[1]>=st.a&&r[1]<=st.b))&&(k<0||r[2]===k)&&(c<0||r[3]===c))}
 function delta(c,p){if(!p)return '';const v=(c-p)/p*100,up=v>=0;return `<span class="dl ${up?'up':'dn'}">${up?'+':'-'}${Math.abs(v).toFixed(1).replace('.',',')}%</span>`}
 let cM,cD;
-function setYear(y){st.y=y;st.page=0;render()}
+function setYear(y){st.y=y;st.a=st.b=0;st.page=0;render()}
+const shownRange=()=>st.a?[st.a,st.b]:st.y===0?[MINN,MAXN]:[st.y*1e4+101,Math.min(st.y*1e4+1231,MAXN)];
+function setRange(a,b){st.a=a;st.b=b;st.y=0;st.page=0;render()}
 function build(){
   $('kat').innerHTML='<option value="-1">Semua jenis</option>'+Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).map(k=>`<option value="${k}">${esc(KATS[k])}</option>`).join('');
   $('kec').innerHTML='<option value="-1">Semua kecamatan</option>'+KECS.map((k,i)=>[k,i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,i])=>`<option value="${i}">${esc(k)}</option>`).join('');
   $('kat').onchange=e=>{st.kat=+e.target.value;st.page=0;render()};
   $('kec').onchange=e=>{st.kec=+e.target.value;st.page=0;render()};
-  $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
-  $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
-  let lastY=MAXY;$('all').onclick=()=>{if(st.y===0)setYear(lastY);else{lastY=st.y;setYear(0)}};
-  $('clr').onclick=()=>{st.y=MAXY;st.kat=-1;st.kec=-1;st.page=0;render()};
+  $('d1').min=$('d2').min=toS(MINN);$('d1').max=$('d2').max=toS(MAXN);
+  $('d1').onchange=e=>{if(e.target.value){const a=toN(e.target.value);setRange(a,Math.max(a,shownRange()[1]))}};
+  $('d2').onchange=e=>{if(e.target.value){const b=toN(e.target.value);setRange(Math.min(b,shownRange()[0]),b)}};
+  $('py').onclick=()=>setYear(st.a?Math.max(MINY,st.a/1e4|0):st.y===0?MAXY:Math.max(MINY,st.y-1));
+  $('ny').onclick=()=>setYear(st.a?Math.min(MAXY,st.b/1e4|0):st.y===0?MAXY:Math.min(MAXY,st.y+1));
+  let lastY=MAXY;$('all').onclick=()=>{if(st.a)setYear(0);else if(st.y===0)setYear(lastY);else{lastY=st.y;setYear(0)}};
+  $('clr').onclick=()=>{st.y=MAXY;st.a=st.b=0;st.kat=-1;st.kec=-1;st.page=0;render()};
   $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
   $('pn').onclick=()=>{st.page++;drawList()};
 }
 function render(){
   const {y,kat,kec}=st;
-  $('yl').textContent=y===0?'Semua':y;
+  $('yl').textContent=st.a?'Kustom':y===0?'Semua':y;
+  const [ra,rb]=shownRange();$('d1').value=toS(ra);$('d2').value=toS(rb);
   $('py').disabled=y!==0&&y<=MINY;$('ny').disabled=y!==0&&y>=MAXY;
-  $('all').setAttribute('aria-pressed',String(y===0));
+  $('all').setAttribute('aria-pressed',String(y===0&&!st.a));
   $('kat').value=kat;$('kec').value=kec;
-  $('clr').hidden=(y===MAXY&&kat<0&&kec<0);
+  $('clr').hidden=(y===MAXY&&!st.a&&kat<0&&kec<0);
   const cur=sel(y,kat,kec),total=cur.length,base=sel(y,-1,kec);
   // keterangan lead
   const dated=cur.filter(r=>r[1]);
-  let rng=y===0?`${MINY} sampai ${MAXY}`:(y===MAXY&&dated.length?`1 Jan ${y} sampai ${fmtD(MAXN)}`:`Tahun ${y}`);
+  let rng=st.a?`${fmtD(st.a)} sampai ${fmtD(st.b)}`:y===0?`${MINY} sampai ${MAXY}`:(y===MAXY&&dated.length?`1 Jan ${y} sampai ${fmtD(MAXN)}`:`Tahun ${y}`);
   $('lead').textContent=`${kat<0?'Semua jenis':KATS[kat]}${kec>=0?', Kec. '+KECS[kec]:''}, ${rng}.`;
   // pembanding tahun lalu
   let dl='Pada rentang terpilih';
+  if(st.a&&st.a-10000>=MINN){ // bandingkan dengan rentang yang sama tahun sebelumnya
+    const a=st.a,b=st.b;st.a=a-10000;st.b=b-10000;const pv=sel(0,kat,kec);st.a=a;st.b=b;
+    if(pv.length){dl=delta(total,pv.length)+'dibanding periode sama tahun lalu'}
+  }
   if(y!==0&&y>MINY){
     const mdLimit=y===MAXY&&MAXN?(MAXN%10000):99999;
     const prevAll=sel(y-1,kat,kec);
@@ -2255,7 +2271,7 @@ function render(){
 }
 function chartDefaults(){Chart.defaults.font.family='Figtree,system-ui,sans-serif';Chart.defaults.font.size=11;Chart.defaults.color=css('--mute')}
 function drawMonthly(cur){
-  chartDefaults();const {y,kat,kec}=st;
+  chartDefaults();const {kat,kec}=st,y=st.a?((st.a/1e4|0)===(st.b/1e4|0)?st.a/1e4|0:0):st.y;
   const monthly=y!==0&&cur.some(r=>r[1]);
   let labels,keyOf,src;
   if(monthly){
@@ -2304,7 +2320,7 @@ function drawDonut(base){
   const top=items.slice(0,7),rest=items.slice(7),rv=rest.reduce((a,b)=>a+b.v,0);
   const parts=top.map(x=>({n:x.n,v:x.v,col:catCol(x.i)}));if(rv)parts.push({n:'Lainnya',v:rv,col:'--c9'});
   const tot=base.length;
-  $('subD').textContent=st.y===0?'Semua tahun':'Tahun '+st.y;
+  $('subD').textContent=st.a?'Rentang terpilih':st.y===0?'Semua tahun':'Tahun '+st.y;
   $('dc').innerHTML=`<b>${fmt(tot)}</b><span>bangunan</span>`;
   $('legD').innerHTML=parts.map(p=>`<span><i style="background:${css(p.col)}"></i>${esc(p.n)} ${pct(p.v,tot)}</span>`).join('');
   if(cD)cD.destroy();
@@ -2335,11 +2351,13 @@ const JEN=D.jenis,KEL=D.kel,KEC=D.kec,R=D.rows; // r=[tahun,yyyymmdd,jenis,kelom
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const YEARS=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b),MINY=YEARS[0],MAXY=YEARS[YEARS.length-1];
 const MAXN=Math.max(...R.map(r=>r[1]));
+const MINN=Math.min(...R.filter(r=>r[1]).map(r=>r[1]));
+const toN=s=>+s.replace(/-/g,''),toS=n=>{const s=String(n);return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6)};
 const tally={};R.forEach(r=>tally[r[3]]=(tally[r[3]]||0)+1);
 const RANK={};Object.keys(tally).map(Number).sort((a,b)=>tally[b]-tally[a]).forEach((k,i)=>RANK[k]=i);
 const NCOL=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'];
 const catCol=k=>RANK[k]<8?NCOL[RANK[k]]:'--c9';
-const st={y:MAXY,j:-1,k:-1,c:-1,m:'k',page:0};
+const st={y:MAXY,a:0,b:0,j:-1,k:-1,c:-1,m:'k',page:0};
 const fmt=n=>n.toLocaleString('id-ID');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $=id=>document.getElementById(id);
@@ -2348,10 +2366,12 @@ const fmtD=n=>{const s=String(n);return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '
 const pct=(a,b)=>(a/Math.max(1,b)*100).toFixed(1).replace('.',',')+'%';
 const val=r=>st.m==='k'?1:r[6];
 const sum=(a,f)=>a.reduce((x,r)=>x+f(r),0);
-function sel(y,j,k,c){return R.filter(r=>(y===0||r[0]===y)&&(j<0||r[2]===j)&&(k<0||r[3]===k)&&(c<0||r[4]===c))}
+function sel(y,j,k,c){return R.filter(r=>(y===0||r[0]===y)&&(!st.a||(r[1]>=st.a&&r[1]<=st.b))&&(j<0||r[2]===j)&&(k<0||r[3]===k)&&(c<0||r[4]===c))}
 function delta(c,p){if(!p)return '';const v=(c-p)/p*100,up=v>=0;return `<span class="dl ${up?'up':'dn'}">${up?'+':'-'}${Math.abs(v).toFixed(1).replace('.',',')}%</span>`}
 let cM,cD;
-function setYear(y){st.y=y;st.page=0;render()}
+function setYear(y){st.y=y;st.a=st.b=0;st.page=0;render()}
+const shownRange=()=>st.a?[st.a,st.b]:st.y===0?[MINN,MAXN]:[st.y*1e4+101,Math.min(st.y*1e4+1231,MAXN)];
+function setRange(a,b){st.a=a;st.b=b;st.y=0;st.page=0;render()}
 function fillSel(id,items,all){$(id).innerHTML=`<option value="-1">${all}</option>`+items.map(([n,i])=>`<option value="${i}">${esc(n)}</option>`).join('')}
 function build(){
   fillSel('jen',JEN.map((n,i)=>[n,i]),'Semua kegiatan');
@@ -2360,27 +2380,35 @@ function build(){
   $('jen').onchange=e=>{st.j=+e.target.value;st.page=0;render()};
   $('kel').onchange=e=>{st.k=+e.target.value;st.page=0;render()};
   $('kec').onchange=e=>{st.c=+e.target.value;st.page=0;render()};
-  $('py').onclick=()=>setYear(st.y===0?MAXY:Math.max(MINY,st.y-1));
-  $('ny').onclick=()=>setYear(st.y===0?MAXY:Math.min(MAXY,st.y+1));
-  let lastY=MAXY;$('all').onclick=()=>{if(st.y===0)setYear(lastY);else{lastY=st.y;setYear(0)}};
-  $('clr').onclick=()=>{st.y=MAXY;st.j=-1;st.k=-1;st.c=-1;st.page=0;render()};
+  $('d1').min=$('d2').min=toS(MINN);$('d1').max=$('d2').max=toS(MAXN);
+  $('d1').onchange=e=>{if(e.target.value){const a=toN(e.target.value);setRange(a,Math.max(a,shownRange()[1]))}};
+  $('d2').onchange=e=>{if(e.target.value){const b=toN(e.target.value);setRange(Math.min(b,shownRange()[0]),b)}};
+  $('py').onclick=()=>setYear(st.a?Math.max(MINY,st.a/1e4|0):st.y===0?MAXY:Math.max(MINY,st.y-1));
+  $('ny').onclick=()=>setYear(st.a?Math.min(MAXY,st.b/1e4|0):st.y===0?MAXY:Math.min(MAXY,st.y+1));
+  let lastY=MAXY;$('all').onclick=()=>{if(st.a)setYear(0);else if(st.y===0)setYear(lastY);else{lastY=st.y;setYear(0)}};
+  $('clr').onclick=()=>{st.y=MAXY;st.a=st.b=0;st.j=-1;st.k=-1;st.c=-1;st.page=0;render()};
   $('mk').onclick=()=>{st.m='k';render()};$('mp').onclick=()=>{st.m='p';render()};
   $('pp').onclick=()=>{st.page=Math.max(0,st.page-1);drawList()};
   $('pn').onclick=()=>{st.page++;drawList()};
 }
 function render(){
   const {y,j,k,c}=st;
-  $('yl').textContent=y===0?'Semua':y;
+  $('yl').textContent=st.a?'Kustom':y===0?'Semua':y;
+  const [ra,rb]=shownRange();$('d1').value=toS(ra);$('d2').value=toS(rb);
   $('py').disabled=y!==0&&y<=MINY;$('ny').disabled=y!==0&&y>=MAXY;
-  $('all').setAttribute('aria-pressed',String(y===0));
+  $('all').setAttribute('aria-pressed',String(y===0&&!st.a));
   $('jen').value=j;$('kel').value=k;$('kec').value=c;
   $('mk').setAttribute('aria-pressed',String(st.m==='k'));$('mp').setAttribute('aria-pressed',String(st.m==='p'));
-  $('clr').hidden=(y===MAXY&&j<0&&k<0&&c<0);
+  $('clr').hidden=(y===MAXY&&!st.a&&j<0&&k<0&&c<0);
   const cur=sel(y,j,k,c);
-  const rng=y===0?`${MINY} sampai ${MAXY}`:(y===MAXY?`1 Jan ${y} sampai ${fmtD(MAXN)}`:`Tahun ${y}`);
+  const rng=st.a?`${fmtD(st.a)} sampai ${fmtD(st.b)}`:y===0?`${MINY} sampai ${MAXY}`:(y===MAXY?`1 Jan ${y} sampai ${fmtD(MAXN)}`:`Tahun ${y}`);
   $('lead').textContent=`${j<0?'Semua kegiatan':JEN[j]}${k>=0?', '+KEL[k]:''}${c>=0?', Kec. '+KEC[c]:''}, ${rng}.`;
   const total=cur.length,pes=sum(cur,r=>r[6]);
   let dK='Pada rentang terpilih',dP='Pada rentang terpilih';
+  if(st.a&&st.a-10000>=MINN){ // bandingkan dengan rentang yang sama tahun sebelumnya
+    const a=st.a,b=st.b;st.a=a-10000;st.b=b-10000;const pv=sel(0,j,k,c);st.a=a;st.b=b;
+    if(pv.length){dK=delta(total,pv.length)+'dibanding periode sama tahun lalu';dP=delta(pes,sum(pv,r=>r[6]))+'dibanding periode sama tahun lalu'}
+  }
   if(y!==0&&y>MINY){
     const pa=sel(y-1,j,k,c),lim=y===MAXY?MAXN%10000:99999;
     const pv=y===MAXY?pa.filter(r=>r[1]%10000<=lim):pa;
@@ -2399,7 +2427,7 @@ function render(){
 }
 function chartDefaults(){Chart.defaults.font.family='Figtree,system-ui,sans-serif';Chart.defaults.font.size=11;Chart.defaults.color=css('--mute')}
 function drawMonthly(cur){
-  chartDefaults();const {y}=st,unit=st.m==='k'?'Kegiatan':'Peserta';
+  chartDefaults();const y=st.a?((st.a/1e4|0)===(st.b/1e4|0)?st.a/1e4|0:0):st.y,unit=st.m==='k'?'Kegiatan':'Peserta';
   let labels,keyOf,src;
   if(y!==0){const last=Math.max(1,...cur.map(r=>Math.floor(r[1]/100)%100));labels=MON.slice(0,last);keyOf=r=>Math.floor(r[1]/100)%100-1;src=cur}
   else{labels=YEARS.map(String);keyOf=r=>YEARS.indexOf(r[0]);src=sel(0,st.j,st.k,st.c)}
@@ -2441,7 +2469,7 @@ function drawDonut(base){
   chartDefaults();const c=tallyBy(base,3),unit=st.m==='k'?'kegiatan':'peserta';
   const items=KEL.map((n,i)=>({n,i,v:c[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
   const tot=sum(items,x=>x.v);
-  $('subD').textContent=st.y===0?'Semua tahun':'Tahun '+st.y;
+  $('subD').textContent=st.a?'Rentang terpilih':st.y===0?'Semua tahun':'Tahun '+st.y;
   $('dc').innerHTML=`<b>${fmt(tot)}</b><span>${unit}</span>`;
   $('legD').innerHTML=items.map(p=>`<span><i style="background:${css(catCol(p.i))}"></i>${esc(p.n)} ${pct(p.v,tot)}</span>`).join('');
   if(cD)cD.destroy();
